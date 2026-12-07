@@ -1,0 +1,1549 @@
+[
+  {
+    "name": "Cardiff University",
+    "country": "United Kingdom",
+    "qid": "Q1035745",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/Cardiff%20University%20%28logo%29.svg",
+    "file": "/images/partners/wikidata/Q1035745-cardiff-university.svg"
+  },
+  {
+    "name": "CBS International Business School",
+    "country": "Germany",
+    "qid": "Q1110267",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/Logo%20CBS%20International%20Business%20School.png",
+    "file": "/images/partners/wikidata/Q1110267-cbs-international-business-school.png"
+  },
+  {
+    "name": "Coventry University",
+    "country": "United Kingdom",
+    "qid": "Q1138080",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/CU%20Coventry.png",
+    "file": "/images/partners/wikidata/Q1138080-coventry-university.png"
+  },
+  {
+    "name": "Emlyon Business School",
+    "country": "France",
+    "qid": "Q1795504",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/Logo%20emlyon%202021.png",
+    "file": "/images/partners/wikidata/Q1795504-emlyon-business-school.png"
+  },
+  {
+    "name": "ESCE International Business School",
+    "country": "France",
+    "qid": "Q3578512",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/Logo%20ESCE%202017.png",
+    "file": "/images/partners/wikidata/Q3578512-esce-international-business-school.png"
+  },
+  {
+    "name": "Lincoln University",
+    "country": "New Zealand",
+    "qid": "Q1048626",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/LU%20logo.jpg",
+    "file": "/images/partners/wikidata/Q1048626-lincoln-university.jpg"
+  },
+  {
+    "name": "Munich Business School",
+    "country": "Germany",
+    "qid": "Q1311824",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/Munich%20Business%20School%20Logo%20english.gif",
+    "file": "/images/partners/wikidata/Q1311824-munich-business-school.gif"
+  },
+  {
+    "name": "Queen Mary University of London",
+    "country": "United Kingdom",
+    "qid": "Q195668",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/Queen%20Mary%20University%20of%20London%20coat%20of%20arms.svg",
+    "file": "/images/partners/wikidata/Q195668-queen-mary-university-of-london.svg"
+  },
+  {
+    "name": "Radboud University",
+    "country": "Netherlands",
+    "qid": "Q632004",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/Radboudwapen.gif",
+    "file": "/images/partners/wikidata/Q632004-radboud-university.gif"
+  },
+  {
+    "name": "Strate School of Design",
+    "country": "France",
+    "qid": "Q1028682",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/Strate%20%C3%89cole%20de%20Design%20logo.png",
+    "file": "/images/partners/wikidata/Q1028682-strate-school-of-design.png"
+  },
+  {
+    "name": "University of Europe for Applied Sciences",
+    "country": "Germany",
+    "qid": "Q1017616",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/BiTS-Hochschule.png",
+    "file": "/images/partners/wikidata/Q1017616-university-of-europe-for-applied-sciences.png"
+  },
+  {
+    "name": "University of Nicosia",
+    "country": "Cyprus",
+    "qid": "Q338645",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/University%20of%20Nicosia%20%28logo%29.svg",
+    "file": "/images/partners/wikidata/Q338645-university-of-nicosia.svg"
+  },
+  {
+    "name": "University of Otago",
+    "country": "New Zealand",
+    "qid": "Q1201513",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/University%20of%20Otago%20Logo.jpg",
+    "file": "/images/partners/wikidata/Q1201513-university-of-otago.jpg"
+  },
+  {
+    "name": "University of Oxford",
+    "country": "United Kingdom",
+    "qid": "Q34433",
+    "logo": "http://commons.wikimedia.org/wiki/Special:FilePath/University%20of%20Oxford.svg",
+    "file": "/images/partners/wikidata/Q34433-university-of-oxford.svg"
+  },
+  {
+    "name": "Durham University",
+    "country": "United Kingdom",
+    "qid": "Q458393",
+    "sourceUrl": "https://www.durham.ac.uk/",
+    "logoUrl": "https://www.durham.ac.uk/media/durham-university/site-assets/image/logo-dark.svg",
+    "file": "/images/partners/official/Q458393-durham-university.svg",
+    "officialHost": "www.durham.ac.uk"
+  },
+  {
+    "name": "University of Waikato",
+    "country": "New Zealand",
+    "qid": "Q606140",
+    "sourceUrl": "https://www.waikato.ac.nz/",
+    "logoUrl": "https://www.waikato.ac.nz/_resources/themes/app/dist/icons/logo.svg?m=1794362762",
+    "file": "/images/partners/official/Q606140-university-of-waikato.svg",
+    "officialHost": "www.waikato.ac.nz"
+  },
+  {
+    "name": "Massey University",
+    "country": "New Zealand",
+    "qid": "Q1134606",
+    "sourceUrl": "https://www.massey.ac.nz/",
+    "logoUrl": "https://d2ub1k1pknil0e.cloudfront.net/media/images/massey-logo-dark.width-600.webp",
+    "file": "/images/partners/official/Q1134606-massey-university.webp",
+    "officialHost": "www.massey.ac.nz"
+  },
+  {
+    "name": "Edinburgh Napier University",
+    "country": "United Kingdom",
+    "qid": "Q1277357",
+    "sourceUrl": "https://www.napier.ac.uk/",
+    "logoUrl": "https://www.napier.ac.uk/-/media/images/logos/harrietenu_logo_866x245.png?h=245&amp;iar=0&amp;w=866&amp;hash=1A2477F530570AE294C81D932FC4EDCB",
+    "file": "/images/partners/official/Q1277357-edinburgh-napier-university.png",
+    "officialHost": "www.napier.ac.uk"
+  },
+  {
+    "name": "Hungarian University of Sports Science",
+    "country": "Hungary",
+    "qid": "Q1287034",
+    "sourceUrl": "https://tf.hu/",
+    "logoUrl": "https://tf.hu/media/templates/site/te_v4/images/logo-small.svg",
+    "file": "/images/partners/official/Q1287034-hungarian-university-of-sports-science.svg",
+    "officialHost": "tf.hu"
+  },
+  {
+    "name": "Swansea University",
+    "country": "United Kingdom",
+    "qid": "Q1420500",
+    "sourceUrl": "https://www.swansea.ac.uk/",
+    "logoUrl": "https://ik.imagekit.io/s1sp3stox/_web/img/logo/stacked/logo-white-stacked-en.png",
+    "file": "/images/partners/official/Q1420500-swansea-university.png",
+    "officialHost": "www.swansea.ac.uk"
+  },
+  {
+    "name": "University of Skövde",
+    "country": "Sweden",
+    "qid": "Q1464114",
+    "sourceUrl": "https://www.his.se/",
+    "logoUrl": "https://www.his.se/Static/Images/LogoFull.png",
+    "file": "/images/partners/official/Q1464114-university-of-sko-vde.png",
+    "officialHost": "www.his.se"
+  },
+  {
+    "name": "Hanken School of Economics",
+    "country": "Finland",
+    "qid": "Q1558586",
+    "sourceUrl": "https://www.hanken.fi/en",
+    "logoUrl": "https://www.hanken.fi/themes/custom/hanken_bootstrap/dist/images/logo.png",
+    "file": "/images/partners/official/Q1558586-hanken-school-of-economics.png",
+    "officialHost": "www.hanken.fi"
+  },
+  {
+    "name": "Middlesex University",
+    "country": "United Kingdom",
+    "qid": "Q1760791",
+    "sourceUrl": "https://www.mdx.ac.uk/",
+    "logoUrl": "https://pxl-mdxacuk.terminalfour.net/prod01/channel_3/media/middlesex-university/site-assets/images/logo.8c9a22fe.png",
+    "file": "/images/partners/official/Q1760791-middlesex-university.webp",
+    "officialHost": "www.mdx.ac.uk"
+  },
+  {
+    "name": "University of West London",
+    "country": "United Kingdom",
+    "qid": "Q2007778",
+    "sourceUrl": "https://www.uwl.ac.uk/",
+    "logoUrl": "https://www.uwl.ac.uk/sites/uwl/files/2024-03/AccessAble_Strapline_FullColour%20%281%29%20%282%29_1.svg",
+    "file": "/images/partners/official/Q2007778-university-of-west-london.svg",
+    "officialHost": "www.uwl.ac.uk"
+  },
+  {
+    "name": "University of Eastern Finland",
+    "country": "Finland",
+    "qid": "Q2093139",
+    "sourceUrl": "https://www.uef.fi/fi/",
+    "logoUrl": "https://www.uef.fi/themes/custom/uef/images/icons/src/LOGO_vaaka.svg",
+    "file": "/images/partners/official/Q2093139-university-of-eastern-finland.svg",
+    "officialHost": "www.uef.fi"
+  },
+  {
+    "name": "Leeds Beckett University",
+    "country": "United Kingdom",
+    "qid": "Q2392351",
+    "sourceUrl": "https://www.leedsbeckett.ac.uk/",
+    "logoUrl": "https://www.leedsbeckett.ac.uk/-/media/E242A32F473B409183AC94C5F296AD7D",
+    "file": "/images/partners/official/Q2392351-leeds-beckett-university.png",
+    "officialHost": "www.leedsbeckett.ac.uk"
+  },
+  {
+    "name": "Dublin Business School",
+    "country": "Ireland",
+    "qid": "Q3040524",
+    "sourceUrl": "https://www.dbs.ie/",
+    "logoUrl": "https://www.dbs.ie/images/default-source/logos/dbs-logo-2019-small.png?sfvrsn=ff5c6eea_2",
+    "file": "/images/partners/official/Q3040524-dublin-business-school.png",
+    "officialHost": "www.dbs.ie"
+  },
+  {
+    "name": "Canterbury Christ Church University",
+    "country": "United Kingdom",
+    "qid": "Q3182956",
+    "sourceUrl": "https://www.canterbury.ac.uk/",
+    "logoUrl": "https://www.canterbury.ac.uk/_yMvA6Q_e616f942-a79a-4cfa-a4c2-50b575cf54cd/static/img/logo-dark.svg",
+    "file": "/images/partners/official/Q3182956-canterbury-christ-church-university.svg",
+    "officialHost": "www.canterbury.ac.uk"
+  },
+  {
+    "name": "Manukau Institute of Technology",
+    "country": "New Zealand",
+    "qid": "Q12061476",
+    "sourceUrl": "https://www.manukau.ac.nz/",
+    "logoUrl": "https://www.manukau.ac.nz/wp-content/uploads/2025/04/download-1.png",
+    "file": "/images/partners/official/Q12061476-manukau-institute-of-technology.png",
+    "officialHost": "www.manukau.ac.nz"
+  },
+  {
+    "name": "Ajman University",
+    "country": "United Arab Emirates",
+    "qid": "Q12204508",
+    "sourceUrl": "https://www.ajman.ac.ae/en",
+    "logoUrl": "https://www.ajman.ac.ae/themes/au2021/images/logo.svg",
+    "file": "/images/partners/official/Q12204508-ajman-university.svg",
+    "officialHost": "www.ajman.ac.ae"
+  },
+  {
+    "name": "National College of Ireland",
+    "country": "Ireland",
+    "qid": "Q15261111",
+    "sourceUrl": "https://www.ncirl.ie/",
+    "logoUrl": "https://www.ncirl.ie/Portals/_default/Skins/NCIRL/Images/logo-NCI.png",
+    "file": "/images/partners/official/Q15261111-national-college-of-ireland.png",
+    "officialHost": "www.ncirl.ie"
+  },
+  {
+    "name": "Kyungdong University",
+    "country": "South Korea",
+    "qid": "Q16092702",
+    "sourceUrl": "https://www.kduniv.ac.kr/kor/Main.do",
+    "logoUrl": "https://www.kduniv.ac.kr/resources/_Templet/Layout/layout_kor/Img/logo.png",
+    "file": "/images/partners/official/Q16092702-kyungdong-university.png",
+    "officialHost": "www.kduniv.ac.kr"
+  },
+  {
+    "name": "Institut Supérieur de Marketing du Luxe",
+    "country": "France",
+    "qid": "Q25212528",
+    "sourceUrl": "http://www.supdeluxe.com/fr/",
+    "logoUrl": "http://www.supdeluxe.com/sites/supdeluxe.com/themes/custom/sbx_theme/viu-logo-endoso.png",
+    "file": "/images/partners/official/Q25212528-institut-supe-rieur-de-marketing-du-luxe.png",
+    "officialHost": "www.supdeluxe.com"
+  },
+  {
+    "name": "Rome Business School",
+    "country": "Italy",
+    "qid": "Q29366803",
+    "sourceUrl": "https://romebusinessschool.com/",
+    "logoUrl": "https://romebusinessschool.com/wp-content/uploads/2026/09/BW_B-Schools_logo_black-scaled.png",
+    "file": "/images/partners/official/Q29366803-rome-business-school.png",
+    "officialHost": "romebusinessschool.com"
+  },
+  {
+    "name": "University of Turku",
+    "country": "Finland",
+    "qid": "Q501841",
+    "sourceUrl": "https://www.utu.fi/en",
+    "logoUrl": "https://www.utu.fi/sites/default/files/styles/tile_grid_main_image_xl/public/media/qbank/BRANDPHOTO-library-3.jpg?itok=FvQy5O-s",
+    "file": "/images/partners/official/Q501841-university-of-turku.jpg",
+    "officialHost": "www.utu.fi"
+  },
+  {
+    "name": "University of Surrey",
+    "country": "United Kingdom",
+    "qid": "Q546976",
+    "sourceUrl": "https://www.surrey.ac.uk/",
+    "logoUrl": "https://www.surrey.ac.uk/themes/custom/surrey_2024/dist/images/uos-logo.svg",
+    "file": "/images/partners/official/Q546976-university-of-surrey.svg",
+    "officialHost": "www.surrey.ac.uk"
+  },
+  {
+    "name": "University of Jyväskylä",
+    "country": "Finland",
+    "qid": "Q578326",
+    "sourceUrl": "https://www.jyu.fi/fi",
+    "logoUrl": "https://www.jyu.fi/themes/custom/jyu/images/logos/jyu-logo-fi.svg",
+    "file": "/images/partners/official/Q578326-university-of-jyva-skyla.svg",
+    "officialHost": "www.jyu.fi"
+  },
+  {
+    "name": "University of Chester",
+    "country": "United Kingdom",
+    "qid": "Q762243",
+    "sourceUrl": "https://www.chester.ac.uk/",
+    "logoUrl": "https://www.chester.ac.uk/media/media/logos/springpod/Accounting.jpg",
+    "file": "/images/partners/official/Q762243-university-of-chester.jpg",
+    "officialHost": "www.chester.ac.uk"
+  },
+  {
+    "name": "Corvinus University of Budapest",
+    "country": "Hungary",
+    "qid": "Q851164",
+    "sourceUrl": "https://www.uni-corvinus.hu/?lang=en",
+    "logoUrl": "https://www.uni-corvinus.hu/contents/uploads/2025/11/bkk-logo-2024-rgb-szines2.png",
+    "file": "/images/partners/official/Q851164-corvinus-university-of-budapest.png",
+    "officialHost": "www.uni-corvinus.hu"
+  },
+  {
+    "name": "University of Debrecen",
+    "country": "Hungary",
+    "qid": "Q903092",
+    "sourceUrl": "https://unideb.hu/en",
+    "logoUrl": "https://unideb.hu/sites/default/files/styles/ud_card/public/images/szechenyi-2020-strukturalis-alap-logo.png?itok=9wgDXA_I",
+    "file": "/images/partners/official/Q903092-university-of-debrecen.png",
+    "officialHost": "unideb.hu"
+  },
+  {
+    "name": "University of Information Technology and Management in Rzeszow",
+    "country": "Poland",
+    "qid": "Q962329",
+    "sourceUrl": "https://wsiz.edu.pl/",
+    "logoUrl": "https://wsiz.edu.pl/wp-content/uploads/2025/05/zielony-wsiiz-logo.svg",
+    "file": "/images/partners/official/Q962329-university-of-information-technology-and-management-in-rzeszow.svg",
+    "officialHost": "wsiz.edu.pl"
+  },
+  {
+    "name": "Tio Business School",
+    "country": "Netherlands",
+    "qid": "Q2463181",
+    "sourceUrl": "https://www.tio.nl/",
+    "logoUrl": "https://www.tio.nl/.publisher/sd/tio_base/tio2022/img/tio-business-school.svg",
+    "file": "/images/partners/official/Q2463181-tio-business-school.svg",
+    "officialHost": "www.tio.nl"
+  },
+  {
+    "name": "Teesside University",
+    "country": "United Kingdom",
+    "qid": "Q3695910",
+    "sourceUrl": "https://www.tees.ac.uk/",
+    "logoUrl": "https://www.tees.ac.uk/images/commonimages/logos/qs_5_stars.png",
+    "file": "/images/partners/official/Q3695910-teesside-university.png",
+    "officialHost": "www.tees.ac.uk"
+  },
+  {
+    "name": "Link Campus University",
+    "country": "Italy",
+    "qid": "Q3833046",
+    "sourceUrl": "https://www2.unilink.it/en/",
+    "logoUrl": "https://www2.unilink.it/asset/img/logos/Link_scudo.webp",
+    "file": "/images/partners/official/Q3833046-link-campus-university.webp",
+    "officialHost": "www2.unilink.it"
+  },
+  {
+    "name": "Eastern Institute of Technology",
+    "country": "New Zealand",
+    "qid": "Q5330219",
+    "sourceUrl": "https://www.eit.ac.nz/",
+    "logoUrl": "https://www.eit.ac.nz/wp-content/themes/eit2016/img/logo.png",
+    "file": "/images/partners/official/Q5330219-eastern-institute-of-technology.png",
+    "officialHost": "www.eit.ac.nz"
+  },
+  {
+    "name": "Nelson Marlborough Institute of Technology",
+    "country": "New Zealand",
+    "qid": "Q6990636",
+    "sourceUrl": "https://www.nmit.ac.nz/",
+    "logoUrl": "https://www.nmit.ac.nz/resources/img/logo-nmit.svg",
+    "file": "/images/partners/official/Q6990636-nelson-marlborough-institute-of-technology.svg",
+    "officialHost": "www.nmit.ac.nz"
+  },
+  {
+    "name": "Southern Institute of Technology",
+    "country": "New Zealand",
+    "qid": "Q7570038",
+    "sourceUrl": "https://www.sit.ac.nz/",
+    "logoUrl": "https://www.sit.ac.nz/media/images/SITZFS_Primary.max-560x144.png",
+    "file": "/images/partners/official/Q7570038-southern-institute-of-technology.png",
+    "officialHost": "www.sit.ac.nz"
+  },
+  {
+    "name": "Turku University of Applied Sciences",
+    "country": "Finland",
+    "qid": "Q7855557",
+    "sourceUrl": "https://www.turkuamk.fi/",
+    "logoUrl": "https://www.turkuamk.fi/wp-content/uploads/2024/05/turku_amk_footer.png",
+    "file": "/images/partners/official/Q7855557-turku-university-of-applied-sciences.png",
+    "officialHost": "www.turkuamk.fi"
+  },
+  {
+    "name": "Universal College of Learning",
+    "country": "New Zealand",
+    "qid": "Q7893913",
+    "sourceUrl": "https://www.ucol.ac.nz/",
+    "logoUrl": "https://www.ucol.ac.nz/assets/images/ucol-logo-inverse.svg",
+    "file": "/images/partners/official/Q7893913-universal-college-of-learning.svg",
+    "officialHost": "www.ucol.ac.nz"
+  },
+  {
+    "name": "University of Law",
+    "country": "United Kingdom",
+    "qid": "Q9357897",
+    "sourceUrl": "https://www.legalexpert.co.uk/law-college-reviews/",
+    "logoUrl": "https://www.legalexpert.co.uk/wp-content/uploads/2026/03/image-9.webp",
+    "file": "/images/partners/official/Q9357897-university-of-law.webp",
+    "officialHost": "www.legalexpert.co.uk"
+  },
+  {
+    "name": "DSTI School of Engineering",
+    "country": "France",
+    "qid": "Q141669645",
+    "sourceUrl": "https://dsti.school/",
+    "logoUrl": "https://media.dsti.school/wp-content/uploads/2026/06/11135153/Amazon_Web_Services_2025.svg",
+    "file": "/images/partners/official/Q141669645-dsti-school-of-engineering.svg",
+    "officialHost": "dsti.school"
+  },
+  {
+    "name": "Webster Vienna Private University",
+    "country": "Austria",
+    "qid": "",
+    "sourceUrl": "https://www.webster.ac.at/",
+    "logoUrl": "https://www.webster.ac.at/_resources/images/webster-vienna-private-university-logo.png",
+    "file": "/images/partners/official/official-webster-vienna-private-university.png",
+    "officialHost": "www.webster.ac.at"
+  },
+  {
+    "name": "Thomas More - University of Applied Science",
+    "country": "Belgium",
+    "qid": "",
+    "sourceUrl": "https://thomasmore.be/en",
+    "logoUrl": "https://thomasmore.be/themes/custom/tm/assets/images/logo/thomasmore_logo_oranje.svg",
+    "file": "/images/partners/official/official-thomas-more-university-of-applied-science.svg",
+    "officialHost": "thomasmore.be"
+  },
+  {
+    "name": "UBI Business School - Brussels campus",
+    "country": "Belgium",
+    "qid": "",
+    "sourceUrl": "https://ubi.edu/",
+    "logoUrl": "https://cdn-ileahcl.nitrocdn.com/IUNtWysicNmfjryfZZNkZOlnDcdISgkr/assets/images/optimized/rev-8ff5c9a/ubi.edu/wp-content/uploads/2024/04/principles-for-responsible-management-education-prme-logo-vector-1.svg",
+    "file": "/images/partners/official/official-ubi-business-school-brussels-campus.svg",
+    "officialHost": "ubi.edu"
+  },
+  {
+    "name": "IBA Kolding, Denmark",
+    "country": "Denmark",
+    "qid": "",
+    "sourceUrl": "https://iba.dk/",
+    "logoUrl": "https://iba.dk/wp-content/uploads/2023/09/language-popup-logo-international.png",
+    "file": "/images/partners/official/official-iba-kolding-denmark.png",
+    "officialHost": "iba.dk"
+  },
+  {
+    "name": "The American College of Greece",
+    "country": "Greece",
+    "qid": "",
+    "sourceUrl": "https://www.acg.edu/",
+    "logoUrl": "https://www.acg.edu/wp-content/uploads/2017/04/logo_white_ACGBigger.png",
+    "file": "/images/partners/official/official-the-american-college-of-greece.png",
+    "officialHost": "www.acg.edu"
+  },
+  {
+    "name": "Lakeland University",
+    "country": "Japan",
+    "qid": "",
+    "sourceUrl": "https://lakeland.edu/",
+    "logoUrl": "https://lakeland.edu/perch/resources/lu-lakeland-logohorizontal.svg",
+    "file": "/images/partners/official/official-lakeland-university.svg",
+    "officialHost": "lakeland.edu"
+  },
+  {
+    "name": "University of Idaho, Hiroshima Campus",
+    "country": "Japan",
+    "qid": "",
+    "sourceUrl": "https://www.uidaho.edu/",
+    "logoUrl": "https://dev-content-hub.uidaho.edu/api/public/content/93bfa35085204148badd8e0054b7557f?v=80c9bac3",
+    "file": "/images/partners/official/official-university-of-idaho-hiroshima-campus.svg",
+    "officialHost": "www.uidaho.edu"
+  },
+  {
+    "name": "Yamanashi Gakuin University – International College of Liberal Arts",
+    "country": "Japan",
+    "qid": "",
+    "sourceUrl": "https://www.icla.ygu.ac.jp/en/",
+    "logoUrl": "https://cdn-iladmmn.nitrocdn.com/aciWdZcdHdInbvtActghvFpQnufgBrwN/assets/images/optimized/rev-9b60524/www.icla.ygu.ac.jp/wp-content/uploads/2019/07/02-new-logo_footer.png",
+    "file": "/images/partners/official/official-yamanashi-gakuin-university-international-college-of-liberal-arts.png",
+    "officialHost": "www.icla.ygu.ac.jp"
+  },
+  {
+    "name": "Kazimieras Simonavicius University, Vilnius",
+    "country": "Lithuania",
+    "qid": "",
+    "sourceUrl": "https://ksu.lt/en/",
+    "logoUrl": "https://ksu.lt/media/2026/01/KSU-LOGO-DARK-1920x608.png",
+    "file": "/images/partners/official/official-kazimieras-simonavicius-university-vilnius.png",
+    "officialHost": "ksu.lt"
+  },
+  {
+    "name": "SMK College of Applied Sciences",
+    "country": "Lithuania",
+    "qid": "",
+    "sourceUrl": "https://smk.lt/en/",
+    "logoUrl": "https://smk.lt/wp-content/themes/wam/assets/src/images/logo-black-en.png",
+    "file": "/images/partners/official/official-smk-college-of-applied-sciences.png",
+    "officialHost": "smk.lt"
+  },
+  {
+    "name": "Global College Malta",
+    "country": "Malta",
+    "qid": "",
+    "sourceUrl": "https://gcm.edu.mt/",
+    "logoUrl": "https://gcm.edu.mt/wp-content/uploads/2024/09/Logo-transparent-GCM-01-300x63-1.png",
+    "file": "/images/partners/official/official-global-college-malta.png",
+    "officialHost": "gcm.edu.mt"
+  },
+  {
+    "name": "Global Business School (GBS), Malta",
+    "country": "Malta",
+    "qid": "",
+    "sourceUrl": "https://gbs.edu.mt/",
+    "logoUrl": "https://gbs.edu.mt/media/ifbdz31v/gbs-malta_logo_rgb.svg",
+    "file": "/images/partners/official/official-global-business-school-gbs-malta.svg",
+    "officialHost": "gbs.edu.mt"
+  },
+  {
+    "name": "Saint Martin's Institute of Higher Education Malta",
+    "country": "Malta",
+    "qid": "",
+    "sourceUrl": "https://www.stmartins.edu/",
+    "logoUrl": "https://www.stmartins.edu/assets/img/SMI%20logo%20DARK%20Christmas.png",
+    "file": "/images/partners/official/official-saint-martin-s-institute-of-higher-education-malta.png",
+    "officialHost": "www.stmartins.edu"
+  },
+  {
+    "name": "EAE Business School",
+    "country": "Spain",
+    "qid": "",
+    "sourceUrl": "https://www.eae.es/",
+    "logoUrl": "https://www.eae.es/sites/eae.es/files/styles/img_style_16_9_540/public/images/Joint-logo-eae-y-qs.jpg.webp?itok=VcncJi9C",
+    "file": "/images/partners/official/official-eae-business-school.webp",
+    "officialHost": "www.eae.es"
+  },
+  {
+    "name": "Universidad Europea",
+    "country": "Spain",
+    "qid": "",
+    "sourceUrl": "https://universidadeuropea.com/",
+    "logoUrl": "https://universidadeuropea.com/resources/static/img/ue-logo-new.svg",
+    "file": "/images/partners/official/official-universidad-europea.svg",
+    "officialHost": "universidadeuropea.com"
+  },
+  {
+    "name": "Business & Hotel Management School (BHMS)",
+    "country": "Switzerland",
+    "qid": "",
+    "sourceUrl": "https://www.bhms.ch/",
+    "logoUrl": "https://www.bhms.ch/_assets/f7fdfcf83d7df2028e45ea3a8e09be0b/Images/Logos/logo.svg",
+    "file": "/images/partners/official/official-business-hotel-management-school-bhms.svg",
+    "officialHost": "www.bhms.ch"
+  },
+  {
+    "name": "Les Roches",
+    "country": "Switzerland",
+    "qid": "",
+    "sourceUrl": "https://lesroches.edu/",
+    "logoUrl": "https://lesroches.edu/wp-content/uploads/2023/02/Les-Roche-Side-Logo.svg",
+    "file": "/images/partners/official/official-les-roches.svg",
+    "officialHost": "lesroches.edu"
+  },
+  {
+    "name": "Queen Mary University of London, Malta",
+    "country": "Malta",
+    "qid": "",
+    "sourceUrl": "https://www.qmul.ac.uk/",
+    "logoUrl": "https://www.qmul.ac.uk/media/ow-assets/assets/icons/Queen-Mary_Est_1785_RGB_White_Dark-Yellow-3.png",
+    "file": "/images/partners/official/official-queen-mary-university-of-london-malta.png",
+    "officialHost": "www.qmul.ac.uk"
+  },
+  {
+    "name": "Atelier Chardon Savard",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.atelier-chardon-savard.com/",
+    "logoUrl": "https://www.atelier-chardon-savard.com/sites/default/files/2023-09/ligne1.svg",
+    "file": "/images/partners/official/official-atelier-chardon-savard.svg",
+    "officialHost": "www.atelier-chardon-savard.com"
+  },
+  {
+    "name": "Clermont School of Business",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.clermont-sb.fr/",
+    "logoUrl": "https://www.clermont-sb.fr/wp-content/themes/limpide/assets/img/logo/logo-grey-new.svg",
+    "file": "/images/partners/official/official-clermont-school-of-business.svg",
+    "officialHost": "www.clermont-sb.fr"
+  },
+  {
+    "name": "De Vinci Higher Education",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.devinci.fr/",
+    "logoUrl": "https://www.devinci.fr/wordpress/wp-content/themes/pulv/images/logo-pole-leonard-vinci-n.png",
+    "file": "/images/partners/official/official-de-vinci-higher-education.png",
+    "officialHost": "www.devinci.fr"
+  },
+  {
+    "name": "ECE Engineering School",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.ece.fr/",
+    "logoUrl": "https://www.ece.fr/wp-content/uploads/sites/48/2026/08/logo-diplome-ingenieur_cdb69c.webp?quality=82&amp;w=43",
+    "file": "/images/partners/official/official-ece-engineering-school.png",
+    "officialHost": "www.ece.fr"
+  },
+  {
+    "name": "ESAIP Graduate School of Engineering",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.esaip.org/",
+    "logoUrl": "https://www.esaip.org/wp-content/uploads/2024/10/LOGO-ESAIP-936x1024.png",
+    "file": "/images/partners/official/official-esaip-graduate-school-of-engineering.png",
+    "officialHost": "www.esaip.org"
+  },
+  {
+    "name": "ESLSCA Business School, Paris",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.eslsca.fr/",
+    "logoUrl": "https://www.eslsca.fr/sites/eslsca.fr/themes/custom/sbx_theme/viu-logo-endoso.png",
+    "file": "/images/partners/official/official-eslsca-business-school-paris.png",
+    "officialHost": "www.eslsca.fr"
+  },
+  {
+    "name": "HEIP, School of International and Political Studies",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.heip.fr/",
+    "logoUrl": "https://www.heip.fr/wp-content/uploads/2022/01/heip-w-1.png",
+    "file": "/images/partners/official/official-heip-school-of-international-and-political-studies.png",
+    "officialHost": "www.heip.fr"
+  },
+  {
+    "name": "INSEEC Business School",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.inseec.com/",
+    "logoUrl": "https://www.inseec.com/wp-content/uploads/sites/32/2025/11/logo.svg",
+    "file": "/images/partners/official/official-inseec-business-school.svg",
+    "officialHost": "www.inseec.com"
+  },
+  {
+    "name": "Institut supérieur d`électronique de Paris (ISEP)",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.isep.fr/",
+    "logoUrl": "https://www.isep.fr/app/themes/isep/assets/img/common/logo/logo.svg",
+    "file": "/images/partners/official/official-institut-supe-rieur-d-e-lectronique-de-paris-isep.svg",
+    "officialHost": "www.isep.fr"
+  },
+  {
+    "name": "Institut supérieur du commerce de Paris - ISC, Paris",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.iscparis.com/",
+    "logoUrl": "https://www.iscparis.com/wp-content/uploads/2024/04/1.png",
+    "file": "/images/partners/official/official-institut-supe-rieur-du-commerce-de-paris-isc-paris.png",
+    "officialHost": "www.iscparis.com"
+  },
+  {
+    "name": "IPSA – Graduate School of Aeronautics & Space Engineering",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.ipsa.fr/",
+    "logoUrl": "https://www.ipsa.fr/wp-content/uploads/2025/06/logoheader.png",
+    "file": "/images/partners/official/official-ipsa-graduate-school-of-aeronautics-space-engineering.png",
+    "officialHost": "www.ipsa.fr"
+  },
+  {
+    "name": "Montpellier Business School",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.mbs-education.com/",
+    "logoUrl": "https://www.mbs-education.com/wp-content/uploads/2026/09/MBS-Signature-BLEU-RVB.svg",
+    "file": "/images/partners/official/official-montpellier-business-school.svg",
+    "officialHost": "www.mbs-education.com"
+  },
+  {
+    "name": "Paris School of Business",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.psbedu.paris/fr",
+    "logoUrl": "https://www.psbedu.paris/themes/custom/psbedu_theme/assets/images/logos.png",
+    "file": "/images/partners/official/official-paris-school-of-business.png",
+    "officialHost": "www.psbedu.paris"
+  },
+  {
+    "name": "Queen Mary University of London Institute in Paris",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.qmul.ac.uk/",
+    "logoUrl": "https://www.qmul.ac.uk/media/ow-assets/assets/icons/Queen-Mary_Est_1785_RGB_White_Dark-Yellow-3.png",
+    "file": "/images/partners/official/official-queen-mary-university-of-london-institute-in-paris.png",
+    "officialHost": "www.qmul.ac.uk"
+  },
+  {
+    "name": "Rennes School of Business",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.rennes-sb.com/",
+    "logoUrl": "https://www.rennes-sb.com/app/themes/rsb/public/build/assets/spritemap.ebc94b72.svg#sprite-logo-view",
+    "file": "/images/partners/official/official-rennes-school-of-business.svg",
+    "officialHost": "www.rennes-sb.com"
+  },
+  {
+    "name": "Sports Management School, Paris",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.sportsmanagementschool.fr/",
+    "logoUrl": "https://www.sportsmanagementschool.fr/sites/sportsmanagementschool.fr/themes/custom/sbx_theme/viu-logo-endoso.png",
+    "file": "/images/partners/official/official-sports-management-school-paris.png",
+    "officialHost": "www.sportsmanagementschool.fr"
+  },
+  {
+    "name": "SupdePub School of Creation and Communication",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.supdepub.com/",
+    "logoUrl": "https://www.supdepub.com/wp-content/uploads/sites/28/2025/04/supdepub-logo.svg?w=150&#038;h=150&#038;crop=1",
+    "file": "/images/partners/official/official-supdepub-school-of-creation-and-communication.svg",
+    "officialHost": "www.supdepub.com"
+  },
+  {
+    "name": "Northumbria University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.northumbria.ac.uk/",
+    "logoUrl": "https://www.northumbria.ac.uk/common/images/blank.gif",
+    "file": "/images/partners/official/official-northumbria-university.gif",
+    "officialHost": "www.northumbria.ac.uk"
+  },
+  {
+    "name": "CEFAM, International School of Management",
+    "country": "France",
+    "qid": "",
+    "sourceUrl": "https://www.cefam.fr/",
+    "logoUrl": "https://www.cefam.fr/wp-content/uploads/2026/10/logo-cefam-01-1024x202.png",
+    "file": "/images/partners/official/official-cefam-international-school-of-management.png",
+    "officialHost": "www.cefam.fr"
+  },
+  {
+    "name": "Birmingham University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.birmingham.ac.uk/",
+    "logoUrl": "https://www.birmingham.ac.uk/Images/logos/uob/uob-uk-logo-dark.svg",
+    "file": "/images/partners/official/official-birmingham-university.svg",
+    "officialHost": "www.birmingham.ac.uk"
+  },
+  {
+    "name": "Bristol University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.bristol.ac.uk/",
+    "logoUrl": "https://www.bristol.ac.uk/assets/responsive-web-project/2.7.9/images/logos/uob-logo.svg",
+    "file": "/images/partners/official/official-bristol-university.svg",
+    "officialHost": "www.bristol.ac.uk"
+  },
+  {
+    "name": "Buckinghamshire New University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.bucks.ac.uk/",
+    "logoUrl": "https://www.bucks.ac.uk/themes/custom/bucks/logo.svg",
+    "file": "/images/partners/official/official-buckinghamshire-new-university.svg",
+    "officialHost": "www.bucks.ac.uk"
+  },
+  {
+    "name": "Edinburgh Business School, University of Edinburgh",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.business-school.ed.ac.uk/",
+    "logoUrl": "https://www.business-school.ed.ac.uk//themes/custom/uebs-gel/images/logo-aacsb-white.svg",
+    "file": "/images/partners/official/official-edinburgh-business-school-university-of-edinburgh.svg",
+    "officialHost": "www.business-school.ed.ac.uk"
+  },
+  {
+    "name": "Exeter University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.exeter.ac.uk/",
+    "logoUrl": "https://www.exeter.ac.uk/v8media/recruitmentsites/images/homepage/homepage-banner-SOMO2.webp",
+    "file": "/images/partners/official/official-exeter-university.webp",
+    "officialHost": "www.exeter.ac.uk"
+  },
+  {
+    "name": "Glasgow University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.gla.ac.uk/",
+    "logoUrl": "https://www.gla.ac.uk/3t4/img/ug-keyline.svg",
+    "file": "/images/partners/official/official-glasgow-university.svg",
+    "officialHost": "www.gla.ac.uk"
+  },
+  {
+    "name": "Greenwich University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.gre.ac.uk/",
+    "logoUrl": "https://www.gre.ac.uk/__data/assets/image/0035/265688/logo_final_on_white.png",
+    "file": "/images/partners/official/official-greenwich-university.png",
+    "officialHost": "www.gre.ac.uk"
+  },
+  {
+    "name": "Huddersfield University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.hud.ac.uk/",
+    "logoUrl": "https://www.hud.ac.uk/media/2021sitedesign/clearing2024/TEFLOGO.png",
+    "file": "/images/partners/official/official-huddersfield-university.png",
+    "officialHost": "www.hud.ac.uk"
+  },
+  {
+    "name": "King's College London (KCL)",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.kcl.ac.uk/",
+    "logoUrl": "https://www.kcl.ac.uk/SiteElements/2017/images/kcl-logo.svg",
+    "file": "/images/partners/official/official-king-s-college-london-kcl.svg",
+    "officialHost": "www.kcl.ac.uk"
+  },
+  {
+    "name": "Lancaster University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.lancaster.ac.uk/",
+    "logoUrl": "https://www.lancaster.ac.uk/media/wdp/style-assets/images/qs-stars-overall-rating.png",
+    "file": "/images/partners/official/official-lancaster-university.png",
+    "officialHost": "www.lancaster.ac.uk"
+  },
+  {
+    "name": "Liverpool University (London Campus)",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.liverpool.ac.uk/",
+    "logoUrl": "https://wsrv.nl/?url=www.liverpool.ac.uk/media/livacuk/redbrick/QS-rankings-2027.png&fit=contain&w=720&h=720&trim=10",
+    "file": "/images/partners/official/official-liverpool-university-london-campus.png",
+    "officialHost": "www.liverpool.ac.uk"
+  },
+  {
+    "name": "Manchester University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.manchester.ac.uk/",
+    "logoUrl": "https://assets.manchester.ac.uk/corporate/images/design/logo-university-of-manchester.png",
+    "file": "/images/partners/official/official-manchester-university.png",
+    "officialHost": "www.manchester.ac.uk"
+  },
+  {
+    "name": "Nottingham University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.nottingham.ac.uk/",
+    "logoUrl": "https://www.nottingham.ac.uk/etc.clientlibs/uon/clientlibs/clientlib-v2/resources/images/UoN-Logo-Dark.svg",
+    "file": "/images/partners/official/official-nottingham-university.svg",
+    "officialHost": "www.nottingham.ac.uk"
+  },
+  {
+    "name": "Queen's University Belfast",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.qub.ac.uk/",
+    "logoUrl": "https://pxl-qubacuk.terminalfour.net/prod01/home/media/Media1000353smxx.svg",
+    "file": "/images/partners/official/official-queen-s-university-belfast.svg",
+    "officialHost": "www.qub.ac.uk"
+  },
+  {
+    "name": "Sheffield Hallam University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.shu.ac.uk/",
+    "logoUrl": "https://www.shu.ac.uk/dist/img/logo-shu.svg",
+    "file": "/images/partners/official/official-sheffield-hallam-university.svg",
+    "officialHost": "www.shu.ac.uk"
+  },
+  {
+    "name": "Sheffield University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://sheffield.ac.uk/",
+    "logoUrl": "https://sheffield.ac.uk/sites/default/files/styles/original/public/2022-10/social-in.png?itok=m9DqQQ2X",
+    "file": "/images/partners/official/official-sheffield-university.png",
+    "officialHost": "sheffield.ac.uk"
+  },
+  {
+    "name": "Southampton University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.southampton.ac.uk/",
+    "logoUrl": "https://www.southampton.ac.uk/themes/custom/drupal_endeavour/images/logo/logo-uk.svg",
+    "file": "/images/partners/official/official-southampton-university.svg",
+    "officialHost": "www.southampton.ac.uk"
+  },
+  {
+    "name": "Sunderland University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.sunderland.ac.uk/",
+    "logoUrl": "https://www.sunderland.ac.uk/image-library/site-config-assets/uos-logo-desktop.x066a30dd.svg",
+    "file": "/images/partners/official/official-sunderland-university.svg",
+    "officialHost": "www.sunderland.ac.uk"
+  },
+  {
+    "name": "University of Huddersfield (London)",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.hud.ac.uk/",
+    "logoUrl": "https://www.hud.ac.uk/media/2021sitedesign/clearing2024/TEFLOGO.png",
+    "file": "/images/partners/official/official-university-of-huddersfield-london.png",
+    "officialHost": "www.hud.ac.uk"
+  },
+  {
+    "name": "York University",
+    "country": "United Kingdom",
+    "qid": "",
+    "sourceUrl": "https://www.york.ac.uk/",
+    "logoUrl": "https://www.york.ac.uk/static/2/images/uoy_logo_white.svg",
+    "file": "/images/partners/official/official-york-university.svg",
+    "officialHost": "www.york.ac.uk"
+  },
+  {
+    "name": "Karelia University of Applied Sciences",
+    "country": "Finland",
+    "qid": "",
+    "sourceUrl": "https://www.karelia.fi/en/frontpage/",
+    "logoUrl": "https://www.karelia.fi/wp-content/uploads/2024/08/INVEST_logo-1-1024x387.png",
+    "file": "/images/partners/official/official-karelia-university-of-applied-sciences.png",
+    "officialHost": "www.karelia.fi"
+  },
+  {
+    "name": "AcademyEX, Auckland",
+    "country": "New Zealand",
+    "qid": "",
+    "sourceUrl": "https://academyex.com/",
+    "logoUrl": "https://academyex.com/academyex-logo.svg",
+    "file": "/images/partners/official/official-academyex-auckland.svg",
+    "officialHost": "academyex.com"
+  },
+  {
+    "name": "North Tec",
+    "country": "New Zealand",
+    "qid": "",
+    "sourceUrl": "https://www.northtec.ac.nz/",
+    "logoUrl": "https://cdn.prod.website-files.com/623d331b0cd502f4440e50f5/6244f638083df0c7577f727f_logo-nz-govt.png",
+    "file": "/images/partners/official/official-north-tec.png",
+    "officialHost": "www.northtec.ac.nz"
+  },
+  {
+    "name": "Whitecliffe College",
+    "country": "New Zealand",
+    "qid": "",
+    "sourceUrl": "https://www.whitecliffe.ac.nz/",
+    "logoUrl": "https://www.whitecliffe.ac.nz/wp-content/uploads/2025/01/logoW_white.png",
+    "file": "/images/partners/official/official-whitecliffe-college.png",
+    "officialHost": "www.whitecliffe.ac.nz"
+  },
+  {
+    "name": "New Zealand Management Academies (NZMA), Auckland",
+    "country": "New Zealand",
+    "qid": "",
+    "sourceUrl": "https://www.nzma.ac.nz/",
+    "logoUrl": "https://www.nzma.ac.nz/images/logo-dark.png",
+    "file": "/images/partners/official/official-new-zealand-management-academies-nzma-auckland.png",
+    "officialHost": "www.nzma.ac.nz"
+  },
+  {
+    "name": "University of Canterbury",
+    "country": "New Zealand",
+    "qid": "",
+    "sourceUrl": "https://www.canterbury.ac.nz/",
+    "logoUrl": "https://www.canterbury.ac.nz/content/dam/uoc-restricted/logos/placeholder-thumbnail.png",
+    "file": "/images/partners/official/official-university-of-canterbury.png",
+    "officialHost": "www.canterbury.ac.nz"
+  },
+  {
+    "name": "LAB University of Applied Sciences",
+    "country": "Finland",
+    "qid": "",
+    "sourceUrl": "https://lab.fi/en",
+    "logoUrl": "https://lab.fi/themes/custom/lab/lab-logo.svg",
+    "file": "/images/partners/official/official-lab-university-of-applied-sciences.svg",
+    "officialHost": "lab.fi"
+  },
+  {
+    "name": "LUT University, Lappeenranta",
+    "country": "Finland",
+    "qid": "",
+    "sourceUrl": "https://www.lut.fi/en",
+    "logoUrl": "https://www.lut.fi/themes/custom/lut/images/logos/lut-logo-nega.svg",
+    "file": "/images/partners/official/official-lut-university-lappeenranta.svg",
+    "officialHost": "www.lut.fi"
+  },
+  {
+    "name": "Satakunta University of Applied Sciences - SAMK",
+    "country": "Finland",
+    "qid": "",
+    "sourceUrl": "https://www.samk.fi/en/",
+    "logoUrl": "https://www.samk.fi/app/uploads/sites/2/2023/09/samk_logo.svg",
+    "file": "/images/partners/official/official-satakunta-university-of-applied-sciences-samk.svg",
+    "officialHost": "www.samk.fi"
+  },
+  {
+    "name": "Limerick University of (UL)",
+    "country": "Ireland",
+    "qid": "",
+    "sourceUrl": "https://www.ul.ie/",
+    "logoUrl": "https://www.ul.ie/themes/custom/ul_lite/assets/logos/trust-ed.svg",
+    "file": "/images/partners/official/official-limerick-university-of-ul.svg",
+    "officialHost": "www.ul.ie"
+  },
+  {
+    "name": "Technological University Dublin (Dublin Institute of Technology)",
+    "country": "Ireland",
+    "qid": "",
+    "sourceUrl": "https://www.tudublin.ie/",
+    "logoUrl": "https://www.tudublin.ie/media/website/site-assets/images/AIS-logo-irish-generic-colour2-logos.png",
+    "file": "/images/partners/official/official-technological-university-dublin-dublin-institute-of-technology.png",
+    "officialHost": "www.tudublin.ie"
+  },
+  {
+    "name": "Trinity College Dublin",
+    "country": "Ireland",
+    "qid": "",
+    "sourceUrl": "https://www.tcd.ie/",
+    "logoUrl": "https://www.tcd.ie/media/tcd/site-assets/images/tcd-logo.png",
+    "file": "/images/partners/official/official-trinity-college-dublin.png",
+    "officialHost": "www.tcd.ie"
+  },
+  {
+    "name": "University College Cork (UCC)",
+    "country": "Ireland",
+    "qid": "",
+    "sourceUrl": "https://www.ucc.ie/en/",
+    "logoUrl": "https://www.ucc.ie/en/media/2017siteassets/images/ucc-central-header-logo.svg",
+    "file": "/images/partners/official/official-university-college-cork-ucc.svg",
+    "officialHost": "www.ucc.ie"
+  },
+  {
+    "name": "University College Dublin (UCD)",
+    "country": "Ireland",
+    "qid": "",
+    "sourceUrl": "https://www.ucd.ie/",
+    "logoUrl": "https://www.ucd.ie/t4media/ASI-english-silver-colour.png",
+    "file": "/images/partners/official/official-university-college-dublin-ucd.png",
+    "officialHost": "www.ucd.ie"
+  },
+  {
+    "name": "DOMUS Academy",
+    "country": "Italy",
+    "qid": "",
+    "sourceUrl": "https://www.domusacademy.com/",
+    "logoUrl": "https://www.domusacademy.com/wp-content/themes/domusacademy/dist/images/da-logo-2024-dark.svg",
+    "file": "/images/partners/official/official-domus-academy.svg",
+    "officialHost": "www.domusacademy.com"
+  },
+  {
+    "name": "Istituto Europeo di Design - IED",
+    "country": "Italy",
+    "qid": "",
+    "sourceUrl": "https://www.ied.edu/",
+    "logoUrl": "https://www.ied.edu/logos/2025/IED-Logo-Black.svg",
+    "file": "/images/partners/official/official-istituto-europeo-di-design-ied.svg",
+    "officialHost": "www.ied.edu"
+  },
+  {
+    "name": "LUISS Guido Carli",
+    "country": "Italy",
+    "qid": "",
+    "sourceUrl": "https://www.luiss.it/en",
+    "logoUrl": "https://www.luiss.it/sites/default/files/styles/confindustria_logo_style_2x/public/media-images/Confindustria_0_0_0.png.webp?itok=-8I8nZCL",
+    "file": "/images/partners/official/official-luiss-guido-carli.webp",
+    "officialHost": "www.luiss.it"
+  },
+  {
+    "name": "NABA-Nuova Accademia Di Belle Arti, Milan/Rome",
+    "country": "Italy",
+    "qid": "",
+    "sourceUrl": "https://www.naba.it/en",
+    "logoUrl": "https://www.naba.it/fe-web/naba/dist/images/icons/logo.svg",
+    "file": "/images/partners/official/official-naba-nuova-accademia-di-belle-arti-milan-rome.svg",
+    "officialHost": "www.naba.it"
+  },
+  {
+    "name": "Rome University of Fine Arts (RUFA)",
+    "country": "Italy",
+    "qid": "",
+    "sourceUrl": "https://www.unirufa.it/en/",
+    "logoUrl": "https://www.unirufa.it/wp-content/uploads/2026/06/logo-RUFA-white.webp",
+    "file": "/images/partners/official/official-rome-university-of-fine-arts-rufa.webp",
+    "officialHost": "www.unirufa.it"
+  },
+  {
+    "name": "University of Molise (Università degli Studi del Molise)",
+    "country": "Italy",
+    "qid": "",
+    "sourceUrl": "https://www3.unimol.it/",
+    "logoUrl": "https://apistrapi.unimol.it/uploads/logo_torre_agricoltura_f297790ab3.svg",
+    "file": "/images/partners/official/official-university-of-molise-universita-degli-studi-del-molise.svg",
+    "officialHost": "www3.unimol.it"
+  },
+  {
+    "name": "Arden University Berlin Study Center",
+    "country": "Germany",
+    "qid": "",
+    "sourceUrl": "https://arden.ac.uk/",
+    "logoUrl": "https://cdn.arden.ac.uk/s3fs-public/logo/logo.svg",
+    "file": "/images/partners/official/official-arden-university-berlin-study-center.svg",
+    "officialHost": "arden.ac.uk"
+  },
+  {
+    "name": "Berlin School of Business and Innovation (BSBI), Berlin and Hamburg",
+    "country": "Germany",
+    "qid": "",
+    "sourceUrl": "https://www.berlinsbi.com/",
+    "logoUrl": "https://www.berlinsbi.com/uploads/sites/2/2025/12/18-HP-Logo-Chichester.png?w=920&amp;h=720&amp;crop=1&amp;quality=80",
+    "file": "/images/partners/official/official-berlin-school-of-business-and-innovation-bsbi-berlin-and-hamburg.png",
+    "officialHost": "www.berlinsbi.com"
+  },
+  {
+    "name": "CBS University of Applied Sciences, Cologne",
+    "country": "Germany",
+    "qid": "",
+    "sourceUrl": "https://www.cbs.de/en",
+    "logoUrl": "https://cdn.prod.website-files.com/6756d7942dfe45751f761ff0/67d5421c111e2972055a3ed6_CBS%20University%20Logo%20HORZ%202025%20RGB%20Black.svg",
+    "file": "/images/partners/official/official-cbs-university-of-applied-sciences-cologne.svg",
+    "officialHost": "www.cbs.de"
+  },
+  {
+    "name": "EBS University",
+    "country": "Germany",
+    "qid": "",
+    "sourceUrl": "https://www.ebs.edu/en",
+    "logoUrl": "https://www.ebs.edu/fileadmin/_processed_/0/2/csm_Logo_AACSB_61ebb303d5.jpg",
+    "file": "/images/partners/official/official-ebs-university.jpg",
+    "officialHost": "www.ebs.edu"
+  },
+  {
+    "name": "Fachhochschule des Mittelstands (FHM) University of Applied Sciences",
+    "country": "Germany",
+    "qid": "",
+    "sourceUrl": "https://www.fh-mittelstand.de/",
+    "logoUrl": "https://www.fh-mittelstand.de/_assets/a69951bcb5ad48c97364bb7856e5bec2/Images/fhm.svg",
+    "file": "/images/partners/official/official-fachhochschule-des-mittelstands-fhm-university-of-applied-sciences.svg",
+    "officialHost": "www.fh-mittelstand.de"
+  },
+  {
+    "name": "GISMA University of Applied Sciences",
+    "country": "Germany",
+    "qid": "",
+    "sourceUrl": "https://www.gisma.com/",
+    "logoUrl": "https://www.gisma.com/uploads/sites/5/2023/08/globaluniversitysystems-logo.png?w=300&amp;h=150&amp;crop=1&amp;quality=80",
+    "file": "/images/partners/official/official-gisma-university-of-applied-sciences.png",
+    "officialHost": "www.gisma.com"
+  },
+  {
+    "name": "Lancaster University, Leipzig",
+    "country": "Germany",
+    "qid": "",
+    "sourceUrl": "https://www.lancasterleipzig.de/",
+    "logoUrl": "https://www.lancasterleipzig.de/wp-content/uploads/2024/03/lancaster-university-logo-350x233.jpg.optimal.jpg",
+    "file": "/images/partners/official/official-lancaster-university-leipzig.jpg",
+    "officialHost": "www.lancasterleipzig.de"
+  },
+  {
+    "name": "Steinbeis University",
+    "country": "Germany",
+    "qid": "",
+    "sourceUrl": "https://www.steinbeis-hochschule.de/en/",
+    "logoUrl": "https://www.steinbeis-hochschule.de/wp-content/uploads/2024/11/ADG_BS_2020_b.webp",
+    "file": "/images/partners/official/official-steinbeis-university.webp",
+    "officialHost": "www.steinbeis-hochschule.de"
+  },
+  {
+    "name": "Skema Business School, Suzhou, China",
+    "country": "China",
+    "qid": "",
+    "sourceUrl": "https://www.skema-bs.cn/access-and-contacts/suzhou-campus",
+    "logoUrl": "https://www.skema-bs.cn/themes/custom/sk26/logo.svg",
+    "file": "/images/partners/official/official-skema-business-school-suzhou-china.svg",
+    "officialHost": "www.skema-bs.cn"
+  },
+  {
+    "name": "University of Central Lancashire - Cyprus",
+    "country": "Cyprus",
+    "qid": "",
+    "sourceUrl": "https://www.uclancyprus.ac.cy/",
+    "logoUrl": "https://www.uclancyprus.ac.cy/wp-content/uploads/2026/03/AS-C-bronze-colour_72dpi-rgb-1-optimized.png",
+    "file": "/images/partners/official/official-university-of-central-lancashire-cyprus.png",
+    "officialHost": "www.uclancyprus.ac.cy"
+  },
+  {
+    "name": "University of Limassol, Cyprus",
+    "country": "Cyprus",
+    "qid": "",
+    "sourceUrl": "https://www.uol.ac.cy/en/",
+    "logoUrl": "https://spcdn.shortpixel.ai/spio/ret_img+q_cdnize+to_webp+s_webp/www.uol.ac.cy/wp-content/uploads/2023/02/01-uol_logo_tagline-lockup.png",
+    "file": "/images/partners/official/official-university-of-limassol-cyprus.png",
+    "officialHost": "www.uol.ac.cy"
+  },
+  {
+    "name": "Daegu University, Gyeongsan",
+    "country": "South Korea",
+    "qid": "",
+    "sourceUrl": "https://eng.daegu.ac.kr/main",
+    "logoUrl": "https://eng.daegu.ac.kr/resources/images/site/layout/footer_logo.png",
+    "file": "/images/partners/official/official-daegu-university-gyeongsan.png",
+    "officialHost": "eng.daegu.ac.kr"
+  },
+  {
+    "name": "Woosong University, South Korea",
+    "country": "South Korea",
+    "qid": "",
+    "sourceUrl": "https://english.wsu.ac.kr/main/index.jsp",
+    "logoUrl": "https://english.wsu.ac.kr/site/main_eng/images/logo.png",
+    "file": "/images/partners/official/official-woosong-university-south-korea.png",
+    "officialHost": "english.wsu.ac.kr"
+  },
+  {
+    "name": "Halmstad University",
+    "country": "Sweden",
+    "qid": "",
+    "sourceUrl": "https://www.hh.se/english/",
+    "logoUrl": "https://www.hh.se/images/18.5a3f038a1683708262e1f81e/1550842097074/halmstad_negative.svg",
+    "file": "/images/partners/official/official-halmstad-university.svg",
+    "officialHost": "www.hh.se"
+  },
+  {
+    "name": "Jonkoping University",
+    "country": "Sweden",
+    "qid": "",
+    "sourceUrl": "https://ju.se/en.html",
+    "logoUrl": "https://ju.se/images/18.695be20319589c6702847b52/1741960110994/JU_Logo.svg",
+    "file": "/images/partners/official/official-jonkoping-university.svg",
+    "officialHost": "ju.se"
+  },
+  {
+    "name": "Karlstad University, Karlstad",
+    "country": "Sweden",
+    "qid": "",
+    "sourceUrl": "https://www.kau.se/en",
+    "logoUrl": "https://www.kau.se/themes/custom/kau16/images/logotype.png",
+    "file": "/images/partners/official/official-karlstad-university-karlstad.png",
+    "officialHost": "www.kau.se"
+  },
+  {
+    "name": "Kristianstad University",
+    "country": "Sweden",
+    "qid": "",
+    "sourceUrl": "https://www.hkr.se/en/",
+    "logoUrl": "https://www.hkr.se/globalassets/avdelningar/kommunikationsavdelningen/bilder-internationella-broschyren/hkr.colours.webp?format=webp",
+    "file": "/images/partners/official/official-kristianstad-university.webp",
+    "officialHost": "www.hkr.se"
+  },
+  {
+    "name": "University West",
+    "country": "Sweden",
+    "qid": "",
+    "sourceUrl": "https://www.hv.se/en/",
+    "logoUrl": "https://www.hv.se/images/18.645d163019c98551e3c389a1/1773225479092/UniversityWestLogotypeBlue.svg",
+    "file": "/images/partners/official/official-university-west.svg",
+    "officialHost": "www.hv.se"
+  },
+  {
+    "name": "eie European Business School, Malta (EU)",
+    "country": "Malta",
+    "qid": "",
+    "sourceUrl": "https://eieinstitute.com/",
+    "logoUrl": "https://img1.wsimg.com/isteam/ip/a0b3c053-d6b6-48f6-9ebe-6fb10c68ee06/eie%20european%20business%20school4-66b377c.png/:/rs=h:86,cg:true,m/qt=q:95",
+    "file": "/images/partners/official/official-eie-european-business-school-malta-eu.png",
+    "officialHost": "eieinstitute.com"
+  },
+  {
+    "name": "LearnKey Institute, Malta",
+    "country": "Malta",
+    "qid": "",
+    "sourceUrl": "https://learnkey.com.mt/",
+    "logoUrl": "https://learnkey.com.mt/storage/app/media/client-logo-lk.png",
+    "file": "/images/partners/official/official-learnkey-institute-malta.png",
+    "officialHost": "learnkey.com.mt"
+  },
+  {
+    "name": "London School of Commerce, Malta",
+    "country": "Malta",
+    "qid": "",
+    "sourceUrl": "https://lscmalta.edu.mt/",
+    "logoUrl": "http://lscmalta.edu.mt/wp-content/uploads/2025/02/lsc-malta-logo.svg",
+    "file": "/images/partners/official/official-london-school-of-commerce-malta.svg",
+    "officialHost": "lscmalta.edu.mt"
+  },
+  {
+    "name": "Adema University School",
+    "country": "Spain",
+    "qid": "",
+    "sourceUrl": "https://www.ademaescuelauniversitaria.com/",
+    "logoUrl": "https://www.ademaescuelauniversitaria.com/wp-content/uploads/2022/03/logo-ubes-ok-p-old.png",
+    "file": "/images/partners/official/official-adema-university-school.png",
+    "officialHost": "www.ademaescuelauniversitaria.com"
+  },
+  {
+    "name": "Barcelona Technology School",
+    "country": "Spain",
+    "qid": "",
+    "sourceUrl": "https://barcelonatechnologyschool.com/",
+    "logoUrl": "https://barcelonatechnologyschool.com/assets/logo-bts.svg",
+    "file": "/images/partners/official/official-barcelona-technology-school.svg",
+    "officialHost": "barcelonatechnologyschool.com"
+  },
+  {
+    "name": "Berlin School of Business and Innovation (BSBI), Barcelona and Madrid",
+    "country": "Spain",
+    "qid": "",
+    "sourceUrl": "https://www.berlinsbi.com/",
+    "logoUrl": "https://www.berlinsbi.com/uploads/sites/2/2025/12/18-HP-Logo-Chichester.png?w=920&amp;h=720&amp;crop=1&amp;quality=80",
+    "file": "/images/partners/official/official-berlin-school-of-business-and-innovation-bsbi-barcelona-and-madrid.png",
+    "officialHost": "www.berlinsbi.com"
+  },
+  {
+    "name": "ENAE Business School",
+    "country": "Spain",
+    "qid": "",
+    "sourceUrl": "https://www.enae.es/",
+    "logoUrl": "https://www.enae.es/themes/enae_theme/images/LOGOS/logos_calidad.png",
+    "file": "/images/partners/official/official-enae-business-school.png",
+    "officialHost": "www.enae.es"
+  },
+  {
+    "name": "EU Business School (Spain)",
+    "country": "Spain",
+    "qid": "",
+    "sourceUrl": "https://www.euruni.edu/",
+    "logoUrl": "https://www.euruni.edu/Htdocs/Images/logo.svg",
+    "file": "/images/partners/official/official-eu-business-school-spain.svg",
+    "officialHost": "www.euruni.edu"
+  },
+  {
+    "name": "Euncet Business School",
+    "country": "Spain",
+    "qid": "",
+    "sourceUrl": "https://www.euncet.com/es/",
+    "logoUrl": "https://www.euncet.com/sites/default/files/icons/logocolor.svg",
+    "file": "/images/partners/official/official-euncet-business-school.svg",
+    "officialHost": "www.euncet.com"
+  },
+  {
+    "name": "Instituto Europeo di Design - IED",
+    "country": "Spain",
+    "qid": "",
+    "sourceUrl": "https://www.ied.edu/",
+    "logoUrl": "https://www.ied.edu/logos/2025/IED-Logo-Black.svg",
+    "file": "/images/partners/official/official-instituto-europeo-di-design-ied.svg",
+    "officialHost": "www.ied.edu"
+  },
+  {
+    "name": "Les Roches, Marbella Campus",
+    "country": "Spain",
+    "qid": "",
+    "sourceUrl": "https://lesroches.edu/",
+    "logoUrl": "https://lesroches.edu/wp-content/uploads/2023/02/Les-Roche-Side-Logo.svg",
+    "file": "/images/partners/official/official-les-roches-marbella-campus.svg",
+    "officialHost": "lesroches.edu"
+  },
+  {
+    "name": "UCAM International",
+    "country": "Spain",
+    "qid": "",
+    "sourceUrl": "https://www.ucam.edu/",
+    "logoUrl": "https://www.ucam.edu/sites/default/files/public/imagenes/componentes/carrusel-cards/logo-times-higher-education.webp",
+    "file": "/images/partners/official/official-ucam-international.webp",
+    "officialHost": "www.ucam.edu"
+  },
+  {
+    "name": "UDIT-University of Design, Innovation and Technology",
+    "country": "Spain",
+    "qid": "",
+    "sourceUrl": "https://www.udit.es/",
+    "logoUrl": "https://images.griddo.udit.es/c/cover/q/100/w/300/h/182/p/center/f/jpeg/mediatonic-2",
+    "file": "/images/partners/official/official-udit-university-of-design-innovation-and-technology.jpg",
+    "officialHost": "www.udit.es"
+  },
+  {
+    "name": "UNIE University",
+    "country": "Spain",
+    "qid": "",
+    "sourceUrl": "https://www.universidadunie.com/",
+    "logoUrl": "https://www.universidadunie.com/sites/universidadunie.com/themes/custom/sbx_theme/viu-logo-endoso.png",
+    "file": "/images/partners/official/official-unie-university.png",
+    "officialHost": "www.universidadunie.com"
+  },
+  {
+    "name": "Cesar Ritz",
+    "country": "Switzerland",
+    "qid": "",
+    "sourceUrl": "https://www.cesarritzcolleges.edu/en/",
+    "logoUrl": "https://www.cesarritzcolleges.edu/_next/image/?url=https%3A%2F%2Fcms.swisseducation.com%2Fsites%2Fdefault%2Ffiles%2F2025-05%2FCR-logo.svg&amp;w=1080&amp;q=75",
+    "file": "/images/partners/official/official-cesar-ritz.svg",
+    "officialHost": "www.cesarritzcolleges.edu"
+  },
+  {
+    "name": "Ecole Crea Geneva",
+    "country": "Switzerland",
+    "qid": "",
+    "sourceUrl": "https://www.creageneve.com/",
+    "logoUrl": "https://b3742741.assetcdn.net/2.0/3742741/wp-content/uploads/2024/08/crea-sgs-logo.png?lossy=1&strip=1&webp=1",
+    "file": "/images/partners/official/official-ecole-crea-geneva.png",
+    "officialHost": "www.creageneve.com"
+  },
+  {
+    "name": "EU Business School, Switzerland",
+    "country": "Switzerland",
+    "qid": "",
+    "sourceUrl": "https://www.euruni.edu/",
+    "logoUrl": "https://www.euruni.edu/Htdocs/Images/logo.svg",
+    "file": "/images/partners/official/official-eu-business-school-switzerland.svg",
+    "officialHost": "www.euruni.edu"
+  },
+  {
+    "name": "Hotel & Tourism Management Institute Switzerland (HTMi)",
+    "country": "Switzerland",
+    "qid": "",
+    "sourceUrl": "https://htmi.ch/",
+    "logoUrl": "https://htmi.ch/wp-content/uploads/2021/09/HTMi-Logo-52.png",
+    "file": "/images/partners/official/official-hotel-tourism-management-institute-switzerland-htmi.png",
+    "officialHost": "htmi.ch"
+  },
+  {
+    "name": "Hotel Institute Montreux (HIM)",
+    "country": "Switzerland",
+    "qid": "",
+    "sourceUrl": "https://www.him-business-school.com/en/",
+    "logoUrl": "https://www.him-business-school.com/_next/image/?url=https%3A%2F%2Fcms.swisseducation.com%2Fsites%2Fdefault%2Ffiles%2Fstyles%2Flogo%2Fpublic%2F2025-10%2Fhim-dark.png&amp;w=640&amp;q=75",
+    "file": "/images/partners/official/official-hotel-institute-montreux-him.png",
+    "officialHost": "www.him-business-school.com"
+  },
+  {
+    "name": "International Management Institute",
+    "country": "Switzerland",
+    "qid": "",
+    "sourceUrl": "https://imi-luzern.com/",
+    "logoUrl": "https://imi-luzern.com/wp-content/uploads/2025/07/logo-imi-500.png",
+    "file": "/images/partners/official/official-international-management-institute.png",
+    "officialHost": "imi-luzern.com"
+  },
+  {
+    "name": "Swiss Education Academy",
+    "country": "Switzerland",
+    "qid": "",
+    "sourceUrl": "https://www.swisseducation.com/en/",
+    "logoUrl": "https://www.swisseducation.com/_next/image/?url=https%3A%2F%2Fcms.swisseducation.com%2Fsites%2Fdefault%2Ffiles%2Fstyles%2Flogo%2Fpublic%2F2025-10%2Fseg-dark.png&amp;w=640&amp;q=75",
+    "file": "/images/partners/official/official-swiss-education-academy.png",
+    "officialHost": "www.swisseducation.com"
+  },
+  {
+    "name": "Swiss Hotel Management School (SHMS)",
+    "country": "Switzerland",
+    "qid": "",
+    "sourceUrl": "https://www.shms.com/en/",
+    "logoUrl": "https://www.shms.com/_next/image/?url=https%3A%2F%2Fcms.swisseducation.com%2Fsites%2Fdefault%2Ffiles%2Fstyles%2Flogo%2Fpublic%2F2025-10%2Fshms-dark.png&amp;w=640&amp;q=75",
+    "file": "/images/partners/official/official-swiss-hotel-management-school-shms.png",
+    "officialHost": "www.shms.com"
+  },
+  {
+    "name": "Swiss School of Business and Management (SSBM), Geneva",
+    "country": "Switzerland",
+    "qid": "",
+    "sourceUrl": "https://www.ssbm.ch/",
+    "logoUrl": "https://www.ssbm.ch/wp-content/uploads/2026/04/ACBSP-Logo-Full-Color.png",
+    "file": "/images/partners/official/official-swiss-school-of-business-and-management-ssbm-geneva.png",
+    "officialHost": "www.ssbm.ch"
+  },
+  {
+    "name": "American University of Ras Al Khaimah",
+    "country": "United Arab Emirates",
+    "qid": "",
+    "sourceUrl": "https://aurak.ac.ae/",
+    "logoUrl": "https://aurak.ac.ae/storage/assets/images/american-university-uae.webp?v=2.1.351",
+    "file": "/images/partners/official/official-american-university-of-ras-al-khaimah.webp",
+    "officialHost": "aurak.ac.ae"
+  },
+  {
+    "name": "Curtin University, Dubai",
+    "country": "United Arab Emirates",
+    "qid": "",
+    "sourceUrl": "https://curtindubai.ac.ae/",
+    "logoUrl": "https://curtindubai.ac.ae/wp-content/themes/mimas/dist/icons/logo-curtin.png",
+    "file": "/images/partners/official/official-curtin-university-dubai.png",
+    "officialHost": "curtindubai.ac.ae"
+  },
+  {
+    "name": "Dubai Institute of Design and Innovation (DIDI)",
+    "country": "United Arab Emirates",
+    "qid": "",
+    "sourceUrl": "https://didi.ac.ae/en",
+    "logoUrl": "https://cdn.prod.website-files.com/68f750ec1f3f84ad93efa4f6/68f770fd6af95110f81e8a55_DIDI_logo_black_old.svg",
+    "file": "/images/partners/official/official-dubai-institute-of-design-and-innovation-didi.svg",
+    "officialHost": "didi.ac.ae"
+  },
+  {
+    "name": "Heriot Watt University - Dubai",
+    "country": "United Arab Emirates",
+    "qid": "",
+    "sourceUrl": "https://www.hw.ac.uk/dubai",
+    "logoUrl": "https://www.hw.ac.uk/image-library/0g5a0996.xbf2accc4.jpg?w=1280&amp;h=474&amp;fit=crop&amp;q=80&amp;f=webp",
+    "file": "/images/partners/official/official-heriot-watt-university-dubai.webp",
+    "officialHost": "www.hw.ac.uk"
+  },
+  {
+    "name": "Murdoch University - Dubai",
+    "country": "United Arab Emirates",
+    "qid": "",
+    "sourceUrl": "https://www.murdochuniversitydubai.com/",
+    "logoUrl": "https://www.murdochuniversitydubai.com/wp-content/themes/wp-murdoch-dubai/images/site-logo.svg",
+    "file": "/images/partners/official/official-murdoch-university-dubai.svg",
+    "officialHost": "www.murdochuniversitydubai.com"
+  },
+  {
+    "name": "Rochester Institute of Technology Dubai (RIT Dubai)",
+    "country": "United Arab Emirates",
+    "qid": "",
+    "sourceUrl": "https://www.rit.edu/dubai/",
+    "logoUrl": "https://www.rit.edu/dubai/sites/rit.edu.dubai/files/styles/news_thumbnail/public/images/news/2026-11/Frederick_RIT_Dubai_Poullikkas.png?itok=bvDxZIPw",
+    "file": "/images/partners/official/official-rochester-institute-of-technology-dubai-rit-dubai.png",
+    "officialHost": "www.rit.edu"
+  }
+]

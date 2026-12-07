@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#081b3b"/>
+  <meta name="robots" content="noindex"/>
+  <title><%= title %> | Eduvise Global</title>
+  <link rel="icon" href="/images/eduvise-logo.jpg" type="image/jpeg"/>
+  <link rel="preload" as="font" crossorigin href="/fonts/plus-jakarta-sans-latin.woff2" type="font/woff2"/>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body>
+<%- include('partials/header') %>
+<main id="main-content" tabindex="-1">
+  <section class="status-page">
+    <div>
+      <div class="code"><%= status %></div>
+      <h1><%= title %></h1>
+      <p><%= message %></p>
+      <a class="btn dark" href="/">Return to the homepage</a>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
+<%- include('partials/float-whatsapp') %>
+</body>
+</html>

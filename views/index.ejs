@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <meta content="#081b3b" name="theme-color"/>
+  <title>Eduvise Global | Admissions, Scholarships &amp; Study Material</title>
+  <meta name="description" content="Eduvise Global helps students with college admissions, career guidance, scholarships, study-abroad planning and Class 12 / CUET study material."/>
+  <meta name="robots" content="index,follow"/>
+  <link rel="canonical" href="<%= siteUrl %>/"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Eduvise Global"/>
+  <meta property="og:title" content="Eduvise Global | From Dreams to Degrees"/>
+  <meta property="og:description" content="Personalised college admissions, career guidance and scholarship support for ambitious students."/>
+  <meta property="og:url" content="<%= siteUrl %>/"/>
+  <meta property="og:image" content="<%= siteUrl %>/images/event-group.jpg"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" href="/images/eduvise-logo.jpg" type="image/jpeg"/>
+  <link rel="preload" as="font" crossorigin href="/fonts/plus-jakarta-sans-latin.woff2" type="font/woff2"/>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body class="home"<% if (typeof staticSite !== 'undefined' && staticSite) { %> data-static-site="true"<% } %>>
+<%- include('partials/header') %>
+<main id="main-content" tabindex="-1">
+<%- include('partials/hero') %>
+<%- include('partials/services') %>
+<%- include('partials/about') %>
+<%- include('partials/universities') %>
+<%- include('partials/directory') %>
+<%- include('partials/scholarships') %>
+<%- include('partials/events') %>
+<%- include('partials/students') %>
+<%- include('partials/study-materials') %>
+<%- include('partials/enquiry') %>
+<%- include('partials/location') %>
+<%- include('partials/careers') %>
+<%- include('partials/partnerships') %>
+</main>
+<%- include('partials/footer') %>
+<%- include('partials/float-whatsapp') %>
+<script src="/js/main.js" defer></script>
+<script src="/js/hero.js" defer></script>
+<script src="/js/partners.js" defer></script>
+<script src="/js/directory.js" defer></script>
+</body>
+</html>

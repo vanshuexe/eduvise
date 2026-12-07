@@ -1,0 +1,41 @@
+<section class="section global-scholarship-section" id="scholarships" aria-labelledby="global-scholarship-title">
+  <div class="wrap">
+    <div class="global-scholarship-heading">
+      <span>Study abroad</span>
+      <span>Scholarships &amp; application support</span>
+    </div>
+    <div class="global-scholarship-grid">
+      <div class="global-scholarship-copy">
+        <h2 id="global-scholarship-title">Global scholarships.<br/>Personal guidance.</h2>
+        <p>Explore funding options across countries. We help you understand the awards, compare your options and prepare your application.</p>
+        <div class="global-destinations" aria-label="Scholarship destinations">
+          <% for (const [name, code] of [['Germany', 'de'], ['Italy', 'it'], ['Hungary', 'hu'], ['UK', 'gb']]) { %>
+            <span>
+              <% if (code === 'hu') { %>
+                <img src="/images/flags/hungary.svg" alt="" width="27" height="19"/>
+              <% } else { %>
+                <svg aria-hidden="true" viewBox="0 0 28 20" width="27" height="19"><use href="/images/flags/sprite.svg#<%= code %>"/></svg>
+              <% } %>
+              <%= name %>
+            </span>
+          <% } %>
+          <small>And other destinations</small>
+        </div>
+        <div class="global-scholarship-actions">
+          <a class="global-scholarship-primary" href="#directory" id="explore-global-scholarships">Explore scholarships <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          <a class="global-scholarship-contact" href="#enquiry">Talk to an adviser</a>
+        </div>
+      </div>
+      <div class="global-scholarship-support">
+        <h3>From choosing an award<br/>to preparing your application.</h3>
+        <ol>
+          <li><span aria-hidden="true">01</span><div><h4>Find the right funding</h4><p>Compare government awards, university scholarships and tuition waivers.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><h4>Check your eligibility</h4><p>Understand the academic, nationality and financial criteria for each award.</p></div></li>
+          <li><span aria-hidden="true">03</span><div><h4>Plan the application</h4><p>Organise deadlines, transcripts, references and other required documents.</p></div></li>
+          <li><span aria-hidden="true">04</span><div><h4>Know what’s covered</h4><p>Review tuition support, living allowances, renewal rules and remaining costs.</p></div></li>
+        </ol>
+      </div>
+    </div>
+    <p class="global-scholarship-note">Award availability, funding and eligibility depend on the country, institution and programme. Selection is determined by the scholarship provider.</p>
+  </div>
+</section>

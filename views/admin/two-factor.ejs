@@ -1,0 +1,36 @@
+<%- include('partials/head', { title, bodyClass: 'auth-body' }) %>
+<div class="auth-card">
+  <div class="auth-brand">
+    <div>
+      <img src="/images/eduvise-logo.jpg" alt="Eduvise Global logo"/>
+    </div>
+    <div>
+      <span class="eyebrow">STEP 2 OF 2</span>
+      <h1>Two-factor verification.</h1>
+      <p>Enter the current six-digit code from your authenticator app. Codes change every 30 seconds. After five incorrect attempts you will be signed out.</p>
+    </div>
+  </div>
+
+  <div class="auth-form">
+    <h2>Authenticator code</h2>
+    <p>Open Google Authenticator, Microsoft Authenticator, 1Password or Authy.</p>
+
+    <% if (error) { %>
+      <div class="alert error" role="alert"><%= error %></div>
+    <% } %>
+
+    <form method="post" action="/admin/2fa" autocomplete="off">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+      <label for="code">Six-digit code</label>
+      <input class="code-input" id="code" name="code" type="text" inputmode="numeric"
+             autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required autofocus/>
+      <button class="btn gold" type="submit">Verify and open dashboard</button>
+    </form>
+
+    <p class="auth-help">
+      <a href="/admin/login">← Start over</a><br/>
+      If you have lost access to your authenticator, restore the secret from your deployment environment or run the admin setup command again.
+    </p>
+  </div>
+</div>
+<%- include('partials/foot') %>

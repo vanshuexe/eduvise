@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+dist/
+
+# Secrets and generated credentials
+.env
+.env.*
+!.env.example
+admin-2fa.png
+
+# Database
+data/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Test output
+coverage/

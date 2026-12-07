@@ -1,0 +1,10 @@
+Hello,
+
+Please take over the Eduvise Global website for final development and launch at eduviseglobal.in. I am sharing the current V21 HTML frontend source and a developer handover README.
+
+Please preserve the approved blue-and-gold design, existing content, founder section, university and student galleries, and the original white-background logo watermark. Complete and securely connect all enquiry forms (student admissions, university partnerships, Class 12 Board and CUET study materials), add a protected owner-only dashboard with two-factor authentication, and test the website thoroughly before launch.
+
+Please provide a staging link for my approval, a clear hosting/backend plan, and a list of ongoing costs. The domain, hosting, database, and admin accounts must remain under my ownership.
+
+Thank you,
+Eduvise Global

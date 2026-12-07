@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<%
+const staticMode = typeof staticSite !== 'undefined' && staticSite;
+%>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#081b3b"/>
+  <title>Privacy Notice | Eduvise Global</title>
+  <meta name="description" content="<%= staticMode ? 'How Eduvise Global handles enquiries sent through WhatsApp from this static website.' : 'How Eduvise Global collects, uses, stores and protects the information you submit through this website.' %>"/>
+  <meta name="robots" content="index,follow"/>
+  <link rel="canonical" href="<%= siteUrl %>/privacy"/>
+  <link rel="icon" href="/images/eduvise-logo.jpg" type="image/jpeg"/>
+  <link rel="preload" as="font" crossorigin href="/fonts/plus-jakarta-sans-latin.woff2" type="font/woff2"/>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body>
+<%- include('partials/header') %>
+<main id="main-content" tabindex="-1">
+  <section class="section pale">
+    <div class="wrap">
+      <article class="legal-page">
+        <span class="kicker">Your information</span>
+        <h1>Privacy Notice</h1>
+        <p class="legal-meta">Last updated: <%= year %> · Applies to eduviseglobal.in and enquiries submitted through this website.</p>
+
+        <p>Eduvise Global (“we”, “us”) provides college admissions, career guidance, scholarship support and study-material registration for students. This notice explains what we collect through this website, why we collect it, and the choices you have.</p>
+
+        <% if (staticMode) { %>
+          <div class="legal-callout">
+            <strong>In short:</strong> this static website prepares a WhatsApp message from the details you enter. Nothing is sent until you review the message and tap Send. The website itself does not store form submissions.
+          </div>
+        <% } else { %>
+          <div class="legal-callout">
+            <strong>In short:</strong> we collect only the details you type into an enquiry form, use them to respond to you, store them securely, and never sell them. You can ask us to correct or delete your information at any time.
+          </div>
+        <% } %>
+
+        <h2>1. Information we collect</h2>
+        <p>Depending on the form you use, we may collect:</p>
+        <ul>
+          <li><strong>Student enquiries:</strong> name, phone/WhatsApp number, email address, preferred course, study preference, current qualification, city/state and your question.</li>
+          <li><strong>Study-material requests:</strong> name, phone number, email address, Class 12 stream or preferred course after Class 12, and the exam you are preparing for.</li>
+          <li><strong>University partnership enquiries:</strong> institution name, contact person, designation, official email, phone number, collaboration type and proposal.</li>
+          <li><strong>Career applications:</strong> name, email, phone, area of interest, qualification, experience and a short description about you.</li>
+        </ul>
+        <% if (staticMode) { %>
+          <p>When you submit a form, your browser opens WhatsApp with a prefilled message. The details are sent only if you choose to tap Send in WhatsApp. We do not use advertising or analytics cookies on the public website.</p>
+        <% } else { %>
+          <p>We also record the time an enquiry was submitted and a reference number. We do not use advertising or analytics cookies on the public website.</p>
+        <% } %>
+
+        <h2>2. Why we use it</h2>
+        <ul>
+          <li>To respond to your enquiry and provide the guidance or resources you asked for.</li>
+          <li>To contact you about admissions, scholarships, study material, partnerships or recruitment where relevant to your request.</li>
+          <% if (staticMode) { %>
+            <li>To respond to the WhatsApp message you choose to send and follow up on your request.</li>
+          <% } else { %>
+            <li>To keep a record of enquiries so our team can follow up and improve our service.</li>
+            <li>To protect the website against spam, abuse and unauthorised access.</li>
+          <% } %>
+        </ul>
+
+        <h2>3. Consent and students under 18</h2>
+        <p>We ask you to tick a consent statement before submitting a form. You may withdraw consent at any time by contacting us, and we will stop using your information for follow-up unless we are required to keep it by law.</p>
+        <p>If you are under 18, please use these forms with the knowledge and consent of a parent or guardian.</p>
+
+        <h2>4. How we store and protect it</h2>
+        <% if (staticMode) { %>
+          <p>This static website does not receive or store form submissions. If you choose to send the prefilled message, it is handled through WhatsApp and may appear in your and Eduvise Global's WhatsApp conversations. WhatsApp processes messages under its own privacy policy.</p>
+        <% } else { %>
+          <p>Enquiries are stored in a restricted database on our hosting provider. Access is limited to authorised Eduvise Global staff through a password-protected dashboard that requires two-factor authentication. Data is transmitted over HTTPS in production. We apply rate limiting and server-side validation to reduce spam and abuse.</p>
+        <% } %>
+        <p>No method of transmission or storage is completely secure. If you believe your information has been compromised, contact us immediately.</p>
+
+        <h2>5. Sharing</h2>
+        <p>We do not sell your personal information. We may share it with:</p>
+        <ul>
+          <% if (staticMode) { %>
+            <li><strong>WhatsApp</strong> when you choose to send a message through the app or website. Its own privacy policy applies.</li>
+          <% } else { %>
+            <li><strong>Service providers</strong> who host the website, store the database or send email on our behalf, under appropriate confidentiality obligations.</li>
+          <% } %>
+          <li><strong>Universities or partner institutions</strong> only where this is necessary to process an admission or partnership request you have made, and only with your knowledge.</li>
+          <li><strong>Authorities</strong> where required by applicable law or to protect legal rights.</li>
+        </ul>
+        <p>If you choose to continue a conversation on WhatsApp, that conversation is also governed by WhatsApp’s own privacy policy.</p>
+
+        <h2>6. Retention</h2>
+        <% if (staticMode) { %>
+          <p>This static website does not keep a copy of form submissions or create enquiry records. Messages you send are retained in WhatsApp conversations; contact us if you want us to remove a conversation from Eduvise Global's account.</p>
+        <% } else { %>
+          <p>We keep enquiry records for up to 24 months after the last contact, unless a longer period is required for an active admission, partnership or legal obligation. After that, records are deleted or anonymised. You can request earlier deletion.</p>
+        <% } %>
+
+        <h2>7. Your rights</h2>
+        <p>You can ask us to:</p>
+        <ul>
+          <li>confirm what information we hold about you;</li>
+          <li>correct inaccurate details;</li>
+          <li>delete your information, subject to legal requirements;</li>
+          <li>withdraw consent or ask us to stop contacting you.</li>
+        </ul>
+        <p>To make a request, email <a href="mailto:Eduvise.Career@gmail.com">Eduvise.Career@gmail.com</a> or call <a href="tel:+919707612678">+91 9707612678</a> or <a href="tel:+919394448338">+91 9394448338</a>. Please include enough detail for us to identify your enquiry. We aim to respond within a reasonable period.</p>
+
+        <h2>8. Cookies</h2>
+        <% if (staticMode) { %>
+          <p>The public website does not set advertising or analytics cookies. This static version does not include the owner dashboard or set an administrator session cookie.</p>
+        <% } else { %>
+          <p>The public website does not set advertising or analytics cookies. The owner dashboard uses a single essential session cookie, available only after sign-in, to keep the administrator logged in securely. It is not used to track visitors.</p>
+        <% } %>
+
+        <h2>9. Changes to this notice</h2>
+        <p>We may update this notice as our services or legal obligations change. The latest version will always be published on this page with the updated date.</p>
+
+        <h2>10. Contact</h2>
+        <p>
+          Eduvise Global · College &amp; Career Experts<br/>
+          Nefa Gate, Main Tin Ali, Rowriah, Jorhat, Assam 785004<br/>
+          Email: <a href="mailto:Eduvise.Career@gmail.com">Eduvise.Career@gmail.com</a><br/>
+          Phone: <a href="tel:+919707612678">+91 9707612678</a>, <a href="tel:+919394448338">+91 9394448338</a>
+        </p>
+
+        <p style="margin-top:34px"><a class="btn dark" href="/">← Back to the website</a></p>
+      </article>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
+<%- include('partials/float-whatsapp') %>
+</body>
+</html>

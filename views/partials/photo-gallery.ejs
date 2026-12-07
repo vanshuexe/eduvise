@@ -1,0 +1,24 @@
+<section class="section photo-gallery<%= album.variant ? ' photo-gallery--alt' : '' %>" id="<%= album.id %>">
+  <div class="wrap">
+    <div class="pg-head">
+      <div>
+        <span class="pg-kicker"><%= album.kicker %></span>
+        <h2><%= album.heading %></h2>
+      </div>
+      <p class="pg-intro"><%= album.intro %></p>
+    </div>
+
+    <div class="afg-grid" id="<%= album.gridId %>">
+      <% album.photos.forEach((photo, index) => { %>
+        <button aria-label="Open photograph <%= index + 1 %> of <%= album.photos.length %> from the <%= album.album %> gallery" class="afg-photo" data-album="<%= album.album %>" type="button">
+          <img alt="<%= photo.alt %>" loading="lazy" width="<%= photo.width %>" height="<%= photo.height %>" src="<%= photo.src %>"/>
+        </button>
+      <% }) %>
+    </div>
+
+    <div class="pg-foot">
+      <span><%= album.count %> photographs · <%= album.place %></span>
+      <a href="https://wa.me/919707612678?text=Hello%20Eduvise%20Global%2C%20I%20would%20like%20career%20counselling%20guidance." target="_blank" rel="noopener">Talk to a counsellor →</a>
+    </div>
+  </div>
+</section>

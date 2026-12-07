@@ -1,0 +1,64 @@
+<section class="section directory-section" id="directory">
+  <div class="wrap">
+    <div class="directory-intro">
+      <div>
+        <span class="directory-kicker">Opportunities</span>
+        <h2>Find a university<br/>or scholarship</h2>
+      </div>
+      <p>Choose where you want to study, then narrow the list to fit your plans.</p>
+    </div>
+
+    <div class="directory-filters">
+      <fieldset class="directory-scope">
+        <legend>Study destination</legend>
+        <div class="scope-switch">
+          <label><input type="radio" name="catalog-scope" value="India" checked/><span><img class="directory-flag" src="/images/flags/india.svg" alt=""/>India</span></label>
+          <label><input type="radio" name="catalog-scope" value="Abroad"/><span><svg class="scope-globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Abroad</span></label>
+        </div>
+      </fieldset>
+      <label class="filter-field" id="directory-location-label">
+        <span class="filter-label">State</span>
+        <span class="filter-control">
+          <span class="directory-selected-flag" id="directory-selected-flag" aria-hidden="true" hidden></span>
+          <svg class="filter-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          <select id="directory-location"><option value="">All states</option></select>
+        </span>
+      </label>
+      <label class="filter-field">
+        <span class="filter-label">Course</span>
+        <span class="filter-control">
+          <svg class="filter-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="directory-course" type="search" placeholder="Search course or field"/>
+        </span>
+      </label>
+      <label class="filter-field">
+        <span class="filter-label">Annual budget (INR)</span>
+        <span class="filter-control">
+          <span class="filter-symbol" aria-hidden="true">₹</span>
+          <input id="directory-budget" type="number" min="0" placeholder="Any budget"/>
+        </span>
+      </label>
+      <label class="directory-check"><input id="directory-scholarship-only" type="checkbox"/><span>Scholarships only</span></label>
+    </div>
+
+    <div class="directory-guides" aria-label="Explore international scholarships">
+      <div><strong>International scholarships</strong><p>Choose a country to compare funding, study levels, eligibility and application requirements.</p></div>
+      <div class="directory-guide-countries">
+        <% for (const [country, code, label] of [['Germany', 'de', 'Germany'], ['Italy', 'it', 'Italy'], ['Hungary', 'hu', 'Hungary'], ['United Kingdom', 'gb', 'UK']]) { %>
+          <div class="directory-guide-country">
+            <button type="button" data-scholarship-country="<%= country %>" aria-pressed="false" disabled>
+              <% if (code === 'hu') { %><img class="directory-flag" src="/images/flags/hungary.svg" alt=""/>
+              <% } else { %><svg class="directory-flag" aria-hidden="true" viewBox="0 0 28 20"><use href="/images/flags/sprite.svg#<%= code %>"/></svg><% } %>
+              <span><strong><%= label %></strong><small>Scholarships</small></span><svg class="country-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        <% } %>
+      </div>
+    </div>
+    <details class="directory-results-panel" id="directory-results-panel">
+      <summary><span>View universities &amp; scholarships</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
+      <div class="directory-status"><p class="directory-count" id="directory-count" role="status">Loading opportunities…</p></div>
+      <div class="directory-results" id="directory-results"></div>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+<%- include('partials/head', { title, bodyClass: 'admin' }) %>
+<header class="admin-top"><a class="admin-brand" href="/admin">EDUVISE GLOBAL <span>Admin</span></a><nav><a href="/admin">Enquiries</a><a href="/" target="_blank" rel="noopener">View website ↗</a></nav></header>
+<main class="admin-main catalog-admin">
+  <div class="admin-heading"><div><h1>University &amp; scholarship directory</h1><p>Add countries and states, then maintain universities, courses and scholarships.</p></div></div>
+  <section class="panel">
+    <h2><%= item?.id ? 'Edit entry' : 'Add entry' %></h2>
+    <% if (error) { %><p role="alert"><%= error %></p><% } %>
+    <form method="post" action="/admin/catalog" class="catalog-admin-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+      <% if (item?.id) { %><input type="hidden" name="id" value="<%= item.id %>"/><% } %>
+      <label>Type<select name="kind" required><% kinds.forEach((kind) => { %><option value="<%= kind %>" <%= item?.kind === kind ? 'selected' : '' %>><%= kind[0].toUpperCase() + kind.slice(1) %></option><% }) %></select></label>
+      <label>Name<input name="name" required value="<%= item?.name || '' %>"/></label>
+      <label>Country<input name="country" list="countries" value="<%= item?.country || '' %>" placeholder="India or Hungary"/></label>
+      <label>State<input name="state" list="states" value="<%= item?.state || '' %>" placeholder="For India entries"/></label>
+      <label>University<input name="university" list="universities" value="<%= item?.university || '' %>" placeholder="For courses and university scholarships"/></label>
+      <label>Course or field<input name="course" value="<%= item?.course || '' %>"/></label>
+      <label>Eligibility<input name="eligibility" value="<%= item?.eligibility || '' %>"/></label>
+      <label>Fees<input name="fees" value="<%= item?.fees || '' %>" placeholder="e.g. annual tuition"/></label>
+      <label>Annual budget in INR<input name="budget" inputmode="numeric" type="number" min="0" value="<%= item?.budget ?? '' %>"/></label>
+      <label>Funding<select name="funding"><% ['', 'Fully funded', 'Partially funded', 'Other'].forEach((value) => { %><option value="<%= value %>" <%= item?.funding === value ? 'selected' : '' %>><%= value || 'Select funding' %></option><% }) %></select></label>
+      <label>Scholarship amount<input name="amount" value="<%= item?.amount || '' %>" placeholder="e.g. EUR 1,200 per month"/></label>
+      <label>What’s included<input name="included" value="<%= item?.included || '' %>" placeholder="e.g. tuition, living allowance, insurance"/></label>
+      <label>Scholarship source<select name="source"><% ['', 'State government', 'Central government', 'Government', 'University'].forEach((value) => { %><option value="<%= value %>" <%= item?.source === value ? 'selected' : '' %>><%= value || 'Select source' %></option><% }) %></select></label>
+      <label class="wide">Admission requirements<textarea name="requirements"><%= item?.requirements || '' %></textarea></label>
+      <label class="wide">Details<textarea name="details"><%= item?.details || '' %></textarea></label>
+      <button class="btn" type="submit"><%= item?.id ? 'Save changes' : 'Add entry' %></button>
+      <% if (item?.id) { %><a class="btn ghost" href="/admin/catalog">Cancel</a><% } %>
+      <datalist id="countries"><% items.filter((entry) => entry.kind === 'country').forEach((entry) => { %><option value="<%= entry.name %>"></option><% }) %></datalist>
+      <datalist id="states"><% items.filter((entry) => entry.kind === 'state').forEach((entry) => { %><option value="<%= entry.name %>"></option><% }) %></datalist>
+      <datalist id="universities"><% items.filter((entry) => entry.kind === 'university').forEach((entry) => { %><option value="<%= entry.name %>"></option><% }) %></datalist>
+    </form>
+  </section>
+  <section class="panel"><h2>Published entries</h2><div class="table-wrap"><table class="data"><thead><tr><th>Type</th><th>Name</th><th>Location</th><th></th></tr></thead><tbody>
+    <% items.forEach((entry) => { %><tr><td><%= entry.kind %></td><td><strong><%= entry.name %></strong></td><td><%= [entry.state, entry.country].filter(Boolean).join(', ') %></td><td class="catalog-actions"><a class="btn ghost" href="/admin/catalog/<%= entry.id %>">Edit</a><form method="post" action="/admin/catalog/<%= entry.id %>/delete" onsubmit="return confirm('Remove this entry?')"><input type="hidden" name="_csrf" value="<%= csrfToken %>"/><button class="btn ghost" type="submit">Remove</button></form></td></tr><% }) %>
+  </tbody></table></div></section>
+</main>
+<%- include('partials/foot') %>

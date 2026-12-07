@@ -1,0 +1,320 @@
+<%
+const institutions = (typeof catalogItems === 'undefined' ? [] : catalogItems).filter((item) => item.kind === 'university' && item.country);
+const countries = [...new Set(institutions.map((item) => item.country))].sort((a, b) => {
+  const priority = ['India', 'Hungary'];
+  const aRank = priority.indexOf(a); const bRank = priority.indexOf(b);
+  if (aRank !== -1 || bRank !== -1) return (aRank === -1 ? 2 : aRank) - (bRank === -1 ? 2 : bRank);
+  return a.localeCompare(b);
+});
+const indiaStates = [...new Set(institutions.filter((item) => item.country === 'India').map((item) => item.state || 'Other states'))].sort((a, b) => a.localeCompare(b));
+const countryCodes = {
+  Austria: 'at', Belgium: 'be', China: 'cn', Cyprus: 'cy', Denmark: 'dk', Finland: 'fi', France: 'fr',
+  Germany: 'de', Greece: 'gr', Ireland: 'ie', Italy: 'it', Japan: 'jp', Lithuania: 'lt', Malta: 'mt',
+  Netherlands: 'nl', 'New Zealand': 'nz', Poland: 'pl', 'South Korea': 'kr', Spain: 'es', Sweden: 'se',
+  Switzerland: 'ch', 'United Arab Emirates': 'ae', 'United Kingdom': 'gb',
+};
+const logos = {
+  "Adema University School": "/images/partners/official/official-adema-university-school.png",
+  "American University of Ras Al Khaimah": "/images/partners/official/official-american-university-of-ras-al-khaimah.webp",
+  "Barcelona Technology School": "/images/partners/official/official-barcelona-technology-school.svg",
+  "Berlin School of Business and Innovation (BSBI), Barcelona and Madrid": "/images/partners/official/official-berlin-school-of-business-and-innovation-bsbi-barcelona-and-madrid.png",
+  "Cesar Ritz": "/images/partners/official/official-cesar-ritz.svg",
+  "Curtin University, Dubai": "/images/partners/official/official-curtin-university-dubai.png",
+  "Daegu University, Gyeongsan": "/images/partners/official/official-daegu-university-gyeongsan.png",
+  "Dubai Institute of Design and Innovation (DIDI)": "/images/partners/official/official-dubai-institute-of-design-and-innovation-didi.svg",
+  "Ecole Crea Geneva": "/images/partners/official/official-ecole-crea-geneva.png",
+  "eie European Business School, Malta (EU)": "/images/partners/official/official-eie-european-business-school-malta-eu.png",
+  "ENAE Business School": "/images/partners/official/official-enae-business-school.png",
+  "EU Business School (Spain)": "/images/partners/official/official-eu-business-school-spain.svg",
+  "EU Business School, Switzerland": "/images/partners/official/official-eu-business-school-switzerland.svg",
+  "Euncet Business School": "/images/partners/official/official-euncet-business-school.svg",
+  "Halmstad University": "/images/partners/official/official-halmstad-university.svg",
+  "Heriot Watt University - Dubai": "/images/partners/official/official-heriot-watt-university-dubai.webp",
+  "Hotel & Tourism Management Institute Switzerland (HTMi)": "/images/partners/official/official-hotel-tourism-management-institute-switzerland-htmi.png",
+  "Hotel Institute Montreux (HIM)": "/images/partners/official/official-hotel-institute-montreux-him.png",
+  "Instituto Europeo di Design - IED": "/images/partners/official/official-istituto-europeo-di-design-ied.svg",
+  "International Management Institute": "/images/partners/official/official-international-management-institute.png",
+  "Jonkoping University": "/images/partners/official/official-jonkoping-university.svg",
+  "Karlstad University, Karlstad": "/images/partners/official/official-karlstad-university-karlstad.png",
+  "King's College London (KCL)": "/images/partners/official/official-king-s-college-london-kcl.svg",
+  "Kristianstad University": "/images/partners/official/official-kristianstad-university.webp",
+  "LearnKey Institute, Malta": "/images/partners/official/official-learnkey-institute-malta.png",
+  "Les Roches, Marbella Campus": "/images/partners/official/official-les-roches-marbella-campus.svg",
+  "London School of Commerce, Malta": "/images/partners/official/official-london-school-of-commerce-malta.svg",
+  "Murdoch University - Dubai": "/images/partners/official/official-murdoch-university-dubai.svg",
+  "Queen's University Belfast": "/images/partners/official/official-queen-s-university-belfast.svg",
+  "Rochester Institute of Technology Dubai (RIT Dubai)": "/images/partners/official/official-rochester-institute-of-technology-dubai-rit-dubai.png",
+  "Saint Martin's Institute of Higher Education Malta": "/images/partners/official/official-saint-martin-s-institute-of-higher-education-malta.png",
+  "Skema Business School, Suzhou, China": "/images/partners/official/official-skema-business-school-suzhou-china.svg",
+  "Swiss Education Academy": "/images/partners/official/official-swiss-education-academy.png",
+  "Swiss Hotel Management School (SHMS)": "/images/partners/official/official-swiss-hotel-management-school-shms.png",
+  "Swiss School of Business and Management (SSBM), Geneva": "/images/partners/official/official-swiss-school-of-business-and-management-ssbm-geneva.png",
+  "UCAM International": "/images/partners/official/official-ucam-international.webp",
+  "UDIT-University of Design, Innovation and Technology": "/images/partners/official/official-udit-university-of-design-innovation-and-technology.jpg",
+  "UNIE University": "/images/partners/official/official-unie-university.png",
+  "University of Central Lancashire - Cyprus": "/images/partners/official/official-university-of-central-lancashire-cyprus.png",
+  "University of Limassol, Cyprus": "/images/partners/official/official-university-of-limassol-cyprus.png",
+  "University West": "/images/partners/official/official-university-west.svg",
+  "Woosong University, South Korea": "/images/partners/official/official-woosong-university-south-korea.png",
+  "AcademyEX, Auckland": "/images/partners/official/official-academyex-auckland.svg",
+  "Arden University Berlin Study Center": "/images/partners/official/official-arden-university-berlin-study-center.svg",
+  "Berlin School of Business and Innovation (BSBI), Berlin and Hamburg": "/images/partners/official/official-berlin-school-of-business-and-innovation-bsbi-berlin-and-hamburg.png",
+  "CBS University of Applied Sciences, Cologne": "/images/partners/official/official-cbs-university-of-applied-sciences-cologne.svg",
+  "DOMUS Academy": "/images/partners/official/official-domus-academy.svg",
+  "EBS University": "/images/partners/official/official-ebs-university.jpg",
+  "Fachhochschule des Mittelstands (FHM) University of Applied Sciences": "/images/partners/official/official-fachhochschule-des-mittelstands-fhm-university-of-applied-sciences.svg",
+  "GISMA University of Applied Sciences": "/images/partners/official/official-gisma-university-of-applied-sciences.png",
+  "Istituto Europeo di Design - IED": "/images/partners/official/official-istituto-europeo-di-design-ied.svg",
+  "Karelia University of Applied Sciences": "/images/partners/official/official-karelia-university-of-applied-sciences.png",
+  "LAB University of Applied Sciences": "/images/partners/official/official-lab-university-of-applied-sciences.svg",
+  "Lancaster University, Leipzig": "/images/partners/official/official-lancaster-university-leipzig.jpg",
+  "Limerick University of (UL)": "/images/partners/official/official-limerick-university-of-ul.svg",
+  "LUISS Guido Carli": "/images/partners/official/official-luiss-guido-carli.webp",
+  "LUT University, Lappeenranta": "/images/partners/official/official-lut-university-lappeenranta.svg",
+  "NABA-Nuova Accademia Di Belle Arti, Milan/Rome": "/images/partners/official/official-naba-nuova-accademia-di-belle-arti-milan-rome.svg",
+  "New Zealand Management Academies (NZMA), Auckland": "/images/partners/official/official-new-zealand-management-academies-nzma-auckland.png",
+  "North Tec": "/images/partners/official/official-north-tec.png",
+  "Rome University of Fine Arts (RUFA)": "/images/partners/official/official-rome-university-of-fine-arts-rufa.webp",
+  "Satakunta University of Applied Sciences - SAMK": "/images/partners/official/official-satakunta-university-of-applied-sciences-samk.svg",
+  "Steinbeis University": "/images/partners/official/official-steinbeis-university.webp",
+  "Technological University Dublin (Dublin Institute of Technology)": "/images/partners/official/official-technological-university-dublin-dublin-institute-of-technology.png",
+  "Trinity College Dublin": "/images/partners/official/official-trinity-college-dublin.png",
+  "University College Cork (UCC)": "/images/partners/official/official-university-college-cork-ucc.svg",
+  "University College Dublin (UCD)": "/images/partners/official/official-university-college-dublin-ucd.png",
+  "University of Canterbury": "/images/partners/official/official-university-of-canterbury.png",
+  "University of Molise (Università degli Studi del Molise)": "/images/partners/official/official-university-of-molise-universita-degli-studi-del-molise.svg",
+  "Whitecliffe College": "/images/partners/official/official-whitecliffe-college.png",
+  "Birmingham University": "/images/partners/official/official-birmingham-university.svg",
+  "Bristol University": "/images/partners/official/official-bristol-university.svg",
+  "Buckinghamshire New University": "/images/partners/official/official-buckinghamshire-new-university.svg",
+  "CEFAM, International School of Management": "/images/partners/official/official-cefam-international-school-of-management.png",
+  "Edinburgh Business School, University of Edinburgh": "/images/partners/official/official-edinburgh-business-school-university-of-edinburgh.svg",
+  "Exeter University": "/images/partners/official/official-exeter-university.webp",
+  "Glasgow University": "/images/partners/official/official-glasgow-university.svg",
+  "Greenwich University": "/images/partners/official/official-greenwich-university.png",
+  "Huddersfield University": "/images/partners/official/official-huddersfield-university.png",
+  "Lancaster University": "/images/partners/official/official-lancaster-university.png",
+  "Liverpool University (London Campus)": "/images/partners/official/official-liverpool-university-london-campus.png",
+  "Manchester University": "/images/partners/official/official-manchester-university.png",
+  "Northumbria University": "/images/partners/official/official-northumbria-university.gif",
+  "Nottingham University": "/images/partners/official/official-nottingham-university.svg",
+  "Sheffield Hallam University": "/images/partners/official/official-sheffield-hallam-university.svg",
+  "Sheffield University": "/images/partners/official/official-sheffield-university.png",
+  "Southampton University": "/images/partners/official/official-southampton-university.svg",
+  "Sunderland University": "/images/partners/official/official-sunderland-university.svg",
+  "University of Huddersfield (London)": "/images/partners/official/official-huddersfield-university.png",
+  "York University": "/images/partners/official/official-york-university.svg",
+  "Atelier Chardon Savard": "/images/partners/official/official-atelier-chardon-savard.svg",
+  "Clermont School of Business": "/images/partners/official/official-clermont-school-of-business.svg",
+  "De Vinci Higher Education": "/images/partners/official/official-de-vinci-higher-education.png",
+  "ECE Engineering School": "/images/partners/official/official-ece-engineering-school.png",
+  "ESAIP Graduate School of Engineering": "/images/partners/official/official-esaip-graduate-school-of-engineering.png",
+  "ESLSCA Business School, Paris": "/images/partners/official/official-eslsca-business-school-paris.png",
+  "HEIP, School of International and Political Studies": "/images/partners/official/official-heip-school-of-international-and-political-studies.png",
+  "INSEEC Business School": "/images/partners/official/official-inseec-business-school.svg",
+  "Institut supérieur d`électronique de Paris (ISEP)": "/images/partners/official/official-institut-supe-rieur-d-e-lectronique-de-paris-isep.svg",
+  "Institut supérieur du commerce de Paris - ISC, Paris": "/images/partners/official/official-institut-supe-rieur-du-commerce-de-paris-isc-paris.png",
+  "IPSA – Graduate School of Aeronautics & Space Engineering": "/images/partners/official/official-ipsa-graduate-school-of-aeronautics-space-engineering.png",
+  "Montpellier Business School": "/images/partners/official/official-montpellier-business-school.svg",
+  "Paris School of Business": "/images/partners/official/official-paris-school-of-business.png",
+  "Queen Mary University of London Institute in Paris": "/images/partners/wikidata/Q195668-queen-mary-university-of-london.svg",
+  "Rennes School of Business": "/images/partners/official/official-rennes-school-of-business.svg",
+  "Sports Management School, Paris": "/images/partners/official/official-sports-management-school-paris.png",
+  "SupdePub School of Creation and Communication": "/images/partners/official/official-supdepub-school-of-creation-and-communication.svg",
+  "Business & Hotel Management School (BHMS)": "/images/partners/official/official-business-hotel-management-school-bhms.svg",
+  "EAE Business School": "/images/partners/official/official-eae-business-school.webp",
+  "Global Business School (GBS), Malta": "/images/partners/official/official-global-business-school-gbs-malta.svg",
+  "Global College Malta": "/images/partners/official/official-global-college-malta.png",
+  "IBA Kolding, Denmark": "/images/partners/official/official-iba-kolding-denmark.png",
+  "Kazimieras Simonavicius University, Vilnius": "/images/partners/official/official-kazimieras-simonavicius-university-vilnius.png",
+  "Lakeland University": "/images/partners/official/official-lakeland-university.svg",
+  "Les Roches": "/images/partners/official/official-les-roches.svg",
+  "Queen Mary University of London, Malta": "/images/partners/wikidata/Q195668-queen-mary-university-of-london.svg",
+  "University of Birmingham - Dubai": "/images/partners/official/official-birmingham-university.svg",
+  "University of Europe for Applied Sciences, Dubai": "/images/partners/wikidata/Q1017616-university-of-europe-for-applied-sciences.png",
+  "Webster University Athens": "/images/partners/official/official-webster-vienna-private-university.png",
+  "Webster University Geneva": "/images/partners/official/official-webster-vienna-private-university.png",
+  "UC International College, Christchurch": "/images/partners/official/official-university-of-canterbury.png",
+  "Middlesex University - Dubai": "/images/partners/official/Q1760791-middlesex-university.webp",
+  "SMK College of Applied Sciences": "/images/partners/official/official-smk-college-of-applied-sciences.png",
+  "The American College of Greece": "/images/partners/official/official-the-american-college-of-greece.png",
+  "Thomas More - University of Applied Science": "/images/partners/official/official-thomas-more-university-of-applied-science.svg",
+  "UBI Business School - Brussels campus": "/images/partners/official/official-ubi-business-school-brussels-campus.svg",
+  "Universidad Europea": "/images/partners/official/official-universidad-europea.svg",
+  "University of Idaho, Hiroshima Campus": "/images/partners/official/official-university-of-idaho-hiroshima-campus.svg",
+  "Webster Vienna Private University": "/images/partners/official/official-webster-vienna-private-university.png",
+  "Yamanashi Gakuin University – International College of Liberal Arts": "/images/partners/official/official-yamanashi-gakuin-university-international-college-of-liberal-arts.png",
+  "Ajman University": "/images/partners/official/Q12204508-ajman-university.svg",
+  "Canterbury Christ Church University": "/images/partners/official/Q3182956-canterbury-christ-church-university.svg",
+  "DSTI School of Engineering": "/images/partners/official/Q141669645-dsti-school-of-engineering.svg",
+  "Dublin Business School": "/images/partners/official/Q3040524-dublin-business-school.png",
+  "Durham University": "/images/partners/official/Q458393-durham-university.svg",
+  "Eastern Institute of Technology": "/images/partners/official/Q5330219-eastern-institute-of-technology.png",
+  "Edinburgh Napier University": "/images/partners/official/Q1277357-edinburgh-napier-university.png",
+  "Hanken School of Economics": "/images/partners/official/Q1558586-hanken-school-of-economics.png",
+  "Institut Supérieur de Marketing du Luxe": "/images/partners/official/Q25212528-institut-supe-rieur-de-marketing-du-luxe.png",
+  "Kyungdong University": "/images/partners/official/Q16092702-kyungdong-university.png",
+  "Leeds Beckett University": "/images/partners/official/Q2392351-leeds-beckett-university.png",
+  "Link Campus University": "/images/partners/official/Q3833046-link-campus-university.webp",
+  "Manukau Institute of Technology": "/images/partners/official/Q12061476-manukau-institute-of-technology.png",
+  "Massey University": "/images/partners/official/Q1134606-massey-university.webp",
+  "Middlesex University": "/images/partners/official/Q1760791-middlesex-university.webp",
+  "National College of Ireland": "/images/partners/official/Q15261111-national-college-of-ireland.png",
+  "Nelson Marlborough Institute of Technology": "/images/partners/official/Q6990636-nelson-marlborough-institute-of-technology.svg",
+  "Rome Business School": "/images/partners/official/Q29366803-rome-business-school.png",
+  "Southern Institute of Technology": "/images/partners/official/Q7570038-southern-institute-of-technology.png",
+  "Swansea University": "/images/partners/official/Q1420500-swansea-university.png",
+  "Teesside University": "/images/partners/official/Q3695910-teesside-university.png",
+  "Tio Business School": "/images/partners/official/Q2463181-tio-business-school.svg",
+  "Turku University of Applied Sciences": "/images/partners/official/Q7855557-turku-university-of-applied-sciences.png",
+  "Universal College of Learning": "/images/partners/official/Q7893913-universal-college-of-learning.svg",
+  "University of Chester": "/images/partners/official/Q762243-university-of-chester.jpg",
+  "University of Eastern Finland": "/images/partners/official/Q2093139-university-of-eastern-finland.svg",
+  "University of Information Technology and Management in Rzeszow": "/images/partners/official/Q962329-university-of-information-technology-and-management-in-rzeszow.svg",
+  "University of Jyväskylä": "/images/partners/official/Q578326-university-of-jyva-skyla.svg",
+  "University of Law": "/images/partners/official/Q9357897-university-of-law.webp",
+  "University of Skövde": "/images/partners/official/Q1464114-university-of-sko-vde.png",
+  "University of Surrey": "/images/partners/official/Q546976-university-of-surrey.svg",
+  "University of Turku": "/images/partners/official/Q501841-university-of-turku.jpg",
+  "University of Waikato": "/images/partners/official/Q606140-university-of-waikato.svg",
+  "University of West London": "/images/partners/official/Q2007778-university-of-west-london.svg",
+  "Cardiff University": "/images/partners/wikidata/Q1035745-cardiff-university.svg",
+  "CBS International Business School": "/images/partners/wikidata/Q1110267-cbs-international-business-school.png",
+  "Coventry University": "/images/partners/wikidata/Q1138080-coventry-university.png",
+  "Emlyon Business School": "/images/partners/wikidata/Q1795504-emlyon-business-school.png",
+  "ESCE International Business School": "/images/partners/wikidata/Q3578512-esce-international-business-school.png",
+  "Lincoln University": "/images/partners/wikidata/Q1048626-lincoln-university.jpg",
+  "Munich Business School": "/images/partners/wikidata/Q1311824-munich-business-school.gif",
+  "Queen Mary University of London": "/images/partners/wikidata/Q195668-queen-mary-university-of-london.svg",
+  "Radboud University": "/images/partners/wikidata/Q632004-radboud-university.gif",
+  "Strate School of Design": "/images/partners/wikidata/Q1028682-strate-school-of-design.png",
+  "University of Europe for Applied Sciences": "/images/partners/wikidata/Q1017616-university-of-europe-for-applied-sciences.png",
+  "University of Nicosia": "/images/partners/wikidata/Q338645-university-of-nicosia.svg",
+  "University of Otago": "/images/partners/wikidata/Q1201513-university-of-otago.jpg",
+  "University of Oxford": "/images/partners/wikidata/Q34433-university-of-oxford.svg",
+  "Aston University": "/images/partners/aston.svg",
+  "Auckland University of Technology": "/images/partners/aut.jpg",
+  "Abu Dhabi University": "/images/partners/adu.svg",
+  "Dublin City University (DCU)": "/images/partners/dcu.png",
+  "Aalto University": "/images/partners/aalto.png",
+  "Constructor University - formerly known as Jacobs University Bremen (JUB)": "/images/partners/constructor.svg",
+  "(On Campus Paris) Kedge Business School": "/images/partners/kedge.svg",
+  "KEDGE Business School": "/images/partners/kedge.svg",
+  "Kedge Business School": "/images/partners/kedge.svg",
+  "Assam down town University": "/images/partner-adtu.png",
+  "Parul University": "/images/partner-parul.png",
+  "Lovely Professional University": "/images/partner-lpu.jpg",
+  "Chandigarh University": "/images/partner-chandigarh.png",
+  "Amity University": "/images/partner-amity.png",
+  "Graphic Era University": "/images/partner-graphic-era.png",
+  "Kaziranga University": "/images/partner-kaziranga.png",
+  "University of Debrecen": "/images/partners/debrecen.svg",
+  "Hungarian University of Sports Science": "/images/partners/tf.svg",
+  "International Business School": "/images/partners/ibs-short.svg",
+  "International Business School (IBS)": "/images/partners/ibs-short.svg",
+  "Budapest Metropolitan University of Applied Science": "/images/partners/metu.png",
+  "Corvinus University of Budapest": "/images/partners/corvinus.png",
+  "John von Neumann University": "/images/partners/neumann.svg",
+  "Wekerle International University": "/images/partners/wekerle.png",
+  "University of Pecs": "/images/partners/pecs-white.svg",
+  "University of Pécs": "/images/partners/pecs-white.svg",
+  "Budapest University of Economics and Business": "/images/partners/bbs.png",
+  "Budapest Business School": "/images/partners/bbs.png",
+  "Semmelweis University": "/images/partners/semmelweis.svg",
+  "Széchenyi István University": "/images/partners/sze.png",
+  "Óbuda University": "/images/partners/obuda-inverse.png",
+};
+const darkLogos = new Set(['University of Pecs', 'University of Pécs', 'Óbuda University', 'Constructor University - formerly known as Jacobs University Bremen (JUB)', 'KEDGE Business School', 'Kedge Business School', '(On Campus Paris) Kedge Business School']);
+const initials = (name) => name.split(/\s+/).filter((word) => !['of', 'the', 'and', 'university', 'in'].includes(word.toLowerCase())).slice(0, 2).map((word) => word[0]).join('').toUpperCase() || name.slice(0, 2).toUpperCase();
+const featuredNames = new Set();
+const featuredCandidates = institutions.filter((item) => logos[item.name] && item.name.toLocaleLowerCase() !== 'budapest university of economics and business').sort((a, b) => {
+  const priority = ['India', 'Hungary'];
+  const aRank = priority.indexOf(a.country); const bRank = priority.indexOf(b.country);
+  if (aRank !== -1 || bRank !== -1) return (aRank === -1 ? 2 : aRank) - (bRank === -1 ? 2 : bRank);
+  return a.country.localeCompare(b.country) || a.name.localeCompare(b.name);
+});
+const featuredInstitutions = featuredCandidates.filter((item) => {
+  const key = logos[item.name];
+  if (featuredNames.has(key)) return false;
+  featuredNames.add(key);
+  return true;
+});
+%>
+<section class="section partner-section" id="university-partners" aria-labelledby="partner-title">
+  <div class="wrap">
+    <div class="network-intro">
+      <div><span>University directory</span><h2 id="partner-title">Find your university</h2></div>
+      <p>Browse by country or select a university below to see its listing.</p>
+    </div>
+
+    <% if (featuredInstitutions.length) { %>
+      <div class="network-shelf-heading">
+        <h3>Featured universities</h3>
+        <div class="network-controls" hidden>
+          <button type="button" class="network-autoplay" aria-controls="network-shelf">Pause</button>
+          <% ['Previous', 'Next'].forEach((direction, i) => { %>
+            <button type="button" aria-label="<%= direction %> featured universities" aria-controls="network-shelf" data-network-step="<%= i ? 1 : -1 %>"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="<%= i ? 'M5 12h14m-6-6 6 6-6 6' : 'M19 12H5m6-6-6 6 6 6' %>"/></svg></button>
+          <% }) %>
+        </div>
+      </div>
+      <div class="network-shelf" id="network-shelf">
+        <% featuredInstitutions.forEach((item) => { %>
+          <a href="#partner-panel-<%= countries.indexOf(item.country) %>" data-featured-country="<%= item.country %>" data-featured-name="<%= item.name %>">
+            <span class="network-logo <%= darkLogos.has(item.name) ? 'on-dark' : '' %>"><img src="<%= logos[item.name] %>" alt="" loading="lazy"/></span>
+            <small><%= item.country %></small><strong><%= item.name %></strong>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <div class="partner-explorer">
+    <div class="partner-country-heading"><h3>Browse by country</h3><p><%= countries.length %> study destinations</p></div>
+    <label class="partner-country-picker">Study destination
+      <select id="partner-country-select">
+        <% countries.forEach((country) => { %><option value="<%= country %>"><%= country %></option><% }) %>
+      </select>
+    </label>
+    <div class="partner-country-nav" aria-label="University destinations">
+      <button class="partner-slide-arrow" id="partner-prev" type="button" aria-label="Previous country"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="partner-country-track" id="partner-country-track" role="group" aria-label="Choose a country">
+        <% countries.forEach((country, index) => { const total = institutions.filter((item) => item.country === country).length; %>
+          <button class="partner-country-tab" type="button" data-partner-country="<%= country %>" aria-controls="partner-panel-<%= index %>" aria-pressed="<%= index === 0 ? 'true' : 'false' %>">
+            <span class="partner-country-flag" aria-hidden="true"><% if (['India', 'Hungary'].includes(country)) { %><img src="/images/flags/<%= country.toLowerCase() %>.svg" alt=""/><% } else if (countryCodes[country]) { %><svg viewBox="0 0 28 20" focusable="false"><use href="/images/flags/sprite.svg#<%= countryCodes[country] %>"/></svg><% } else { %>🌍<% } %></span>
+            <span class="partner-country-copy"><strong><%= country %></strong><small><%= total %> <%= total === 1 ? 'university' : 'universities' %></small></span>
+          </button>
+        <% }) %>
+      </div>
+      <button class="partner-slide-arrow" id="partner-next" type="button" aria-label="Next country"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+    </div>
+    <div class="partner-toolbar">
+      <p id="partner-result-count" role="status"></p>
+      <div class="partner-toolbar-controls">
+        <label class="directory-state-filter">State
+          <select id="partner-state-select"><option value="">All states</option><% indiaStates.forEach((state) => { %><option><%= state %></option><% }) %></select>
+        </label>
+        <label class="partner-search"><span class="sr-only">Search universities</span><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4.5 4.5"/></svg><input id="partner-search" type="search" placeholder="Search university" autocomplete="off"/></label>
+      </div>
+    </div>
+
+    <% countries.forEach((country, index) => { const countryItems = institutions.filter((item) => item.country === country); %>
+      <div class="partner-country-panel" id="partner-panel-<%= index %>" data-partner-panel="<%= country %>" <%= index === 0 ? '' : 'hidden' %>>
+        <div class="partner-directory-layout">
+          <div class="partner-directory-main">
+            <div class="partner-institution-list">
+              <% countryItems.forEach((item) => { const state = item.state || ''; %>
+                <article class="partner-institution-card" data-partner-name="<%= item.name.toLowerCase() %>" data-partner-state="<%= state %>">
+                  <% if (logos[item.name]) { %><span class="partner-university-logo <%= darkLogos.has(item.name) ? 'has-dark-logo' : '' %>"><img src="<%= logos[item.name] %>" alt="<%= item.name %> logo" loading="lazy"/></span><% } else { %><span class="partner-university-mark" aria-hidden="true"><%= initials(item.name) %></span><% } %>
+                  <div class="partner-institution-copy"><h4><%= item.name %></h4><p><% if (country === 'India') { %><span class="partner-inline-flag" aria-hidden="true"><img src="/images/flags/india.svg" alt=""/></span> <%= state || 'India' %>, India<% } else if (country === 'Hungary') { %><span class="partner-inline-flag" aria-hidden="true"><img src="/images/flags/hungary.svg" alt=""/></span> Hungary<% } else { %><%= country %><% } %></p></div>
+                  <a aria-label="Enquire on WhatsApp about <%= item.name %>" href="https://wa.me/919707612678?text=<%= encodeURIComponent('Hello Eduvise Global, I would like to enquire about ' + item.name + ' in ' + country + '.') %>" target="_blank" rel="noopener noreferrer"><span class="partner-wa-icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.496.099-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.875 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.438-9.884 9.888-9.884a9.83 9.83 0 0 1 6.988 2.896 9.83 9.83 0 0 1 2.892 6.994c-.003 5.45-4.44 9.884-9.889 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.946L.057 24l6.305-1.654a11.89 11.89 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.82 11.82 0 0 0-3.48-8.413Z"/></svg></span><span>Enquire on WhatsApp</span></a>
+                </article>
+              <% }) %>
+            </div>
+            <p class="partner-no-results" hidden>No universities match this search.</p>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+    <p class="partner-note">Course availability, entry requirements and fees vary by institution. Contact our team for current details.</p>
+  </div>
+</section>

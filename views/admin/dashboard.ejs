@@ -1,0 +1,121 @@
+<%- include('partials/head', { title, bodyClass: 'admin' }) %>
+<% const fmt = (value) => new Date(value).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }); %>
+<header class="admin-top">
+  <a class="admin-brand" href="/admin">
+    <img src="/images/eduvise-logo.jpg" alt=""/>
+    EDUVISE GLOBAL <span>Admin</span>
+  </a>
+  <nav>
+    <a href="/" target="_blank" rel="noopener">View website ↗</a>
+    <form method="post" action="/admin/logout">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+      <button type="submit">Sign out</button>
+    </form>
+  </nav>
+</header>
+
+<main class="admin-main">
+  <div class="admin-heading">
+    <div>
+      <h1>Enquiries</h1>
+      <p>Every student, study-material, partnership and career submission is stored here.</p>
+    </div>
+    <div><a class="btn ghost" href="/admin/catalog">Manage directory</a> <a class="btn ghost" href="/admin/export.csv<%= query() %>">⬇ Export CSV</a></div>
+  </div>
+
+  <section class="stats" aria-label="Enquiry summary">
+    <div class="stat"><span>All enquiries</span><strong><%= summary.total %></strong></div>
+    <div class="stat new"><span>New</span><strong><%= summary.statuses.new || 0 %></strong></div>
+    <div class="stat contacted"><span>Contacted</span><strong><%= summary.statuses.contacted || 0 %></strong></div>
+    <div class="stat closed"><span>Closed</span><strong><%= summary.statuses.closed || 0 %></strong></div>
+    <div class="stat spam"><span>Spam</span><strong><%= summary.statuses.spam || 0 %></strong></div>
+  </section>
+
+  <section class="panel">
+    <form class="filters" method="get" action="/admin">
+      <input type="search" name="q" value="<%= filters.q %>" placeholder="Search name, email, phone or message…" aria-label="Search enquiries"/>
+      <select name="type" aria-label="Filter by enquiry type">
+        <option value="">All types</option>
+        <% Object.entries(types).forEach(([key, meta]) => { %>
+          <option value="<%= key %>" <%= filters.type === key ? 'selected' : '' %>><%= meta.label %></option>
+        <% }) %>
+      </select>
+      <select name="status" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <% Object.entries(statuses).forEach(([key, label]) => { %>
+          <option value="<%= key %>" <%= filters.status === key ? 'selected' : '' %>><%= label %></option>
+        <% }) %>
+      </select>
+      <button class="btn" type="submit">Apply filters</button>
+      <% if (filters.q || filters.type || filters.status) { %>
+        <a class="btn ghost" href="/admin">Clear</a>
+      <% } %>
+      <span class="spacer"></span>
+      <span class="count"><%= pagination.total %> result<%= pagination.total === 1 ? '' : 's' %></span>
+    </form>
+
+    <% if (!enquiries.length) { %>
+      <div class="empty">
+        <strong>No enquiries found</strong>
+        <% if (filters.q || filters.type || filters.status) { %>
+          Try clearing the filters, or wait for new website submissions.
+        <% } else { %>
+          New enquiries submitted through the website will appear here instantly.
+        <% } %>
+      </div>
+    <% } else { %>
+      <div class="table-wrap">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Received</th>
+              <th>Type</th>
+              <th>Contact</th>
+              <th>Subject</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% enquiries.forEach((row) => { %>
+              <tr>
+                <td class="muted">#<%= row.id %></td>
+                <td><%= fmt(row.created_at) %><span class="sub">IST</span></td>
+                <td><span class="badge type"><%= typeLabel(row.type) %></span></td>
+                <td>
+                  <span class="name"><%= row.name %></span>
+                  <span class="sub"><%= row.email %></span>
+                  <% if (row.phone) { %><span class="sub"><%= row.phone %></span><% } %>
+                </td>
+                <td class="subject"><%= row.subject %></td>
+                <td><span class="badge status-<%= row.status %>"><%= statuses[row.status] || row.status %></span></td>
+                <td><a class="btn ghost" href="/admin/enquiries/<%= row.id %>">Open</a></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <span>
+          Showing <%= pagination.from %>–<%= pagination.to %> of <%= pagination.total %>
+          · Page <%= pagination.page %> of <%= pagination.pages %>
+        </span>
+        <div class="pages">
+          <% if (pagination.page > 1) { %>
+            <a href="/admin<%= query({ page: pagination.page - 1 }) %>" aria-label="Previous page">← Prev</a>
+          <% } else { %>
+            <span class="disabled">← Prev</span>
+          <% } %>
+          <% if (pagination.page < pagination.pages) { %>
+            <a href="/admin<%= query({ page: pagination.page + 1 }) %>" aria-label="Next page">Next →</a>
+          <% } else { %>
+            <span class="disabled">Next →</span>
+          <% } %>
+        </div>
+      </div>
+    <% } %>
+  </section>
+</main>
+<%- include('partials/foot') %>

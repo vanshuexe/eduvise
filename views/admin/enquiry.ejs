@@ -1,0 +1,95 @@
+<%- include('partials/head', { title, bodyClass: 'admin' }) %>
+<% const fmt = (value) => new Date(value).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }); %>
+<% const phoneDigits = String(enquiry.payload.phone || enquiry.payload.mobile || '').replace(/\D/g, ''); %>
+<% const mailSubject = encodeURIComponent(`Re: ${enquiry.subject} (#${enquiry.id})`); %>
+<% const waText = encodeURIComponent(`Hello ${enquiry.name}, this is Eduvise Global regarding your enquiry #${enquiry.id}.`); %>
+<header class="admin-top">
+  <a class="admin-brand" href="/admin">
+    <img src="/images/eduvise-logo.jpg" alt=""/>
+    EDUVISE GLOBAL <span>Admin</span>
+  </a>
+  <nav>
+    <a href="/" target="_blank" rel="noopener">View website ↗</a>
+    <form method="post" action="/admin/logout">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+      <button type="submit">Sign out</button>
+    </form>
+  </nav>
+</header>
+
+<main class="admin-main">
+  <a class="back-link" href="/admin">← Back to all enquiries</a>
+
+  <% if (updated) { %>
+    <div class="alert success" role="status">Status updated successfully.</div>
+  <% } %>
+
+  <div class="admin-heading">
+    <div>
+      <h1><%= typeLabel(enquiry.type) %></h1>
+      <p>Reference #<%= enquiry.id %> · <%= fmt(enquiry.created_at) %> IST</p>
+    </div>
+    <span class="badge status-<%= enquiry.status %>"><%= statuses[enquiry.status] || enquiry.status %></span>
+  </div>
+
+  <div class="detail-grid">
+    <section class="detail-card">
+      <h2>Submitted details</h2>
+      <div class="body">
+        <table class="kv">
+          <tbody>
+            <% fields.forEach(([key, label]) => { %>
+              <tr>
+                <th><%= label %></th>
+                <td><%= enquiry.payload[key] ? enquiry.payload[key] : '—' %></td>
+              </tr>
+            <% }) %>
+            <tr>
+              <th>Consent</th>
+              <td>Given on the website at submission.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside>
+      <section class="detail-card" style="margin-bottom:18px">
+        <h2>Contact</h2>
+        <div class="body">
+          <ul class="meta-list">
+            <li><span>Name</span><b><%= enquiry.name %></b></li>
+            <li><span>Email</span><b><%= enquiry.email %></b></li>
+            <li><span>Phone</span><b><%= enquiry.phone || '—' %></b></li>
+            <li><span>Received</span><b><%= fmt(enquiry.created_at) %></b></li>
+            <li><span>Updated</span><b><%= fmt(enquiry.updated_at) %></b></li>
+          </ul>
+          <div class="action-row">
+            <a class="btn gold" href="mailto:<%= enquiry.email %>?subject=<%= mailSubject %>">✉ Email</a>
+            <% if (phoneDigits.length >= 8) { %>
+              <a class="btn ghost" href="tel:+<%= phoneDigits %>">Call</a>
+              <a class="btn ghost" href="https://wa.me/<%= phoneDigits %>?text=<%= waText %>" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <% } %>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-card">
+        <h2>Update status</h2>
+        <div class="body">
+          <form class="status-form" method="post" action="/admin/enquiries/<%= enquiry.id %>/status">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
+            <select name="status" aria-label="Enquiry status">
+              <% Object.entries(statuses).forEach(([key, label]) => { %>
+                <option value="<%= key %>" <%= enquiry.status === key ? 'selected' : '' %>><%= label %></option>
+              <% }) %>
+            </select>
+            <button class="btn" type="submit">Save</button>
+          </form>
+          <p class="auth-help">Mark enquiries as contacted once you have replied, and closed when the conversation is complete. Nothing is emailed to the student automatically.</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+<%- include('partials/foot') %>
