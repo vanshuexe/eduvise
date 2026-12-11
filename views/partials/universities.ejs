@@ -1,6 +1,6 @@
 <%
 const institutions = (typeof catalogItems === 'undefined' ? [] : catalogItems).filter((item) => item.kind === 'university' && item.country);
-const countries = [...new Set(institutions.map((item) => item.country))].sort((a, b) => {
+const countries = [...new Set(['India', ...institutions.map((item) => item.country)])].sort((a, b) => {
   const priority = ['India', 'Hungary'];
   const aRank = priority.indexOf(a); const bRank = priority.indexOf(b);
   if (aRank !== -1 || bRank !== -1) return (aRank === -1 ? 2 : aRank) - (bRank === -1 ? 2 : bRank);
@@ -310,7 +310,7 @@ const featuredInstitutions = featuredCandidates.filter((item) => {
                 </article>
               <% }) %>
             </div>
-            <p class="partner-no-results" hidden>No universities match this search.</p>
+            <p class="partner-no-results" <%= country === 'India' ? '' : 'hidden' %>><%= country === 'India' ? 'Indian university listings are temporarily unavailable. Contact us for current admission guidance.' : 'No universities match this search.' %></p>
           </div>
         </div>
       </div>

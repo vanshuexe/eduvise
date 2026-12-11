@@ -3,7 +3,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const ejs = require('ejs');
-const { listCatalog } = require('../src/catalog');
+const { listPublicCatalog } = require('../src/catalog');
+const admissions = require('../src/admissions');
+const bedAdmissions = require('../src/bed-admissions');
 
 const projectRoot = path.resolve(__dirname, '..');
 const viewsDirectory = path.join(projectRoot, 'views');
@@ -17,21 +19,25 @@ const locals = {
   siteUrl,
   year: new Date().getFullYear(),
   staticSite: true,
-  catalogItems: listCatalog(),
+  catalogItems: listPublicCatalog(),
+  admissions,
+  bedAdmissions,
 };
 
 async function build() {
   fs.cpSync(path.join(projectRoot, 'public'), outputDirectory, { recursive: true, force: true });
 
-  const [homePage, privacyPage, galleryPage] = await Promise.all([
+  const [homePage, privacyPage, galleryPage, admissionsPage] = await Promise.all([
     ejs.renderFile(path.join(viewsDirectory, 'index.ejs'), locals),
     ejs.renderFile(path.join(viewsDirectory, 'privacy.ejs'), locals),
     ejs.renderFile(path.join(viewsDirectory, 'gallery.ejs'), locals),
+    ejs.renderFile(path.join(viewsDirectory, 'admissions.ejs'), locals),
   ]);
 
   fs.writeFileSync(path.join(outputDirectory, 'index.html'), homePage);
   fs.writeFileSync(path.join(outputDirectory, 'privacy.html'), privacyPage);
   fs.writeFileSync(path.join(outputDirectory, 'gallery.html'), galleryPage);
+  fs.writeFileSync(path.join(outputDirectory, 'admissions.html'), admissionsPage);
   console.log('Static site built in dist/.');
 }
 

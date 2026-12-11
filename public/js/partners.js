@@ -35,7 +35,7 @@ if (partnerSection) {
       if (empty) empty.hidden = visibleCount !== 0;
     });
     count.textContent = `${visibleCount} ${visibleCount === 1 ? 'university' : 'universities'} in ${selectedState || selectedCountry}`;
-    statePicker.parentElement.hidden = selectedCountry !== 'India';
+    statePicker.parentElement.hidden = selectedCountry !== 'India' || !panels.find((panel) => panel.dataset.partnerPanel === 'India')?.querySelector('[data-partner-name]');
   }
 
   function selectCountry(country) {

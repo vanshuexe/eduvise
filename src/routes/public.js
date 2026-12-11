@@ -9,11 +9,13 @@ const { buildWhatsAppUrl } = require('../whatsapp');
 const { sendEnquiryNotification, sendAcknowledgement } = require('../mailer');
 
 const router = express.Router();
-const { listCatalog } = require('../catalog');
+const { listPublicCatalog } = require('../catalog');
+const admissions = require('../admissions');
+const bedAdmissions = require('../bed-admissions');
 
 router.get('/api/catalog', (req, res) => {
   res.set('Cache-Control', 'no-store');
-  res.json({ items: listCatalog() });
+  res.json({ items: listPublicCatalog() });
 });
 
 let reviewsCache = { expires: 0, value: null };
@@ -76,7 +78,7 @@ router.get('/', (req, res) => {
   res.render('index', {
     siteUrl: config.siteUrl,
     year: new Date().getFullYear(),
-    catalogItems: listCatalog(),
+    catalogItems: listPublicCatalog(),
   });
 });
 
@@ -84,6 +86,15 @@ router.get('/gallery', (req, res) => {
   res.render('gallery', {
     siteUrl: config.siteUrl,
     year: new Date().getFullYear(),
+  });
+});
+
+router.get('/admissions', (req, res) => {
+  res.render('admissions', {
+    siteUrl: config.siteUrl,
+    year: new Date().getFullYear(),
+    admissions,
+    bedAdmissions,
   });
 });
 

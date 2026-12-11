@@ -204,6 +204,14 @@ function listCatalog() {
   return listStatement.all();
 }
 
+// Keep owner-maintained records in the dashboard, but pause public Indian
+// university listings (and their associated courses) for now.
+function listPublicCatalog() {
+  return listCatalog().filter((item) =>
+    !(item.country === 'India' && (item.kind === 'university' || item.kind === 'course'))
+  );
+}
+
 function getCatalogItem(id) {
   return getStatement.get(Number(id));
 }
@@ -234,4 +242,4 @@ function deleteCatalogItem(id) {
   return deleteStatement.run(Number(id)).changes > 0;
 }
 
-module.exports = { KINDS, listCatalog, getCatalogItem, saveCatalogItem, deleteCatalogItem };
+module.exports = { KINDS, listCatalog, listPublicCatalog, getCatalogItem, saveCatalogItem, deleteCatalogItem };

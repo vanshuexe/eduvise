@@ -81,8 +81,19 @@ test('public pages and enquiry API', async () => {
   assert.match(html, /\/images\/eduvise-logo\.jpg/);
   assert.doesNotMatch(html, /data:image/);
   assert.match(html, /href="\/privacy"/);
+  assert.match(html, /href="\/admissions"/);
   assert.doesNotMatch(html, /class="afg-photo/);
+  assert.match(html, /data-partner-country="India"/);
+  assert.match(html, /Indian university listings are temporarily unavailable/);
+  assert.doesNotMatch(html, /Assam down town University/);
   assert.equal((html.match(/<form[^>]+data-enquiry-form/g) || []).length, 5);
+
+  response = await request('/api/catalog');
+  assert.equal(response.status, 200);
+  const publicCatalog = (await response.json()).items;
+  assert.ok(publicCatalog.some((item) => item.kind === 'country' && item.name === 'India'));
+  assert.ok(publicCatalog.some((item) => item.kind === 'scholarship' && item.country === 'India'));
+  assert.ok(!publicCatalog.some((item) => item.country === 'India' && ['university', 'course'].includes(item.kind)));
 
   response = await request('/privacy');
   assert.equal(response.status, 200);
@@ -97,6 +108,20 @@ test('public pages and enquiry API', async () => {
   assert.match(galleryHtml, /Biggest Career Counselling of Northeast/);
   assert.match(galleryHtml, /Amar Balmiki/);
   assert.equal((galleryHtml.match(/class="afg-photo/g) || []).length, 22);
+
+  response = await request('/admissions');
+  assert.equal(response.status, 200);
+  const admissionsHtml = await response.text();
+  assert.match(admissionsHtml, /Admissions by Us/);
+  assert.equal((admissionsHtml.match(/<tr><td>\d{2}<\/td><th scope="row">/g) || []).length, 28);
+  assert.match(admissionsHtml, /Anshul Karmakar/);
+  assert.match(admissionsHtml, /Harshjit/);
+  assert.match(admissionsHtml, /B\.Ed admissions/);
+  assert.match(admissionsHtml, /Rita Manjuri Boruah/);
+  assert.match(admissionsHtml, /Barnali Dey/);
+  assert.match(admissionsHtml, /Physical Science/);
+  assert.match(admissionsHtml, /Computer Science/);
+  assert.doesNotMatch(admissionsHtml, /Student ID/);
 
   response = await request('/healthz');
   assert.equal(response.status, 200);

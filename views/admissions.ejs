@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <meta name="theme-color" content="#081b3b"/>
+  <title>Admissions by Us | Eduvise Global</title>
+  <meta name="description" content="Students supported by Eduvise Global in their admissions journey, including B.Ed students and their subjects."/>
+  <meta name="robots" content="index,follow"/>
+  <link rel="canonical" href="<%= siteUrl %>/admissions"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Eduvise Global"/>
+  <meta property="og:title" content="Admissions by Us | Eduvise Global"/>
+  <meta property="og:description" content="Meet the students and courses behind Eduvise Global's admissions journeys."/>
+  <meta property="og:url" content="<%= siteUrl %>/admissions"/>
+  <link rel="icon" href="/images/eduvise-logo.jpg" type="image/jpeg"/>
+  <link rel="preload" as="font" crossorigin href="/fonts/plus-jakarta-sans-latin.woff2" type="font/woff2"/>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body class="admissions-page"<% if (typeof staticSite !== 'undefined' && staticSite) { %> data-static-site="true"<% } %>>
+<%- include('partials/header') %>
+<main id="main-content" tabindex="-1">
+  <section class="admissions-intro">
+    <div class="wrap">
+      <a class="admissions-back" href="/#student-success">← Student stories</a>
+      <span class="kicker">Student journeys</span>
+      <h1>Admissions by us.</h1>
+      <p>Meet the students we have supported, the courses they chose and the B.Ed subjects they pursued.</p>
+      <nav class="admissions-jump" aria-label="Admission lists">
+        <a href="#course-admissions">Courses <span><%= admissions.length %> students</span></a>
+        <a href="#bed-admissions">B.Ed <span><%= bedAdmissions.length %> students</span></a>
+      </nav>
+    </div>
+  </section>
+  <section class="admissions-list" id="course-admissions" aria-labelledby="admissions-list-heading">
+    <div class="wrap">
+      <div class="admissions-list-head">
+        <h2 id="admissions-list-heading">Students &amp; courses</h2>
+        <span><%= admissions.length %> students</span>
+      </div>
+      <div class="admissions-table-wrap">
+        <table class="admissions-table">
+          <thead><tr><th scope="col">No.</th><th scope="col">Student</th><th scope="col">Course</th></tr></thead>
+          <tbody>
+            <% admissions.forEach((student, index) => { %>
+              <tr><td><%= String(index + 1).padStart(2, '0') %></td><th scope="row"><%= student.name %></th><td><%= student.course %></td></tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="admissions-list admissions-list-alt" id="bed-admissions" aria-labelledby="bed-admissions-heading">
+    <div class="wrap">
+      <div class="admissions-list-head">
+        <div>
+          <span class="admissions-category">Teacher education</span>
+          <h2 id="bed-admissions-heading">B.Ed admissions</h2>
+        </div>
+        <span><%= bedAdmissions.length %> students</span>
+      </div>
+      <div class="admissions-table-wrap">
+        <table class="admissions-table">
+          <thead><tr><th scope="col">No.</th><th scope="col">Student</th><th scope="col">Subject</th></tr></thead>
+          <tbody>
+            <% bedAdmissions.forEach((student, index) => { %>
+              <tr><td><%= String(index + 1).padStart(2, '0') %></td><th scope="row"><%= student.name %></th><td><%= student.subject %></td></tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <div class="admissions-end">
+        <p>Thinking about your own next step?</p>
+        <a href="/#enquiry">Talk to an adviser →</a>
+      </div>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
+<%- include('partials/float-whatsapp') %>
+<script src="/js/main.js" defer></script>
+</body>
+</html>

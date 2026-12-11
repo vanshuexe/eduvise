@@ -142,7 +142,7 @@ if (directory) {
       courses.filter((course) => course.university === item.name && course.country === item.country),
       entries.some((scholarship) => scholarship.kind === 'scholarship' && scholarship.university === item.name && scholarship.country === item.country)
     ));
-    const universityGroup = group('Universities', universities, 'No universities match these filters yet.', universityCards);
+    const universityGroup = group('Universities', universities, india ? 'Indian university listings are temporarily unavailable. Contact us for current admission guidance.' : 'No universities match these filters yet.', universityCards);
     const scholarshipGroups = [];
     const countries = [...new Set(scholarships.map((item) => item.country))].sort();
     for (const country of countries) {
