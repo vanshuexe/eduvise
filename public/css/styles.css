@@ -5549,3 +5549,26 @@ header.site-header .links .nav-more { position: relative; }
   }
   .admissions-page a.float-wa { display: none !important; }
 }
+
+/* Give student stories their own readable row on narrow screens. */
+@media (max-width: 620px) {
+  #student-success .success-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #student-success .success-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    grid-template-rows: min-content min-content 1fr;
+    gap: 5px 14px;
+    padding: 10px;
+  }
+  #student-success .success-photo { grid-column: 1; grid-row: 1 / span 3; width: 100%; }
+  #student-success .success-photo img { max-height: none; }
+  #student-success .success-profile h3 { grid-column: 2; grid-row: 1; margin: 4px 0 0; font-size: 18px; }
+  #student-success .success-profile > p { grid-column: 2; grid-row: 2; margin: 0; font-size: 12px; line-height: 1.5; }
+  #student-success .success-highlight { grid-column: 2; grid-row: 3; margin: 4px 0 0; padding-top: 0; font-size: 10px; }
+  #student-success .success-video { left: 4px; right: 4px; bottom: 4px; width: auto; font-size: 9px; padding-inline: 4px; }
+  #student-success .success-admissions-link { gap: 7px; }
+}
+@media (max-width: 350px) {
+  #student-success .success-profile { column-gap: 10px; padding: 8px; }
+  #student-success .success-profile h3 { font-size: 16px; }
+}

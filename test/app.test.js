@@ -82,6 +82,7 @@ test('public pages and enquiry API', async () => {
   assert.doesNotMatch(html, /data:image/);
   assert.match(html, /href="\/privacy"/);
   assert.match(html, /href="\/admissions"/);
+  assert.match(html, /href="\/css\/styles\.css\?v=/);
   assert.doesNotMatch(html, /class="afg-photo/);
   assert.match(html, /data-partner-country="India"/);
   assert.match(html, /Indian university listings are temporarily unavailable/);
@@ -128,6 +129,7 @@ test('public pages and enquiry API', async () => {
   assert.match(admissionsHtml, /data-label="Course"/);
   assert.match(admissionsHtml, /data-label="Subject"/);
   assert.match(admissionsHtml, /Chat on WhatsApp/);
+  assert.match(admissionsHtml, /href="\/css\/styles\.css\?v=/);
   assert.doesNotMatch(admissionsHtml, /Student ID/);
 
   response = await request('/healthz');

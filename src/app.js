@@ -59,6 +59,9 @@ app.use(
     setHeaders(res, filePath) {
       if (filePath.includes(`${path.sep}images${path.sep}`)) {
         res.setHeader('Cache-Control', config.isProduction ? 'public, max-age=2592000, immutable' : 'no-cache');
+      } else if (filePath.endsWith('.css')) {
+        // CSS changes often; avoid stale mobile layouts after a deployment.
+        res.setHeader('Cache-Control', 'no-cache');
       }
     },
   }),
