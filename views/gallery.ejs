@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <meta name="theme-color" content="#081b3b"/>
   <title>Career Counselling Gallery | Eduvise Global</title>
-  <meta name="description" content="Photographs from Eduvise Global’s career counselling sessions at Air Force School and Army School, Jorhat, and the biggest career counselling event of Northeast India led by Amar Balmiki."/>
+  <meta name="description" content="Photographs from Eduvise Global’s school sessions at Jawahar Navodaya Vidyalaya Barpeta, KV Namrup, Air Force School and Army School, and our Northeast India career counselling event."/>
   <meta name="robots" content="index,follow"/>
   <link rel="canonical" href="<%= siteUrl %>/gallery"/>
   <meta property="og:type" content="website"/>
   <meta property="og:site_name" content="Eduvise Global"/>
   <meta property="og:title" content="Career Counselling Gallery | Eduvise Global"/>
-  <meta property="og:description" content="A look inside our career counselling sessions at Air Force School, Army School and the biggest career counselling event of Northeast India, led by Amar Balmiki."/>
+  <meta property="og:description" content="A look inside our school sessions at Navodaya Vidyalaya Barpeta, KV Namrup, Air Force School, Army School and across Northeast India."/>
   <meta property="og:url" content="<%= siteUrl %>/gallery"/>
   <meta property="og:image" content="<%= siteUrl %>/images/gallery/northeast-career-counselling/northeast-counselling-01.jpg"/>
   <meta name="twitter:card" content="summary_large_image"/>
@@ -88,6 +88,43 @@ const albums = [
       { src: '/images/gallery/army-school/army-counselling-06.jpg', width: 960, height: 1280, alt: 'Student interaction during the counselling session' },
       { src: '/images/gallery/army-school/army-counselling-07.jpg', width: 1280, height: 960, alt: 'Audience at the Army School career counselling session' }
     ]
+  },
+  {
+    id: 'kv-namrup-gallery',
+    gridId: 'kv-namrup-photos',
+    school: 'KV Namrup',
+    indexMeta: '3 photographs · Namrup, Assam',
+    kicker: 'Kendriya Vidyalaya Namrup · Assam',
+    heading: 'Career counselling at KV Namrup',
+    variant: true,
+    intro: 'A career guidance session with students at Kendriya Vidyalaya Namrup. These photographs capture the discussion in the classroom and the students together at school.',
+    count: '3',
+    place: 'Namrup, Assam',
+    album: 'KV Namrup Career Counselling',
+    photos: [
+      { src: '/images/gallery/kv-namrup/kv-namrup-01.jpg', width: 960, height: 720, alt: 'Students and counsellor outside Kendriya Vidyalaya Namrup' },
+      { src: '/images/gallery/kv-namrup/kv-namrup-02.jpg', width: 1600, height: 1200, alt: 'Group photograph from the KV Namrup career counselling session' },
+      { src: '/images/gallery/kv-namrup/kv-namrup-03.jpg', width: 2048, height: 1152, alt: 'Career counselling discussion with students in a KV Namrup classroom' }
+    ]
+  },
+  {
+    id: 'navodaya-barpeta-gallery',
+    gridId: 'navodaya-barpeta-photos',
+    school: 'Navodaya Vidyalaya',
+    indexMeta: '5 photographs · Barpeta, Assam',
+    kicker: 'Jawahar Navodaya Vidyalaya · Barpeta, Assam',
+    heading: 'With students at Navodaya Vidyalaya',
+    intro: 'A look at our visit to Jawahar Navodaya Vidyalaya in Barpeta — from the student discussion and group photograph to moments around the school.',
+    count: '5',
+    place: 'Barpeta, Assam',
+    album: 'Navodaya Vidyalaya Barpeta',
+    photos: [
+      { src: '/images/gallery/navodaya-barpeta/navodaya-01.jpg', width: 1600, height: 1200, alt: 'Eduvise Global representative outside Jawahar Navodaya Vidyalaya Barpeta' },
+      { src: '/images/gallery/navodaya-barpeta/navodaya-02.jpg', width: 1280, height: 960, alt: 'Student discussion at Jawahar Navodaya Vidyalaya Barpeta' },
+      { src: '/images/gallery/navodaya-barpeta/navodaya-03.jpg', width: 1200, height: 1600, alt: 'At the entrance to Jawahar Navodaya Vidyalaya Barpeta' },
+      { src: '/images/gallery/navodaya-barpeta/navodaya-04.jpg', width: 1600, height: 1200, alt: 'Group photograph with students at Jawahar Navodaya Vidyalaya Barpeta' },
+      { src: '/images/gallery/navodaya-barpeta/navodaya-05.jpg', width: 1600, height: 715, alt: 'Speaker addressing students during the Navodaya Vidyalaya visit' }
+    ]
   }
 ];
 %>
@@ -99,7 +136,7 @@ const albums = [
         <span class="kicker">Gallery</span>
         <h1>Career counselling across Northeast India</h1>
       </div>
-      <p class="gallery-lede">Photographs from our school sessions and the biggest career counselling event of Northeast India, led by Amar Balmiki.</p>
+      <p class="gallery-lede">Photographs from our visits to Navodaya Vidyalaya, KV Namrup, Air Force School and Army School, and the biggest career counselling event of Northeast India.</p>
     </div>
     <nav aria-label="Gallery albums" class="gallery-index">
       <% albums.forEach((album) => { %>

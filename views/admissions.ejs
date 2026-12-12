@@ -43,7 +43,7 @@
           <thead><tr><th scope="col">No.</th><th scope="col">Student</th><th scope="col">Course</th></tr></thead>
           <tbody>
             <% admissions.forEach((student, index) => { %>
-              <tr><td><%= String(index + 1).padStart(2, '0') %></td><th scope="row"><%= student.name %></th><td><%= student.course %></td></tr>
+              <tr><td><%= String(index + 1).padStart(2, '0') %></td><th scope="row"><%= student.name %></th><td data-label="Course"><%= student.course %></td></tr>
             <% }) %>
           </tbody>
         </table>
@@ -64,14 +64,17 @@
           <thead><tr><th scope="col">No.</th><th scope="col">Student</th><th scope="col">Subject</th></tr></thead>
           <tbody>
             <% bedAdmissions.forEach((student, index) => { %>
-              <tr><td><%= String(index + 1).padStart(2, '0') %></td><th scope="row"><%= student.name %></th><td><%= student.subject %></td></tr>
+              <tr><td><%= String(index + 1).padStart(2, '0') %></td><th scope="row"><%= student.name %></th><td data-label="Subject"><%= student.subject %></td></tr>
             <% }) %>
           </tbody>
         </table>
       </div>
       <div class="admissions-end">
         <p>Thinking about your own next step?</p>
-        <a href="/#enquiry">Talk to an adviser →</a>
+        <div class="admissions-end-actions">
+          <a href="/#enquiry">Talk to an adviser →</a>
+          <a href="https://wa.me/919707612678?text=Hello%20Eduvise%20Global%2C%20I%20would%20like%20admission%20guidance." target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+        </div>
       </div>
     </div>
   </section>

@@ -105,9 +105,13 @@ test('public pages and enquiry API', async () => {
   assert.match(galleryHtml, /Career Counselling Gallery/);
   assert.match(galleryHtml, /Air Force School Career Counselling/);
   assert.match(galleryHtml, /Army School Career Counselling/);
+  assert.match(galleryHtml, /KV Namrup Career Counselling/);
+  assert.match(galleryHtml, /Navodaya Vidyalaya Barpeta/);
   assert.match(galleryHtml, /Biggest Career Counselling of Northeast/);
   assert.match(galleryHtml, /Amar Balmiki/);
-  assert.equal((galleryHtml.match(/class="afg-photo/g) || []).length, 22);
+  assert.equal((galleryHtml.match(/class="afg-photo/g) || []).length, 30);
+  assert.equal((galleryHtml.match(/data-album="KV Namrup Career Counselling"/g) || []).length, 3);
+  assert.equal((galleryHtml.match(/data-album="Navodaya Vidyalaya Barpeta"/g) || []).length, 5);
 
   response = await request('/admissions');
   assert.equal(response.status, 200);
@@ -121,6 +125,9 @@ test('public pages and enquiry API', async () => {
   assert.match(admissionsHtml, /Barnali Dey/);
   assert.match(admissionsHtml, /Physical Science/);
   assert.match(admissionsHtml, /Computer Science/);
+  assert.match(admissionsHtml, /data-label="Course"/);
+  assert.match(admissionsHtml, /data-label="Subject"/);
+  assert.match(admissionsHtml, /Chat on WhatsApp/);
   assert.doesNotMatch(admissionsHtml, /Student ID/);
 
   response = await request('/healthz');

@@ -5109,16 +5109,18 @@ header.site-header .links .nav-more { position: relative; }
   .event-feature-lead .event-feature-info { padding: 24px; }
   .event-feature-lead .event-feature-info h3 { font-size: 1.6rem; }
 }
-.event-feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.event-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
 .event-feature-grid .event-feature-card { grid-template-columns: minmax(0, 1fr); height: 100%; }
+.event-feature-grid .event-feature-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 .event-feature-grid .event-feature-card img { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
 .event-feature-grid .event-feature-info { padding: 24px 24px 26px; align-self: start; }
 .event-feature-grid .event-feature-info h3 { font-size: clamp(20px, 2vw, 27px); line-height: 1.2; }
-@media (max-width: 1060px) {
-  .event-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 820px) {
   .event-feature-grid { grid-template-columns: minmax(0, 1fr); }
+  .event-feature-grid .event-feature-card:last-child:nth-child(odd) { grid-column: auto; grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ------------------------------------------------------------------ */
@@ -5171,7 +5173,7 @@ header.site-header .links .nav-more { position: relative; }
 }
 .gallery-index {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   margin-top: clamp(24px, 3vw, 36px);
   border-top: 1px solid #d9d5c6;
   border-bottom: 1px solid #d9d5c6;
@@ -5437,6 +5439,7 @@ header.site-header .links .nav-more { position: relative; }
 }
 .admissions-jump a span { color: #687987; font-size: 12px; font-weight: 400; text-decoration: none; }
 .admissions-list { padding: clamp(46px, 6vw, 78px) 0; }
+.admissions-list > .wrap { max-width: 1040px; }
 .admissions-list-alt { background: #faf9f5; border-top: 1px solid #e5e2d7; }
 .admissions-category {
   display: block;
@@ -5496,15 +5499,53 @@ header.site-header .links .nav-more { position: relative; }
   color: #506477;
 }
 .admissions-end p { margin: 0; }
-.admissions-end a {
+.admissions-end-actions { display: flex; flex-wrap: wrap; gap: 12px 26px; }
+.admissions-end-actions a {
   color: #102940;
   font-weight: 700;
   border-bottom: 1px solid #cba769;
 }
 @media (max-width: 560px) {
+  .admissions-intro { padding-top: 100px; padding-bottom: 28px; }
+  .admissions-back { margin-bottom: 24px; }
+  .admissions-intro h1 { font-size: clamp(29px, 9vw, 42px); }
+  .admissions-intro p { font-size: 14px; line-height: 1.65; }
+  .admissions-jump { gap: 12px 24px; margin-top: 24px; }
+  .admissions-jump a { min-height: 34px; align-items: center; }
+  .admissions-list { padding-block: 36px 48px; }
   .success-admissions-link, .admissions-end { flex-direction: column; align-items: flex-start; }
-  .admissions-list-head { align-items: flex-start; }
-  .admissions-table th, .admissions-table td { padding: 14px 8px 14px 0; }
-  .admissions-table tbody { font-size: 14px; }
-  .admissions-table tbody th { width: 45%; }
+  .admissions-list-head { flex-direction: column; align-items: flex-start; gap: 5px; padding-bottom: 18px; }
+  .admissions-list-head h2 { font-size: 24px; }
+  .admissions-table, .admissions-table tbody { display: block; width: 100%; }
+  .admissions-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .admissions-table tbody tr {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 4px;
+    padding: 16px 0;
+    border-top: 1px solid #dfe4e2;
+  }
+  .admissions-table tbody tr:last-child { border-bottom: 1px solid #dfe4e2; }
+  .admissions-table tbody td,
+  .admissions-table tbody th { width: auto; padding: 0; border: 0; }
+  .admissions-table tbody td:first-child { grid-column: 1; grid-row: 1 / span 2; padding-top: 2px; }
+  .admissions-table tbody th { grid-column: 2; grid-row: 1; font-size: 15px; line-height: 1.35; }
+  .admissions-table tbody td:last-child { grid-column: 2; grid-row: 2; font-size: 13px; line-height: 1.5; }
+  .admissions-table tbody td:last-child::before {
+    content: attr(data-label) " · ";
+    color: #7a8b96;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  .admissions-page a.float-wa { display: none !important; }
 }
