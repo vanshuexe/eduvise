@@ -61,7 +61,6 @@ async function sendEnquiryNotification(enquiry) {
   const mailer = getTransporter();
   if (!mailer || !config.smtp.notifyTo) return false;
 
-  const dashboardUrl = `${config.siteUrl}/admin/enquiries/${enquiry.id}`;
   const html = `
     <div style="font-family:Arial,sans-serif;background:#f3f6fb;padding:24px">
       <div style="max-width:640px;margin:auto;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0">
@@ -72,9 +71,6 @@ async function sendEnquiryNotification(enquiry) {
         <div style="padding:22px 26px">
           <p style="margin:0 0 14px;color:#5d6b7e;font-size:13px">Received ${escapeHtml(whenReceived(enquiry))} IST · Reference #${enquiry.id}</p>
           <table style="width:100%;border-collapse:collapse">${detailsRows(enquiry)}</table>
-          <p style="margin:22px 0 0">
-            <a href="${dashboardUrl}" style="background:#e7b65c;color:#13243a;text-decoration:none;padding:12px 18px;border-radius:9px;font-weight:700;font-size:14px;display:inline-block">Open in dashboard</a>
-          </p>
         </div>
       </div>
     </div>`;
@@ -86,8 +82,6 @@ async function sendEnquiryNotification(enquiry) {
     ...fieldsFor(enquiry.type)
       .filter(([key]) => enquiry.payload[key])
       .map(([key, label]) => `${label}: ${enquiry.payload[key]}`),
-    '',
-    `Dashboard: ${dashboardUrl}`,
   ].join('\n');
 
   await mailer.sendMail({

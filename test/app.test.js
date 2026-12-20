@@ -5,59 +5,25 @@ const os = require('node:os');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const { test, before, after } = require('node:test');
-const bcrypt = require('bcryptjs');
 
 const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'eduvise-test-'));
-const password = 'integration-test-password-123';
 
 process.env.NODE_ENV = 'test';
 process.env.DATABASE_PATH = path.join(tempDir, 'test.sqlite');
 process.env.SITE_URL = 'http://127.0.0.1';
-process.env.SESSION_SECRET = 'test-session-secret-that-is-long-enough';
-process.env.COOKIE_SECURE = 'false';
 process.env.TRUST_PROXY = '';
 process.env.SMTP_HOST = '';
 process.env.WHATSAPP_NUMBER = '919707612678';
-process.env.ADMIN_EMAIL = 'owner@example.com';
-process.env.ADMIN_PASSWORD_HASH = bcrypt.hashSync(password, 4);
-process.env.ADMIN_TOTP_SECRET = 'JBSWY3DPEHPK3PXPJBSWY3DPEHPK3PXP';
 
 const app = require('../src/app');
-const totp = require('../src/totp');
 const db = require('../src/db');
+const cms = require('../src/cms');
 
 let server;
 let base;
 
-const jar = new Map();
-
-function cookieHeader() {
-  return [...jar.entries()].map(([key, value]) => `${key}=${value}`).join('; ');
-}
-
-function absorbCookies(response) {
-  const cookies = response.headers.getSetCookie?.() || [];
-  for (const cookie of cookies) {
-    const pair = cookie.split(';')[0];
-    const index = pair.indexOf('=');
-    jar.set(pair.slice(0, index), pair.slice(index + 1));
-  }
-}
-
 async function request(url, options = {}) {
-  const headers = { ...(options.headers || {}) };
-  if (jar.size) headers.cookie = cookieHeader();
-  const response = await fetch(`${base}${url}`, { ...options, headers, redirect: 'manual' });
-  absorbCookies(response);
-  return response;
-}
-
-function csrfFrom(html) {
-  return html.match(/name="_csrf" value="([^"]+)"/)?.[1];
-}
-
-function formBody(values) {
-  return new URLSearchParams(values).toString();
+  return fetch(`${base}${url}`, { ...options, redirect: 'manual' });
 }
 
 before(async () => {
@@ -118,16 +84,17 @@ test('public pages and enquiry API', async () => {
   assert.equal(response.status, 200);
   const admissionsHtml = await response.text();
   assert.match(admissionsHtml, /Admissions by Us/);
-  assert.equal((admissionsHtml.match(/<tr><td>\d{2}<\/td><th scope="row">/g) || []).length, 28);
+  assert.equal((admissionsHtml.match(/<tr>\s*<td>\d{2}<\/td>\s*<th scope="row">/g) || []).length, 28);
+  assert.match(admissionsHtml, /All students/);
   assert.match(admissionsHtml, /Anshul Karmakar/);
   assert.match(admissionsHtml, /Harshjit/);
-  assert.match(admissionsHtml, /B\.Ed admissions/);
   assert.match(admissionsHtml, /Rita Manjuri Boruah/);
   assert.match(admissionsHtml, /Barnali Dey/);
-  assert.match(admissionsHtml, /Physical Science/);
-  assert.match(admissionsHtml, /Computer Science/);
+  assert.match(admissionsHtml, /B\.Ed · Physical Science/);
+  assert.match(admissionsHtml, /B\.Ed · Computer Science/);
+  assert.doesNotMatch(admissionsHtml, /class="admissions-jump"/);
+  assert.doesNotMatch(admissionsHtml, /id="bed-admissions"/);
   assert.match(admissionsHtml, /data-label="Course"/);
-  assert.match(admissionsHtml, /data-label="Subject"/);
   assert.match(admissionsHtml, /Chat on WhatsApp/);
   assert.match(admissionsHtml, /href="\/css\/styles\.css\?v=/);
   assert.doesNotMatch(admissionsHtml, /Student ID/);
@@ -177,153 +144,118 @@ test('public pages and enquiry API', async () => {
   assert.equal(stored.status, 'new');
 });
 
-test('owner dashboard requires password and TOTP', async () => {
-  let response = await request('/admin');
-  assert.equal(response.status, 302);
-  assert.equal(response.headers.get('location'), '/admin/login');
+test('admin panel routes are protected by Supabase auth', async () => {
+  // Unauthenticated access to protected routes redirects to /admin/login.
+  for (const route of ['/admin', '/admin/pages', '/admin/pages/hero', '/admin/media', '/admin/catalog', '/admin/audit', '/admin/export.csv']) {
+    const response = await request(route);
+    assert.equal(response.status, 302, `Expected ${route} to redirect to /admin/login`);
+    assert.equal(response.headers.get('location'), '/admin/login');
+  }
 
-  response = await request('/admin/login');
-  let html = await response.text();
-  assert.equal(response.status, 200);
-  const firstToken = csrfFrom(html);
-  assert.ok(firstToken);
+  // Login page renders cleanly with a CSRF token and Supabase status.
+  const loginRes = await request('/admin/login');
+  assert.equal(loginRes.status, 200);
+  const loginHtml = await loginRes.text();
+  assert.match(loginHtml, /Admin Sign In/);
+  assert.match(loginHtml, /name="_csrf" value="([a-f0-9]+)"/);
+  assert.match(loginHtml, /@supabase\/server/);
 
-  // Missing CSRF token is rejected.
-  response = await request('/admin/login', {
+  // Missing CSRF token is rejected with 403.
+  const csrfFail = await request('/admin/login', {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: formBody({ email: 'owner@example.com', password }),
+    body: new URLSearchParams({ email: 'admin@example.com', password: 'secret' }).toString(),
   });
-  assert.equal(response.status, 403);
+  assert.equal(csrfFail.status, 403);
 
-  response = await request('/admin/login', {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: formBody({ _csrf: firstToken, email: 'owner@example.com', password: 'wrong-password' }),
-  });
-  assert.equal(response.status, 401);
-
-  // The failed attempt rotates nothing, but reload the page for a fresh token.
-  response = await request('/admin/login');
-  html = await response.text();
-  const loginToken = csrfFrom(html);
-
-  response = await request('/admin/login', {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: formBody({ _csrf: loginToken, email: 'owner@example.com', password }),
-  });
-  assert.equal(response.status, 302);
-  assert.equal(response.headers.get('location'), '/admin/2fa');
-
-  response = await request('/admin/2fa');
-  html = await response.text();
-  assert.equal(response.status, 200);
-  const twoFactorToken = csrfFrom(html);
-  assert.ok(twoFactorToken);
-
-  response = await request('/admin/2fa', {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: formBody({ _csrf: twoFactorToken, code: '000000' }),
-  });
-  assert.equal(response.status, 401);
-
-  const code = totp.generateToken(
-    process.env.ADMIN_TOTP_SECRET,
-    Math.floor(Date.now() / 30000),
-  );
-
-  response = await request('/admin/2fa', {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: formBody({ _csrf: twoFactorToken, code }),
-  });
-  assert.equal(response.status, 302);
-  assert.equal(response.headers.get('location'), '/admin');
-
-  response = await request('/admin');
-  html = await response.text();
-  assert.equal(response.status, 200);
-  assert.match(html, /Integration Student/);
-  assert.match(html, /Enquiries/);
-
-  const detailId = html.match(/\/admin\/enquiries\/(\d+)/)?.[1];
-  assert.ok(detailId);
-
-  response = await request(`/admin/enquiries/${detailId}`);
-  html = await response.text();
-  assert.equal(response.status, 200);
-  assert.match(html, /student@example\.com/);
-
-  const detailToken = csrfFrom(html);
-  response = await request(`/admin/enquiries/${detailId}/status`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: formBody({ _csrf: detailToken, status: 'contacted' }),
-  });
-  assert.equal(response.status, 302);
-  assert.equal(db.getEnquiry(detailId).status, 'contacted');
-
-  response = await request('/admin/export.csv');
-  const csv = await response.text();
-  assert.equal(response.status, 200);
-  assert.match(csv, /Integration Student/);
-  assert.match(csv, /Student enquiry/);
-
-  response = await request('/admin/catalog');
-  html = await response.text();
-  assert.equal(response.status, 200);
-  assert.match(html, /University &amp; scholarship directory/);
-  const catalogToken = csrfFrom(html);
-
-  response = await request('/admin/catalog', {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: formBody({ _csrf: catalogToken, kind: 'scholarship', name: 'Test award', country: 'India', state: 'Assam', funding: 'Fully funded', source: 'State government' }),
-  });
-  assert.equal(response.status, 302);
-  let catalog = await (await request('/api/catalog')).json();
-  const award = catalog.items.find((item) => item.name === 'Test award');
-  assert.ok(award);
-  assert.equal(award.state, 'Assam');
-
-  response = await request('/admin/catalog', {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: formBody({ _csrf: catalogToken, id: award.id, kind: 'scholarship', name: 'Updated award', country: 'India', state: 'Assam' }),
-  });
-  assert.equal(response.status, 302);
-  catalog = await (await request('/api/catalog')).json();
-  assert.ok(catalog.items.some((item) => item.name === 'Updated award'));
-
-  response = await request(`/admin/catalog/${award.id}/delete`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: formBody({ _csrf: catalogToken }),
-  });
-  assert.equal(response.status, 302);
-  catalog = await (await request('/api/catalog')).json();
-  assert.ok(!catalog.items.some((item) => item.id === award.id));
-
-  response = await request('/admin/logout', {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: formBody({ _csrf: detailToken }),
-  });
-  assert.equal(response.status, 302);
-
-  response = await request('/admin');
-  assert.equal(response.status, 302);
-  assert.equal(response.headers.get('location'), '/admin/login');
+  // Protected Bearer/cookie APIs reject requests without valid auth.
+  for (const endpoint of ['/admin/api/me', '/admin/api/pages', '/admin/api/pages/hero', '/admin/api/media', '/admin/api/health-check']) {
+    const apiRes = await request(endpoint);
+    assert.equal(apiRes.status, 401, `Expected ${endpoint} to return 401`);
+    const apiBody = await apiRes.json();
+    assert.equal(apiBody.ok, false);
+  }
 });
 
-test('TOTP verifier rejects reused or malformed codes', () => {
-  const secret = process.env.ADMIN_TOTP_SECRET;
-  const now = 1_800_000_000_000;
-  const code = totp.generateToken(secret, Math.floor(now / 30000));
-  assert.equal(totp.verify(code, secret, 1, now), true);
-  assert.equal(totp.verify('12345', secret, 1, now), false);
-  assert.equal(totp.verify('abcdef', secret, 1, now), false);
-  assert.equal(totp.verify(code, secret, 0, now + 120_000), false);
+test('all pages, sections, images, and CMS flows work end-to-end', async () => {
+  // 1. Health check verifies every single section and image path exists on disk.
+  const health = cms.runContentHealthCheck();
+  assert.equal(health.totalSections, 17);
+  assert.equal(health.visibleSections, 17);
+  assert.deepEqual(health.missingImages, [], `Missing images: ${JSON.stringify(health.missingImages)}`);
+  assert.ok(health.checkedImages >= 40);
+
+  // 2. Public CMS read APIs return every section.
+  let res = await request('/api/site-content');
+  assert.equal(res.status, 200);
+  const all = await res.json();
+  assert.equal(all.ok, true);
+  assert.equal(Object.keys(all.content).length, 17);
+
+  res = await request('/api/site-content/hero');
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).data.titleLine1, 'From dreams');
+
+  res = await request('/api/site-content/nonexistent');
+  assert.equal(res.status, 404);
+
+  // 3. Editing a section updates live HTML across Home, Gallery, Admissions, and Privacy.
+  cms.saveSection('hero', { titleLine1: 'Edited Headline Check' }, 'tester@example.com', { merge: true });
+  let html = await (await request('/')).text();
+  assert.match(html, /Edited Headline Check/);
+
+  // Visibility toggle hides a section immediately.
+  cms.saveSection('partnerships', { visible: false }, 'tester@example.com', { merge: true });
+  html = await (await request('/')).text();
+  assert.doesNotMatch(html, /id="partnerships"/);
+
+  // Add/remove item with student photo on Admissions page reflects immediately.
+  const adm = cms.getSection('admissions');
+  cms.saveSection('admissions', {
+    students: [...adm.students, { name: 'CMS Test Student', course: 'B.Des', photo: '/images/student-yash.jpg' }],
+  }, 'tester@example.com', { merge: true });
+  html = await (await request('/admissions')).text();
+  assert.match(html, /CMS Test Student/);
+  assert.match(html, /src="\/images\/student-yash\.jpg" alt="CMS Test Student"/);
+
+  // Add album photo on Gallery page reflects immediately.
+  const gal = cms.getSection('gallery');
+  const nextAlbums = [...gal.albums];
+  nextAlbums[0] = {
+    ...nextAlbums[0],
+    photos: [...nextAlbums[0].photos, { src: '/images/event-group.jpg', width: 1280, height: 960, alt: 'CMS Added Photo' }],
+  };
+  cms.saveSection('gallery', { albums: nextAlbums }, 'tester@example.com', { merge: true });
+  html = await (await request('/gallery')).text();
+  assert.match(html, /CMS Added Photo/);
+
+  // Privacy section edit reflects immediately.
+  cms.saveSection('privacy', { heading: 'Updated Privacy Heading' }, 'tester@example.com', { merge: true });
+  html = await (await request('/privacy')).text();
+  assert.match(html, /Updated Privacy Heading/);
+
+  // Unsafe URLs are rejected.
+  assert.throws(() => {
+    cms.saveSection('hero', { primaryCtaHref: 'javascript:alert(1)' }, 'tester@example.com', { merge: true });
+  }, /Unsafe URL/);
+
+  // Reset restores defaults cleanly.
+  for (const key of ['hero', 'partnerships', 'admissions', 'gallery', 'privacy']) {
+    cms.resetSection(key);
+  }
+  html = await (await request('/')).text();
+  assert.match(html, /From dreams/);
+  assert.match(html, /id="partnerships"/);
+
+  // 4. Media upload, list, and delete work with strict magic-byte validation.
+  assert.throws(() => {
+    cms.saveUploadedImage({ filename: 'fake.png', dataUrl: 'data:image/png;base64,bm90LWFuLWltYWdl' });
+  }, /do not match/);
+
+  const tinyPng = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  const uploaded = cms.saveUploadedImage({ filename: 'test-pixel.png', dataUrl: tinyPng });
+  assert.match(uploaded.url, /^\/uploads\/test-pixel-[a-f0-9]+\.png$/);
+  assert.ok(cms.listMedia().some((m) => m.filename === uploaded.filename));
+  assert.equal(cms.deleteUploadedImage(uploaded.filename), true);
+  assert.ok(!cms.listMedia().some((m) => m.filename === uploaded.filename));
 });

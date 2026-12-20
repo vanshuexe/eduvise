@@ -1,0 +1,46 @@
+<%- include('partials/head', { title, activeNav, csrf }) %>
+<main class="admin-main">
+  <div class="page-head">
+    <div>
+      <h1>Audit Log</h1>
+      <p>Recent sign-ins and admin actions recorded in Supabase.</p>
+    </div>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert error"><%= error %></div>
+  <% } %>
+
+  <section class="panel">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Admin</th>
+            <th>Action</th>
+            <th>Target</th>
+            <th>Metadata</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (!logs.length) { %>
+            <tr>
+              <td colspan="5" class="muted" style="text-align:center;padding:24px">No audit events recorded yet.</td>
+            </tr>
+          <% } %>
+          <% logs.forEach((entry) => { %>
+            <tr>
+              <td class="muted" style="white-space:nowrap"><%= formatDate(entry.created_at) %></td>
+              <td><%= entry.admin_email || '—' %></td>
+              <td><span class="badge badge-role"><%= entry.action %></span></td>
+              <td class="muted"><%= [entry.entity_type, entry.entity_id].filter(Boolean).join(' #') || '—' %></td>
+              <td class="muted"><%= Object.keys(entry.metadata || {}).length ? JSON.stringify(entry.metadata) : '—' %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<%- include('partials/foot') %>

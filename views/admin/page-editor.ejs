@@ -1,0 +1,51 @@
+<%- include('partials/head', { title, activeNav, csrf }) %>
+<main class="admin-main">
+  <div class="page-head">
+    <div>
+      <a class="muted" href="/admin/pages">← Back to Website Pages</a>
+      <h1><%= record.label %></h1>
+      <p>Page: <strong><%= record.page %></strong> · Section key: <code><%= record.key %></code></p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-ghost" href="<%= record.path %>" target="_blank" rel="noopener">Preview Page ↗</a>
+      <a class="btn btn-ghost" href="/admin/media" target="_blank" rel="noopener">Media Library ↗</a>
+    </div>
+  </div>
+
+  <div id="cms-feedback" role="status"></div>
+
+  <div class="panel" id="cms-editor-root" data-section="<%= record.key %>" data-csrf="<%= csrf %>">
+    <p class="muted">Loading editor…</p>
+  </div>
+
+  <div class="cms-sticky-bar">
+    <span id="cms-save-status">Ready to edit · Changes appear immediately on the live website after saving.</span>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-danger btn-sm" type="button" id="cms-reset-btn">Reset to Default</button>
+      <button class="btn btn-gold" type="button" id="cms-save-btn">Save Changes</button>
+    </div>
+  </div>
+</main>
+
+<dialog class="media-modal" id="media-picker-modal" aria-label="Choose an image">
+  <div class="media-modal-inner">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+      <h2 style="margin:0;color:var(--navy)">Choose or Upload Image</h2>
+      <button class="btn btn-ghost btn-sm" type="button" id="media-picker-close">Close ×</button>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <input type="search" id="media-picker-search" placeholder="Search filename or folder…" style="flex:1;min-width:200px;padding:9px 12px;border:1px solid #cbd6e4;border-radius:9px" />
+      <label class="btn btn-gold btn-sm" style="cursor:pointer">
+        Upload New Image
+        <input type="file" id="media-picker-upload" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+      </label>
+    </div>
+    <div class="media-modal-scroll">
+      <div class="media-grid" id="media-picker-grid"></div>
+    </div>
+  </div>
+</dialog>
+
+<script type="application/json" id="cms-initial-data"><%- JSON.stringify(record.data).replace(/</g, '\\u003c') %></script>
+<script src="/js/admin-cms.js" defer></script>
+<%- include('partials/foot') %>

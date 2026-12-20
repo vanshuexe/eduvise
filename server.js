@@ -6,11 +6,6 @@ const { close } = require('./src/db');
 
 const server = app.listen(config.port, () => {
   console.log(`Eduvise Global is running at http://localhost:${config.port}`);
-  if (!config.admin.configured) {
-    console.warn(
-      '[admin] Owner dashboard is not configured yet. Run "npm run create-admin" to set the password and 2FA secret.',
-    );
-  }
 });
 
 let shuttingDown = false;

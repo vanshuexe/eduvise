@@ -1,0 +1,83 @@
+<%- include('partials/head', { title, activeNav, csrf }) %>
+<main class="admin-main">
+  <div class="page-head">
+    <div>
+      <h1>Website Pages &amp; Sections</h1>
+      <p>Edit every page, every section, every list item, and every image across the website.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btn-ghost" href="/admin/media">Media Library</a>
+      <button class="btn btn-primary" type="button" id="cms-run-check" data-csrf="<%= csrf %>">Check All Pages &amp; Images</button>
+    </div>
+  </div>
+
+  <div id="cms-check-output"></div>
+
+  <section class="kpi-grid" aria-label="CMS summary">
+    <div class="kpi-card">
+      <span>Pages Covered</span>
+      <strong>4 + Global</strong>
+    </div>
+    <div class="kpi-card">
+      <span>Editable Sections</span>
+      <strong><%= health.totalSections %></strong>
+    </div>
+    <div class="kpi-card">
+      <span>Visible Sections</span>
+      <strong><%= health.visibleSections %></strong>
+    </div>
+    <div class="kpi-card">
+      <span>Checked Images</span>
+      <strong><%= health.checkedImages %></strong>
+    </div>
+    <div class="kpi-card">
+      <span>Missing Images</span>
+      <strong style="color:<%= health.missingImages.length ? '#992222' : '#14634b' %>"><%= health.missingImages.length %></strong>
+    </div>
+  </section>
+
+  <% if (health.missingImages.length) { %>
+    <div class="alert error">
+      <strong>Missing image references detected:</strong>
+      <ul style="margin:6px 0 0">
+        <% health.missingImages.forEach((m) => { %>
+          <li><code><%= m.section %></code>: <code><%= m.url %></code></li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+
+  <% const pageOrder = ['Global', 'Home', 'Gallery', 'Admissions', 'Privacy']; %>
+  <% pageOrder.forEach((pageName) => { const group = sections.filter((s) => s.page === pageName); if (!group.length) return; %>
+    <div class="page-group">
+      <h2 class="page-group-title">
+        <span><%= pageName === 'Global' ? 'Global (Header, Footer & Contact)' : pageName + ' Page' %></span>
+        <span class="muted"><%= group.length %> section<%= group.length === 1 ? '' : 's' %></span>
+      </h2>
+      <div class="section-grid">
+        <% group.forEach((sec) => { %>
+          <article class="section-card">
+            <div class="section-card-head">
+              <h3><%= sec.label %></h3>
+              <span class="badge <%= sec.visible ? 'badge-closed' : 'badge-spam' %>"><%= sec.visible ? 'Visible' : 'Hidden' %></span>
+            </div>
+            <div class="section-card-meta">
+              <code><%= sec.key %></code> · <%= sec.itemCount %> items · <%= sec.imageCount %> images
+              <% if (sec.customized) { %>
+                <div><strong>Customized</strong><%= sec.updatedAt ? ' · ' + formatDate(sec.updatedAt) : '' %></div>
+              <% } else { %>
+                <div>Using default content</div>
+              <% } %>
+            </div>
+            <div class="section-card-actions">
+              <a class="btn btn-gold btn-sm" href="/admin/pages/<%= sec.key %>">Edit Section</a>
+              <a class="btn btn-ghost btn-sm" href="<%= sec.path %>" target="_blank" rel="noopener">Preview ↗</a>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  <% }) %>
+</main>
+<script src="/js/admin-cms.js" defer></script>
+<%- include('partials/foot') %>

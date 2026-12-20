@@ -7,15 +7,29 @@ const { normalize, formatZodError } = require('../validation');
 const { insertEnquiry, getEnquiry } = require('../db');
 const { buildWhatsAppUrl } = require('../whatsapp');
 const { sendEnquiryNotification, sendAcknowledgement } = require('../mailer');
+const { createAnonClient, getAdminClient } = require('../supabase');
 
 const router = express.Router();
 const { listPublicCatalog } = require('../catalog');
+const { getSiteContent, getSection } = require('../cms');
 const admissions = require('../admissions');
 const bedAdmissions = require('../bed-admissions');
 
 router.get('/api/catalog', (req, res) => {
   res.set('Cache-Control', 'no-store');
   res.json({ items: listPublicCatalog() });
+});
+
+router.get('/api/site-content', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ ok: true, content: getSiteContent() });
+});
+
+router.get('/api/site-content/:section', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const section = getSection(String(req.params.section || ''));
+  if (!section) return res.status(404).json({ ok: false, message: 'Section not found.' });
+  return res.json({ ok: true, section: req.params.section, data: section });
 });
 
 let reviewsCache = { expires: 0, value: null };
@@ -75,33 +89,39 @@ function isSameOrigin(req) {
 }
 
 router.get('/', (req, res) => {
+  const cms = getSiteContent();
   res.render('index', {
     siteUrl: config.siteUrl,
     year: new Date().getFullYear(),
     catalogItems: listPublicCatalog(),
+    cms,
   });
 });
 
 router.get('/gallery', (req, res) => {
+  const cms = getSiteContent();
   res.render('gallery', {
     siteUrl: config.siteUrl,
     year: new Date().getFullYear(),
+    cms,
   });
 });
 
 router.get('/admissions', (req, res) => {
+  const cms = getSiteContent();
   res.render('admissions', {
     siteUrl: config.siteUrl,
     year: new Date().getFullYear(),
-    admissions,
-    bedAdmissions,
+    cms,
   });
 });
 
 router.get('/privacy', (req, res) => {
+  const cms = getSiteContent();
   res.render('privacy', {
     siteUrl: config.siteUrl,
     year: new Date().getFullYear(),
+    cms,
   });
 });
 
@@ -148,9 +168,28 @@ router.post('/api/enquiries', enquiryLimiter, async (req, res) => {
       'Thank you. Your enquiry has been received and our team will contact you soon.',
   });
 
-  // Notifications must never delay or fail the visitor's submission.
+  // Notifications and optional Supabase sync must never delay or fail the submission.
+  if (config.supabase.configured) {
+    Promise.resolve()
+      .then(async () => {
+        const client = getAdminClient() || createAnonClient();
+        await client.from('enquiries').insert({
+          type: stored.type,
+          name: stored.name,
+          email: stored.email,
+          phone: stored.phone || null,
+          subject: stored.subject,
+          status: stored.status || 'new',
+          payload: stored.payload || {},
+        });
+      })
+      .catch((error) => {
+        console.warn('[supabase] Enquiry sync skipped:', error.message);
+      });
+  }
+
   sendEnquiryNotification(stored).catch((error) => {
-    console.error('[mail] Failed to send admin notification:', error.message);
+    console.error('[mail] Failed to send notification:', error.message);
   });
   sendAcknowledgement(stored, whatsappUrl).catch((error) => {
     console.error('[mail] Failed to send acknowledgement:', error.message);

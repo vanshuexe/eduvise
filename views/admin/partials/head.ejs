@@ -1,12 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <meta name="robots" content="noindex,nofollow"/>
-  <meta name="theme-color" content="#081b3b"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
   <title><%= title %> · Eduvise Global Admin</title>
-  <link rel="icon" href="/images/eduvise-logo.jpg" type="image/jpeg"/>
-  <link rel="stylesheet" href="/css/admin.css"/>
+  <link rel="stylesheet" href="/css/admin.css" />
 </head>
-<body class="<%= typeof bodyClass !== 'undefined' ? bodyClass : '' %>">
+<body>
+<% if (typeof admin !== 'undefined' && admin) { %>
+  <header class="admin-top">
+    <a class="admin-brand" href="/admin">
+      <img src="/images/eduvise-logo.jpg" alt="Eduvise Global" />
+      <span>
+        Eduvise Global
+        <small>Supabase Admin Panel</small>
+      </span>
+    </a>
+    <nav class="admin-nav" aria-label="Admin navigation">
+      <a href="/admin" class="<%= typeof activeNav !== 'undefined' && activeNav === 'enquiries' ? 'active' : '' %>">Enquiries</a>
+      <a href="/admin/pages" class="<%= typeof activeNav !== 'undefined' && activeNav === 'pages' ? 'active' : '' %>">Website Pages</a>
+      <a href="/admin/media" class="<%= typeof activeNav !== 'undefined' && activeNav === 'media' ? 'active' : '' %>">Media Library</a>
+      <a href="/admin/catalog" class="<%= typeof activeNav !== 'undefined' && activeNav === 'catalog' ? 'active' : '' %>">Directory</a>
+      <a href="/admin/audit" class="<%= typeof activeNav !== 'undefined' && activeNav === 'audit' ? 'active' : '' %>">Audit Log</a>
+      <a href="/" target="_blank" rel="noopener">View Site ↗</a>
+      <span class="admin-user"><%= admin.email %> (<%= admin.role %>)</span>
+      <form method="post" action="/admin/logout">
+        <input type="hidden" name="_csrf" value="<%= csrf %>" />
+        <button type="submit">Sign out</button>
+      </form>
+    </nav>
+  </header>
+<% } %>

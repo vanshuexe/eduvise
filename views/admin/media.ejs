@@ -1,0 +1,49 @@
+<%- include('partials/head', { title, activeNav, csrf }) %>
+<main class="admin-main">
+  <div class="page-head">
+    <div>
+      <h1>Media Library</h1>
+      <p>Upload, preview, copy URLs, and manage all website images (<strong><%= media.length %></strong> files).</p>
+    </div>
+    <label class="btn btn-gold" style="cursor:pointer">
+      + Upload Image
+      <input type="file" id="media-lib-upload" accept="image/jpeg,image/png,image/webp,image/gif" hidden data-csrf="<%= csrf %>" />
+    </label>
+  </div>
+
+  <div id="media-lib-feedback" role="status"></div>
+
+  <section class="panel">
+    <div class="filter-bar">
+      <input type="search" id="media-lib-search" placeholder="Search images by filename or folder…" />
+      <select id="media-lib-folder" aria-label="Filter by folder">
+        <option value="">All folders</option>
+        <% folders.forEach((f) => { %>
+          <option value="<%= f %>"><%= f %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="media-grid" id="media-lib-grid" data-csrf="<%= csrf %>">
+      <% media.forEach((file) => { %>
+        <article class="media-card" data-search="<%= (file.filename + ' ' + file.folder + ' ' + file.url).toLowerCase() %>" data-folder="<%= file.folder %>">
+          <img src="<%= file.url %>" alt="<%= file.filename %>" loading="lazy" />
+          <div class="media-card-body">
+            <div class="media-card-name"><%= file.filename %></div>
+            <div class="muted"><%= file.folder %> · <%= Math.max(1, Math.round(file.sizeBytes / 1024)) %> KB</div>
+            <div class="media-card-actions">
+              <button class="btn btn-ghost btn-sm" type="button" data-copy-url="<%= file.url %>">Copy URL</button>
+              <% if (file.source === 'upload') { %>
+                <button class="btn btn-danger btn-sm" type="button" data-delete-media="<%= file.filename %>">Delete</button>
+              <% } else { %>
+                <span class="badge badge-role">Built-in</span>
+              <% } %>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+</main>
+<script src="/js/admin-cms.js" defer></script>
+<%- include('partials/foot') %>

@@ -1,19 +1,32 @@
 <!DOCTYPE html>
+<%
+const s = cms.site;
+const a = cms.admissions;
+const studentList = Array.isArray(a.students) ? a.students : [];
+const getInitials = (name) => String(name || '')
+  .trim()
+  .split(/\s+/)
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((w) => w[0])
+  .join('')
+  .toUpperCase() || '?';
+%>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <meta name="theme-color" content="#081b3b"/>
-  <title>Admissions by Us | Eduvise Global</title>
-  <meta name="description" content="Students supported by Eduvise Global in their admissions journey, including B.Ed students and their subjects."/>
+  <title><%= a.pageTitle %></title>
+  <meta name="description" content="<%= a.metaDescription %>"/>
   <meta name="robots" content="index,follow"/>
   <link rel="canonical" href="<%= siteUrl %>/admissions"/>
   <meta property="og:type" content="website"/>
-  <meta property="og:site_name" content="Eduvise Global"/>
-  <meta property="og:title" content="Admissions by Us | Eduvise Global"/>
-  <meta property="og:description" content="Meet the students and courses behind Eduvise Global's admissions journeys."/>
+  <meta property="og:site_name" content="<%= s.brandFull %>"/>
+  <meta property="og:title" content="<%= a.pageTitle %>"/>
+  <meta property="og:description" content="<%= a.metaDescription %>"/>
   <meta property="og:url" content="<%= siteUrl %>/admissions"/>
-  <link rel="icon" href="/images/eduvise-logo.jpg" type="image/jpeg"/>
+  <link rel="icon" href="<%= s.favicon || '/images/eduvise-logo.jpg' %>" type="image/jpeg"/>
   <link rel="preload" as="font" crossorigin href="/fonts/plus-jakarta-sans-latin.woff2" type="font/woff2"/>
   <link rel="stylesheet" href="/css/styles.css?v=20261212-responsive"/>
 </head>
@@ -22,58 +35,46 @@
 <main id="main-content" tabindex="-1">
   <section class="admissions-intro">
     <div class="wrap">
-      <a class="admissions-back" href="/#student-success">← Student stories</a>
-      <span class="kicker">Student journeys</span>
-      <h1>Admissions by us.</h1>
-      <p>Meet the students we have supported, the courses they chose and the B.Ed subjects they pursued.</p>
-      <nav class="admissions-jump" aria-label="Admission lists">
-        <a href="#course-admissions">Courses <span><%= admissions.length %> students</span></a>
-        <a href="#bed-admissions">B.Ed <span><%= bedAdmissions.length %> students</span></a>
-      </nav>
+      <a class="admissions-back" href="<%= a.backHref || '/#student-success' %>"><%= a.backLabel %></a>
+      <span class="kicker"><%= a.kicker %></span>
+      <h1><%= a.heading %></h1>
+      <p><%= a.intro %></p>
     </div>
   </section>
-  <section class="admissions-list" id="course-admissions" aria-labelledby="admissions-list-heading">
+  <section class="admissions-list" id="all-admissions" aria-labelledby="admissions-list-heading">
     <div class="wrap">
       <div class="admissions-list-head">
-        <h2 id="admissions-list-heading">Students &amp; courses</h2>
-        <span><%= admissions.length %> students</span>
+        <h2 id="admissions-list-heading"><%= a.listHeading || 'All students' %></h2>
+        <span><%= studentList.length %> <%= studentList.length === 1 ? 'student' : 'students' %></span>
       </div>
       <div class="admissions-table-wrap">
         <table class="admissions-table">
           <thead><tr><th scope="col">No.</th><th scope="col">Student</th><th scope="col">Course</th></tr></thead>
           <tbody>
-            <% admissions.forEach((student, index) => { %>
-              <tr><td><%= String(index + 1).padStart(2, '0') %></td><th scope="row"><%= student.name %></th><td data-label="Course"><%= student.course %></td></tr>
-            <% }) %>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-  <section class="admissions-list admissions-list-alt" id="bed-admissions" aria-labelledby="bed-admissions-heading">
-    <div class="wrap">
-      <div class="admissions-list-head">
-        <div>
-          <span class="admissions-category">Teacher education</span>
-          <h2 id="bed-admissions-heading">B.Ed admissions</h2>
-        </div>
-        <span><%= bedAdmissions.length %> students</span>
-      </div>
-      <div class="admissions-table-wrap">
-        <table class="admissions-table">
-          <thead><tr><th scope="col">No.</th><th scope="col">Student</th><th scope="col">Subject</th></tr></thead>
-          <tbody>
-            <% bedAdmissions.forEach((student, index) => { %>
-              <tr><td><%= String(index + 1).padStart(2, '0') %></td><th scope="row"><%= student.name %></th><td data-label="Subject"><%= student.subject %></td></tr>
+            <% studentList.forEach((student, index) => { %>
+              <tr>
+                <td><%= String(index + 1).padStart(2, '0') %></td>
+                <th scope="row">
+                  <span class="admission-student">
+                    <% if (student.photo) { %>
+                      <img class="admission-avatar" src="<%= student.photo %>" alt="<%= student.name %>" loading="lazy" width="44" height="44"/>
+                    <% } else { %>
+                      <span class="admission-avatar admission-initials" aria-hidden="true"><%= getInitials(student.name) %></span>
+                    <% } %>
+                    <span><%= student.name %></span>
+                  </span>
+                </th>
+                <td data-label="Course"><%= student.course %></td>
+              </tr>
             <% }) %>
           </tbody>
         </table>
       </div>
       <div class="admissions-end">
-        <p>Thinking about your own next step?</p>
+        <p><%= a.ctaPrompt %></p>
         <div class="admissions-end-actions">
-          <a href="/#enquiry">Talk to an adviser →</a>
-          <a href="https://wa.me/919707612678?text=Hello%20Eduvise%20Global%2C%20I%20would%20like%20admission%20guidance." target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+          <a href="<%= a.ctaLinkHref || '/#enquiry' %>"><%= a.ctaLinkLabel %></a>
+          <a href="<%= a.whatsappHref %>" target="_blank" rel="noopener"><%= a.whatsappLabel %></a>
         </div>
       </div>
     </div>

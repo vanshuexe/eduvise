@@ -1,47 +1,69 @@
-<%- include('partials/head', { title, bodyClass: 'auth-body' }) %>
-<div class="auth-card">
-  <div class="auth-brand">
-    <div>
-      <img src="/images/eduvise-logo.jpg" alt="Eduvise Global logo"/>
-    </div>
-    <div>
-      <span class="eyebrow">OWNER DASHBOARD</span>
-      <h1>Student enquiries,<br/>in one secure place.</h1>
-      <p>Sign in with your owner password, then confirm the six-digit code from your authenticator app. Access is rate-limited and sessions expire automatically.</p>
-    </div>
-  </div>
-
-  <div class="auth-form">
-    <h2>Admin sign in</h2>
-    <p>Authorised owner access only.</p>
-
-    <% if (!configured) { %>
-      <div class="alert info">
-        Admin access has not been configured yet. Run the setup command on the server, then restart the site.
-        <code class="setup-code">npm run create-admin -- --email you@example.com</code>
+<%- include('partials/head', { title, admin: null }) %>
+<main class="login-shell">
+  <section class="login-card" aria-labelledby="login-title">
+    <div class="login-brand">
+      <img src="/images/eduvise-logo.jpg" alt="Eduvise Global" />
+      <div>
+        <h1 id="login-title">Admin Sign In</h1>
+        <p>Eduvise Global · Protected by Supabase Auth</p>
       </div>
-    <% } %>
+    </div>
 
     <% if (error) { %>
       <div class="alert error" role="alert"><%= error %></div>
     <% } %>
 
-    <form method="post" action="/admin/login" autocomplete="on">
-      <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
-      <label for="email">Owner email</label>
-      <input id="email" name="email" type="email" autocomplete="username" required
-             value="<%= typeof email !== 'undefined' ? email : '' %>"
-             <%= configured ? '' : 'disabled' %>/>
-      <label for="password">Password</label>
-      <input id="password" name="password" type="password" autocomplete="current-password" required
-             <%= configured ? '' : 'disabled' %>/>
-      <button class="btn gold" type="submit" <%= configured ? '' : 'disabled' %>>Continue to 2FA →</button>
+    <form method="post" action="/admin/login" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrf %>" />
+
+      <div class="login-field">
+        <label for="email">Admin Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="username"
+          required
+          value="<%= email %>"
+          placeholder="admin@eduviseglobal.in"
+        />
+      </div>
+
+      <div class="login-field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          placeholder="Enter your password"
+        />
+      </div>
+
+      <button class="btn btn-gold" type="submit" style="width:100%;padding:12px 16px;font-size:14.5px">
+        Sign in to Admin Panel
+      </button>
     </form>
 
-    <p class="auth-help">
-      <a href="/">← Back to the website</a><br/>
-      Trouble signing in? Contact the site administrator. Never share your password or 2FA code.
-    </p>
-  </div>
-</div>
+    <div class="login-status">
+      <strong>Connection status (@supabase/server)</strong>
+      <ul>
+        <li class="<%= status.configured ? 'ok' : 'missing' %>">
+          Supabase URL &amp; Publishable Key: <%= status.configured ? 'Configured' : 'Missing in .env' %>
+        </li>
+        <li class="<%= status.jwksConfigured ? 'ok' : 'missing' %>">
+          JWKS Verification: <%= status.jwksConfigured ? 'Ready' : 'Not configured' %>
+        </li>
+        <li class="<%= status.adminKeyConfigured ? 'ok' : 'missing' %>">
+          Secret Key (optional admin client): <%= status.adminKeyConfigured ? 'Configured' : 'Not set yet in .env' %>
+        </li>
+      </ul>
+    </div>
+
+    <div class="login-foot">
+      <a href="/">← Back to Eduvise Global website</a>
+    </div>
+  </section>
+</main>
 <%- include('partials/foot') %>

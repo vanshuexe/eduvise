@@ -2,11 +2,10 @@
 
 const path = require('node:path');
 const express = require('express');
-const session = require('express-session');
 const helmet = require('helmet');
 const compression = require('compression');
 const config = require('./config');
-const { SqliteSessionStore } = require('./db');
+const { getSiteContent } = require('./cms');
 const publicRoutes = require('./routes/public');
 const adminRoutes = require('./routes/admin');
 
@@ -49,8 +48,9 @@ app.use(
 );
 
 app.use(compression());
-app.use(express.json({ limit: '32kb' }));
-app.use(express.urlencoded({ extended: false, limit: '32kb' }));
+app.use('/admin/api/media/upload', express.json({ limit: '12mb' }));
+app.use(express.json({ limit: '256kb' }));
+app.use(express.urlencoded({ extended: false, limit: '256kb' }));
 
 app.use(
   express.static(path.join(__dirname, '..', 'public'), {
@@ -67,27 +67,11 @@ app.use(
   }),
 );
 
-app.use(
-  session({
-    name: 'eduvise.sid',
-    secret: config.sessionSecret,
-    store: new SqliteSessionStore(),
-    resave: false,
-    saveUninitialized: false,
-    rolling: true,
-    cookie: {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: config.cookieSecure,
-      maxAge: config.sessionMaxAgeMs,
-    },
-  }),
-);
-
 app.use((req, res, next) => {
   res.locals.siteUrl = config.siteUrl;
   res.locals.year = new Date().getFullYear();
   res.locals.currentPath = req.path;
+  res.locals.cms = getSiteContent();
   next();
 });
 

@@ -1,11 +1,12 @@
+<% const d = cms.directory; %>
 <section class="section directory-section" id="directory">
   <div class="wrap">
     <div class="directory-intro">
       <div>
-        <span class="directory-kicker">Opportunities</span>
-        <h2>Find a university<br/>or scholarship</h2>
+        <span class="directory-kicker"><%= d.kicker %></span>
+        <h2><%= d.headingLine1 %><br/><%= d.headingLine2 %></h2>
       </div>
-      <p>Choose where you want to study, then narrow the list to fit your plans.</p>
+      <p><%= d.description %></p>
     </div>
 
     <div class="directory-filters">
@@ -42,21 +43,21 @@
     </div>
 
     <div class="directory-guides" aria-label="Explore international scholarships">
-      <div><strong>International scholarships</strong><p>Choose a country to compare funding, study levels, eligibility and application requirements.</p></div>
+      <div><strong><%= d.guidesTitle %></strong><p><%= d.guidesDescription %></p></div>
       <div class="directory-guide-countries">
-        <% for (const [country, code, label] of [['Germany', 'de', 'Germany'], ['Italy', 'it', 'Italy'], ['Hungary', 'hu', 'Hungary'], ['United Kingdom', 'gb', 'UK']]) { %>
+        <% (d.guideCountries || []).forEach((gc) => { %>
           <div class="directory-guide-country">
-            <button type="button" data-scholarship-country="<%= country %>" aria-pressed="false" disabled>
-              <% if (code === 'hu') { %><img class="directory-flag" src="/images/flags/hungary.svg" alt=""/>
-              <% } else { %><svg class="directory-flag" aria-hidden="true" viewBox="0 0 28 20"><use href="/images/flags/sprite.svg#<%= code %>"/></svg><% } %>
-              <span><strong><%= label %></strong><small>Scholarships</small></span><svg class="country-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+            <button type="button" data-scholarship-country="<%= gc.country %>" aria-pressed="false" disabled>
+              <% if (gc.code === 'hu') { %><img class="directory-flag" src="/images/flags/hungary.svg" alt=""/>
+              <% } else { %><svg class="directory-flag" aria-hidden="true" viewBox="0 0 28 20"><use href="/images/flags/sprite.svg#<%= gc.code %>"/></svg><% } %>
+              <span><strong><%= gc.label %></strong><small>Scholarships</small></span><svg class="country-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
             </button>
           </div>
-        <% } %>
+        <% }) %>
       </div>
     </div>
     <details class="directory-results-panel" id="directory-results-panel">
-      <summary><span>View universities &amp; scholarships</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
+      <summary><span><%= d.summaryLabel %></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></summary>
       <div class="directory-status"><p class="directory-count" id="directory-count" role="status">Loading opportunities…</p></div>
       <div class="directory-results" id="directory-results"></div>
     </details>

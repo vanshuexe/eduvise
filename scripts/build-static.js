@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const ejs = require('ejs');
 const { listPublicCatalog } = require('../src/catalog');
+const { getSiteContent } = require('../src/cms');
 const admissions = require('../src/admissions');
 const bedAdmissions = require('../src/bed-admissions');
 
@@ -15,13 +16,13 @@ const siteUrl = (
   process.env.SITE_URL ||
   (productionDomain ? `https://${productionDomain}` : 'https://eduviseglobal.in')
 ).replace(/\/+$/, '');
+const cms = getSiteContent();
 const locals = {
   siteUrl,
   year: new Date().getFullYear(),
   staticSite: true,
   catalogItems: listPublicCatalog(),
-  admissions,
-  bedAdmissions,
+  cms,
 };
 
 async function build() {

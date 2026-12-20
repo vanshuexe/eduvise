@@ -1,148 +1,47 @@
 <!DOCTYPE html>
+<%
+const s = cms.site;
+const g = cms.gallery;
+const albums = g.albums || [];
+%>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <meta name="theme-color" content="#081b3b"/>
-  <title>Career Counselling Gallery | Eduvise Global</title>
-  <meta name="description" content="Photographs from Eduvise Global’s school sessions at Jawahar Navodaya Vidyalaya Barpeta, KV Namrup, Air Force School and Army School, and our Northeast India career counselling event."/>
+  <title><%= g.pageTitle %></title>
+  <meta name="description" content="<%= g.metaDescription %>"/>
   <meta name="robots" content="index,follow"/>
   <link rel="canonical" href="<%= siteUrl %>/gallery"/>
   <meta property="og:type" content="website"/>
-  <meta property="og:site_name" content="Eduvise Global"/>
-  <meta property="og:title" content="Career Counselling Gallery | Eduvise Global"/>
-  <meta property="og:description" content="A look inside our school sessions at Navodaya Vidyalaya Barpeta, KV Namrup, Air Force School, Army School and across Northeast India."/>
+  <meta property="og:site_name" content="<%= s.brandFull %>"/>
+  <meta property="og:title" content="<%= g.pageTitle %>"/>
+  <meta property="og:description" content="<%= g.metaDescription %>"/>
   <meta property="og:url" content="<%= siteUrl %>/gallery"/>
-  <meta property="og:image" content="<%= siteUrl %>/images/gallery/northeast-career-counselling/northeast-counselling-01.jpg"/>
+  <meta property="og:image" content="<%= g.ogImage && g.ogImage.startsWith('http') ? g.ogImage : siteUrl + (g.ogImage || '/images/event-group.jpg') %>"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <link rel="icon" href="/images/eduvise-logo.jpg" type="image/jpeg"/>
+  <link rel="icon" href="<%= s.favicon || '/images/eduvise-logo.jpg' %>" type="image/jpeg"/>
   <link rel="preload" as="font" crossorigin href="/fonts/plus-jakarta-sans-latin.woff2" type="font/woff2"/>
   <link rel="stylesheet" href="/css/styles.css?v=20261212-responsive"/>
 </head>
 <body class="gallery-page"<% if (typeof staticSite !== 'undefined' && staticSite) { %> data-static-site="true"<% } %>>
 <%- include('partials/header') %>
 <main id="main-content" tabindex="-1">
-<%
-const albums = [
-  {
-    id: 'northeast-career-counselling',
-    gridId: 'northeast-photos',
-    school: 'Northeast India',
-    indexMeta: '7 photographs · By Amar Balmiki',
-    kicker: 'Featured event · Led by Amar Balmiki',
-    heading: 'The biggest career counselling in Northeast India',
-    intro: 'A landmark session led by Amar Balmiki, bringing students, parents and educators together for one of the region’s largest career guidance events.',
-    count: '7',
-    place: 'Northeast India',
-    album: 'Biggest Career Counselling of Northeast',
-    photos: [
-      { src: '/images/gallery/northeast-career-counselling/northeast-counselling-01.jpg', width: 1280, height: 851, alt: 'Biggest career counselling event of Northeast India led by Amar Balmiki' },
-      { src: '/images/gallery/northeast-career-counselling/northeast-counselling-02.jpg', width: 1280, height: 851, alt: 'Students at the Northeast career counselling event' },
-      { src: '/images/gallery/northeast-career-counselling/northeast-counselling-03.jpg', width: 1280, height: 851, alt: 'Career counselling session led by Amar Balmiki' },
-      { src: '/images/gallery/northeast-career-counselling/northeast-counselling-04.jpg', width: 1280, height: 851, alt: 'Audience at the biggest career counselling event of Northeast India' },
-      { src: '/images/gallery/northeast-career-counselling/northeast-counselling-05.jpg', width: 1280, height: 851, alt: 'Career guidance discussion at the Northeast counselling event' },
-      { src: '/images/gallery/northeast-career-counselling/northeast-counselling-06.jpg', width: 1280, height: 851, alt: 'Guests and students at the Northeast career counselling event' },
-      { src: '/images/gallery/northeast-career-counselling/northeast-counselling-07.jpg', width: 1280, height: 851, alt: 'Highlights from the Northeast career counselling event' }
-    ]
-  },
-  {
-    id: 'air-force-gallery',
-    gridId: 'afg-photos',
-    school: 'Air Force School',
-    indexMeta: '8 photographs · Jorhat, Assam',
-    kicker: 'Air Force School · Jorhat, Assam',
-    heading: 'Career counselling at Air Force School',
-    variant: true,
-    intro: 'A look inside our career guidance sessions with students at Air Force School, Jorhat — exploring course options, career pathways and the next step after school.',
-    count: '8',
-    place: 'Jorhat, Assam',
-    album: 'Air Force School Career Counselling',
-    photos: [
-      { src: '/images/gallery/air-force-school/career-counselling-01.jpg', width: 1280, height: 960, alt: 'Career counselling session at Air Force School' },
-      { src: '/images/gallery/air-force-school/career-counselling-02.jpg', width: 1280, height: 960, alt: 'Students attending the career counselling session' },
-      { src: '/images/gallery/air-force-school/career-counselling-03.jpg', width: 960, height: 1280, alt: 'Career guidance discussion at Air Force School' },
-      { src: '/images/gallery/air-force-school/career-counselling-04.jpg', width: 1280, height: 960, alt: 'Students at the Air Force School counselling event' },
-      { src: '/images/gallery/air-force-school/career-counselling-05.jpg', width: 1280, height: 960, alt: 'Career pathways guidance session' },
-      { src: '/images/gallery/air-force-school/career-counselling-06.jpg', width: 1280, height: 960, alt: 'Student interaction during the counselling session' },
-      { src: '/images/gallery/air-force-school/career-counselling-07.jpg', width: 1280, height: 960, alt: 'Group discussion at the career counselling session' },
-      { src: '/images/gallery/air-force-school/career-counselling-08.jpg', width: 1280, height: 960, alt: 'Audience at the Air Force School career counselling session' }
-    ]
-  },
-  {
-    id: 'army-school-gallery',
-    gridId: 'army-photos',
-    school: 'Army School',
-    indexMeta: '7 photographs · Jorhat, Assam',
-    kicker: 'Army School · Jorhat, Assam',
-    heading: 'Career counselling at Army School',
-    intro: 'Career guidance and student interactions from our session at Army School, Jorhat — helping students understand course choices, career pathways and the next step after school.',
-    count: '7',
-    place: 'Jorhat, Assam',
-    album: 'Army School Career Counselling',
-    photos: [
-      { src: '/images/gallery/army-school/army-counselling-01.jpg', width: 1280, height: 960, alt: 'Career counselling session at Army School' },
-      { src: '/images/gallery/army-school/army-counselling-02.jpg', width: 1280, height: 960, alt: 'Students attending the Army School counselling session' },
-      { src: '/images/gallery/army-school/army-counselling-03.jpg', width: 1280, height: 960, alt: 'Career guidance discussion at Army School' },
-      { src: '/images/gallery/army-school/army-counselling-04.jpg', width: 1280, height: 960, alt: 'Students at the Army School counselling event' },
-      { src: '/images/gallery/army-school/army-counselling-05.jpg', width: 1280, height: 960, alt: 'Career pathways guidance for students' },
-      { src: '/images/gallery/army-school/army-counselling-06.jpg', width: 960, height: 1280, alt: 'Student interaction during the counselling session' },
-      { src: '/images/gallery/army-school/army-counselling-07.jpg', width: 1280, height: 960, alt: 'Audience at the Army School career counselling session' }
-    ]
-  },
-  {
-    id: 'kv-namrup-gallery',
-    gridId: 'kv-namrup-photos',
-    school: 'KV Namrup',
-    indexMeta: '3 photographs · Namrup, Assam',
-    kicker: 'Kendriya Vidyalaya Namrup · Assam',
-    heading: 'Career counselling at KV Namrup',
-    variant: true,
-    intro: 'A career guidance session with students at Kendriya Vidyalaya Namrup. These photographs capture the discussion in the classroom and the students together at school.',
-    count: '3',
-    place: 'Namrup, Assam',
-    album: 'KV Namrup Career Counselling',
-    photos: [
-      { src: '/images/gallery/kv-namrup/kv-namrup-01.jpg', width: 960, height: 720, alt: 'Students and counsellor outside Kendriya Vidyalaya Namrup' },
-      { src: '/images/gallery/kv-namrup/kv-namrup-02.jpg', width: 1600, height: 1200, alt: 'Group photograph from the KV Namrup career counselling session' },
-      { src: '/images/gallery/kv-namrup/kv-namrup-03.jpg', width: 2048, height: 1152, alt: 'Career counselling discussion with students in a KV Namrup classroom' }
-    ]
-  },
-  {
-    id: 'navodaya-barpeta-gallery',
-    gridId: 'navodaya-barpeta-photos',
-    school: 'Navodaya Vidyalaya',
-    indexMeta: '5 photographs · Barpeta, Assam',
-    kicker: 'Jawahar Navodaya Vidyalaya · Barpeta, Assam',
-    heading: 'With students at Navodaya Vidyalaya',
-    intro: 'A look at our visit to Jawahar Navodaya Vidyalaya in Barpeta — from the student discussion and group photograph to moments around the school.',
-    count: '5',
-    place: 'Barpeta, Assam',
-    album: 'Navodaya Vidyalaya Barpeta',
-    photos: [
-      { src: '/images/gallery/navodaya-barpeta/navodaya-01.jpg', width: 1600, height: 1200, alt: 'Eduvise Global representative outside Jawahar Navodaya Vidyalaya Barpeta' },
-      { src: '/images/gallery/navodaya-barpeta/navodaya-02.jpg', width: 1280, height: 960, alt: 'Student discussion at Jawahar Navodaya Vidyalaya Barpeta' },
-      { src: '/images/gallery/navodaya-barpeta/navodaya-03.jpg', width: 1200, height: 1600, alt: 'At the entrance to Jawahar Navodaya Vidyalaya Barpeta' },
-      { src: '/images/gallery/navodaya-barpeta/navodaya-04.jpg', width: 1600, height: 1200, alt: 'Group photograph with students at Jawahar Navodaya Vidyalaya Barpeta' },
-      { src: '/images/gallery/navodaya-barpeta/navodaya-05.jpg', width: 1600, height: 715, alt: 'Speaker addressing students during the Navodaya Vidyalaya visit' }
-    ]
-  }
-];
-%>
 <section class="gallery-head">
   <div class="wrap">
-    <a class="gallery-back" href="/#impact">← Events &amp; achievements</a>
+    <a class="gallery-back" href="<%= g.backHref || '/#impact' %>"><%= g.backLabel %></a>
     <div class="gallery-head-grid">
       <div>
-        <span class="kicker">Gallery</span>
-        <h1>Career counselling across Northeast India</h1>
+        <span class="kicker"><%= g.kicker %></span>
+        <h1><%= g.heading %></h1>
       </div>
-      <p class="gallery-lede">Photographs from our visits to Navodaya Vidyalaya, KV Namrup, Air Force School and Army School, and the biggest career counselling event of Northeast India.</p>
+      <p class="gallery-lede"><%= g.lede %></p>
     </div>
     <nav aria-label="Gallery albums" class="gallery-index">
-      <% albums.forEach((album) => { %>
+      <% albums.forEach((album) => { const photoCount = (album.photos || []).length; %>
         <a href="#<%= album.id %>">
           <span class="gi-name"><%= album.school %></span>
-          <span class="gi-meta"><%= album.indexMeta %></span>
+          <span class="gi-meta"><%= album.indexMeta || (photoCount + ' photographs · ' + (album.place || '')) %></span>
         </a>
       <% }) %>
     </nav>

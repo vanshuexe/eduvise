@@ -1,95 +1,66 @@
-<%- include('partials/head', { title, bodyClass: 'admin' }) %>
-<% const fmt = (value) => new Date(value).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short' }); %>
-<% const phoneDigits = String(enquiry.payload.phone || enquiry.payload.mobile || '').replace(/\D/g, ''); %>
-<% const mailSubject = encodeURIComponent(`Re: ${enquiry.subject} (#${enquiry.id})`); %>
-<% const waText = encodeURIComponent(`Hello ${enquiry.name}, this is Eduvise Global regarding your enquiry #${enquiry.id}.`); %>
-<header class="admin-top">
-  <a class="admin-brand" href="/admin">
-    <img src="/images/eduvise-logo.jpg" alt=""/>
-    EDUVISE GLOBAL <span>Admin</span>
-  </a>
-  <nav>
-    <a href="/" target="_blank" rel="noopener">View website ↗</a>
-    <form method="post" action="/admin/logout">
-      <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
-      <button type="submit">Sign out</button>
-    </form>
-  </nav>
-</header>
-
+<%- include('partials/head', { title, activeNav, csrf }) %>
 <main class="admin-main">
-  <a class="back-link" href="/admin">← Back to all enquiries</a>
-
-  <% if (updated) { %>
-    <div class="alert success" role="status">Status updated successfully.</div>
-  <% } %>
-
-  <div class="admin-heading">
+  <div class="page-head">
     <div>
-      <h1><%= typeLabel(enquiry.type) %></h1>
-      <p>Reference #<%= enquiry.id %> · <%= fmt(enquiry.created_at) %> IST</p>
+      <a class="muted" href="/admin">← Back to Enquiries</a>
+      <h1>Enquiry #<%= enquiry.id %></h1>
+      <p><%= typeLabel(enquiry.type) %> · Received <%= formatDate(enquiry.created_at) %> IST</p>
     </div>
-    <span class="badge status-<%= enquiry.status %>"><%= statuses[enquiry.status] || enquiry.status %></span>
+    <% if (whatsappUrl) { %>
+      <a class="btn btn-wa" href="<%= whatsappUrl %>" target="_blank" rel="noopener">Open in WhatsApp ↗</a>
+    <% } %>
   </div>
 
+  <% if (saved) { %>
+    <div class="alert ok">Enquiry status and notes updated.</div>
+  <% } %>
+  <% if (error) { %>
+    <div class="alert error"><%= error %></div>
+  <% } %>
+
   <div class="detail-grid">
-    <section class="detail-card">
-      <h2>Submitted details</h2>
-      <div class="body">
-        <table class="kv">
-          <tbody>
-            <% fields.forEach(([key, label]) => { %>
-              <tr>
-                <th><%= label %></th>
-                <td><%= enquiry.payload[key] ? enquiry.payload[key] : '—' %></td>
-              </tr>
-            <% }) %>
-            <tr>
-              <th>Consent</th>
-              <td>Given on the website at submission.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+    <section class="panel">
+      <h2>Submitted Details</h2>
+      <dl class="kv">
+        <dt>Name</dt>
+        <dd><%= enquiry.name %></dd>
+        <dt>Email</dt>
+        <dd><a class="table-link" href="mailto:<%= enquiry.email %>"><%= enquiry.email %></a></dd>
+        <dt>Phone</dt>
+        <dd><%= enquiry.phone || '—' %></dd>
+        <dt>Subject</dt>
+        <dd><%= enquiry.subject %></dd>
+        <dt>Status</dt>
+        <dd><span class="badge badge-<%= enquiry.status %>"><%= STATUSES[enquiry.status] || enquiry.status %></span></dd>
+        <% fieldsFor(enquiry.type).forEach(([key, label]) => { %>
+          <% const value = enquiry.payload && enquiry.payload[key]; %>
+          <% if (value) { %>
+            <dt><%= label %></dt>
+            <dd><%= value %></dd>
+          <% } %>
+        <% }) %>
+      </dl>
     </section>
 
-    <aside>
-      <section class="detail-card" style="margin-bottom:18px">
-        <h2>Contact</h2>
-        <div class="body">
-          <ul class="meta-list">
-            <li><span>Name</span><b><%= enquiry.name %></b></li>
-            <li><span>Email</span><b><%= enquiry.email %></b></li>
-            <li><span>Phone</span><b><%= enquiry.phone || '—' %></b></li>
-            <li><span>Received</span><b><%= fmt(enquiry.created_at) %></b></li>
-            <li><span>Updated</span><b><%= fmt(enquiry.updated_at) %></b></li>
-          </ul>
-          <div class="action-row">
-            <a class="btn gold" href="mailto:<%= enquiry.email %>?subject=<%= mailSubject %>">✉ Email</a>
-            <% if (phoneDigits.length >= 8) { %>
-              <a class="btn ghost" href="tel:+<%= phoneDigits %>">Call</a>
-              <a class="btn ghost" href="https://wa.me/<%= phoneDigits %>?text=<%= waText %>" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-            <% } %>
-          </div>
+    <section class="panel">
+      <h2>Update Status &amp; Notes</h2>
+      <form method="post" action="/admin/enquiries/<%= enquiry.id %>">
+        <input type="hidden" name="_csrf" value="<%= csrf %>" />
+        <div class="login-field">
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <% Object.entries(STATUSES).forEach(([key, label]) => { %>
+              <option value="<%= key %>" <%= enquiry.status === key ? 'selected' : '' %>><%= label %></option>
+            <% }) %>
+          </select>
         </div>
-      </section>
-
-      <section class="detail-card">
-        <h2>Update status</h2>
-        <div class="body">
-          <form class="status-form" method="post" action="/admin/enquiries/<%= enquiry.id %>/status">
-            <input type="hidden" name="_csrf" value="<%= csrfToken %>"/>
-            <select name="status" aria-label="Enquiry status">
-              <% Object.entries(statuses).forEach(([key, label]) => { %>
-                <option value="<%= key %>" <%= enquiry.status === key ? 'selected' : '' %>><%= label %></option>
-              <% }) %>
-            </select>
-            <button class="btn" type="submit">Save</button>
-          </form>
-          <p class="auth-help">Mark enquiries as contacted once you have replied, and closed when the conversation is complete. Nothing is emailed to the student automatically.</p>
+        <div class="login-field">
+          <label for="notes">Internal Notes</label>
+          <textarea id="notes" name="notes" rows="6" style="padding:10px 12px;border:1px solid #cbd6e4;border-radius:10px" placeholder="Follow-up notes, call summary, next steps..."><%= enquiry.notes || '' %></textarea>
         </div>
-      </section>
-    </aside>
+        <button class="btn btn-primary" type="submit" style="width:100%">Save Changes</button>
+      </form>
+    </section>
   </div>
 </main>
 <%- include('partials/foot') %>

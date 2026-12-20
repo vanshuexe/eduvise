@@ -243,13 +243,13 @@ const featuredInstitutions = featuredCandidates.filter((item) => {
 <section class="section partner-section" id="university-partners" aria-labelledby="partner-title">
   <div class="wrap">
     <div class="network-intro">
-      <div><span>University directory</span><h2 id="partner-title">Find your university</h2></div>
-      <p>Browse by country or select a university below to see its listing.</p>
+      <div><span><%= cms.universities.eyebrow %></span><h2 id="partner-title"><%= cms.universities.heading %></h2></div>
+      <p><%= cms.universities.description %></p>
     </div>
 
     <% if (featuredInstitutions.length) { %>
       <div class="network-shelf-heading">
-        <h3>Featured universities</h3>
+        <h3><%= cms.universities.featuredHeading %></h3>
         <div class="network-controls" hidden>
           <button type="button" class="network-autoplay" aria-controls="network-shelf">Pause</button>
           <% ['Previous', 'Next'].forEach((direction, i) => { %>
@@ -268,7 +268,7 @@ const featuredInstitutions = featuredCandidates.filter((item) => {
     <% } %>
 
     <div class="partner-explorer">
-    <div class="partner-country-heading"><h3>Browse by country</h3><p><%= countries.length %> study destinations</p></div>
+    <div class="partner-country-heading"><h3><%= cms.universities.countryHeading %></h3><p><%= countries.length %> study destinations</p></div>
     <label class="partner-country-picker">Study destination
       <select id="partner-country-select">
         <% countries.forEach((country) => { %><option value="<%= country %>"><%= country %></option><% }) %>
@@ -310,11 +310,11 @@ const featuredInstitutions = featuredCandidates.filter((item) => {
                 </article>
               <% }) %>
             </div>
-            <p class="partner-no-results" <%= country === 'India' ? '' : 'hidden' %>><%= country === 'India' ? 'Indian university listings are temporarily unavailable. Contact us for current admission guidance.' : 'No universities match this search.' %></p>
+            <p class="partner-no-results" <%= country === 'India' ? '' : 'hidden' %>><%= country === 'India' ? cms.universities.emptyIndiaMessage : cms.universities.emptyOtherMessage %></p>
           </div>
         </div>
       </div>
     <% }) %>
-    <p class="partner-note">Course availability, entry requirements and fees vary by institution. Contact our team for current details.</p>
+    <p class="partner-note"><%= cms.universities.note %></p>
   </div>
 </section>
