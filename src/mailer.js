@@ -118,7 +118,7 @@ async function sendAcknowledgement(enquiry, whatsappUrl) {
               : ''
           }
           <p>If you did not send this request, you can ignore this email.</p>
-          <p style="margin-bottom:0">Eduvise Global · College &amp; Career Experts<br/>Jorhat, Assam · +91 9707612678 / +91 9394448338</p>
+          <p style="margin-bottom:0">Eduvise Global · College &amp; Career Experts<br/>Jorhat, Assam · +91 9394448338 / +91 9707612678</p>
         </div>
       </div>
     </div>`;
@@ -130,7 +130,7 @@ async function sendAcknowledgement(enquiry, whatsappUrl) {
     subject: `Eduvise Global — we received your enquiry (#${enquiry.id})`,
     text: `Dear ${enquiry.name},\n\nThank you for contacting Eduvise Global. We have received your ${typeLabel(
       enquiry.type,
-    ).toLowerCase()} and will get back to you soon.\n\nReference: #${enquiry.id}\n\nEduvise Global, Jorhat, Assam\n+91 9707612678 / +91 9394448338`,
+    ).toLowerCase()} and will get back to you soon.\n\nReference: #${enquiry.id}\n\nEduvise Global, Jorhat, Assam\n+91 9394448338 / +91 9707612678`,
     html,
   });
   return true;

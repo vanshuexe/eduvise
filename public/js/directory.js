@@ -84,7 +84,7 @@ if (directory) {
     const actions = element('div', 'opportunity-actions');
     if (scholarshipAvailable) actions.append(element('span', 'opportunity-tag', 'Scholarship listed'));
     const action = element('a', 'directory-apply');
-    action.href = `https://wa.me/919707612678?text=${encodeURIComponent(`Hello Eduvise Global, I would like to know more about ${item.name}.`)}`;
+    action.href = `https://wa.me/919394448338?text=${encodeURIComponent(`Hello Eduvise Global, I would like to know more about ${item.name}.`)}`;
     action.target = '_blank';
     action.rel = 'noopener noreferrer';
     action.setAttribute('aria-label', `Enquire on WhatsApp about ${item.name}`);

@@ -51,7 +51,8 @@ test('public pages and enquiry API', async () => {
   assert.match(html, /href="\/css\/styles\.css\?v=/);
   assert.doesNotMatch(html, /class="afg-photo/);
   assert.match(html, /data-partner-country="India"/);
-  assert.match(html, /Indian university listings are temporarily unavailable/);
+  assert.match(html, /Parul University/);
+  assert.match(html, /\/images\/partner-parul\.png/);
   assert.doesNotMatch(html, /Assam down town University/);
   assert.equal((html.match(/<form[^>]+data-enquiry-form/g) || []).length, 5);
 
@@ -60,7 +61,8 @@ test('public pages and enquiry API', async () => {
   const publicCatalog = (await response.json()).items;
   assert.ok(publicCatalog.some((item) => item.kind === 'country' && item.name === 'India'));
   assert.ok(publicCatalog.some((item) => item.kind === 'scholarship' && item.country === 'India'));
-  assert.ok(!publicCatalog.some((item) => item.country === 'India' && ['university', 'course'].includes(item.kind)));
+  assert.ok(publicCatalog.some((item) => item.country === 'India' && item.kind === 'university' && item.name === 'Parul University'));
+  assert.ok(!publicCatalog.some((item) => item.country === 'India' && item.kind === 'university' && item.name === 'Assam down town University'));
 
   response = await request('/privacy');
   assert.equal(response.status, 200);

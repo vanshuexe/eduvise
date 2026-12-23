@@ -535,7 +535,7 @@ document.querySelectorAll('.impact-filter').forEach((button) => {
 (() => {
   const forms = document.querySelectorAll('[data-enquiry-form]');
   const staticSite = document.body.dataset.staticSite === 'true';
-  const staticWhatsAppNumber = '919707612678';
+  const staticWhatsAppNumber = '919394448338';
 
   function statusElement(form) {
     let element = form.querySelector('.form-status');

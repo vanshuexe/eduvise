@@ -20,7 +20,12 @@
           </div>
           <div>
             <span class="visit-label">Phone</span>
-            <a class="visit-phone" href="tel:<%= loc.phoneHref %>"><%= loc.phone %></a>
+            <div style="display:flex;flex-direction:column;align-items:flex-start;gap:6px">
+              <a class="visit-phone" href="tel:<%= loc.phoneHref %>"><%= loc.phone %></a>
+              <% if (loc.phoneSecondary) { %>
+                <a class="visit-phone" href="tel:<%= loc.phoneSecondaryHref || loc.phoneSecondary.replace(/[^+\d]/g, '') %>"><%= loc.phoneSecondary %></a>
+              <% } %>
+            </div>
           </div>
         </div>
         <div class="location-actions">

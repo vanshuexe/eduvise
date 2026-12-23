@@ -40,7 +40,7 @@ module.exports = {
     '..',
     process.env.DATABASE_PATH || path.join('data', 'eduvise.sqlite'),
   ),
-  whatsappNumber: (process.env.WHATSAPP_NUMBER || '919707612678').replace(/[^\d]/g, ''),
+  whatsappNumber: (process.env.WHATSAPP_NUMBER || '919394448338').replace(/[^\d]/g, ''),
   googlePlacesKey: process.env.GOOGLE_PLACES_API_KEY || '',
   googlePlaceId: process.env.GOOGLE_PLACE_ID || '',
   supabase: {

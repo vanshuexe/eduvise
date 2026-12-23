@@ -36,11 +36,11 @@ const DEFAULT_CONTENT = {
     homeTitle: 'Eduvise Global | Admissions, Scholarships & Study Material',
     homeDescription:
       'Eduvise Global helps students with college admissions, career guidance, scholarships, study-abroad planning and Class 12 / CUET study material.',
-    whatsappNumber: '919707612678',
+    whatsappNumber: '919394448338',
     whatsappDefaultText: 'Hello Eduvise Global, I would like admission guidance.',
     email: 'Eduvise.Career@gmail.com',
-    phonePrimary: '+91 9707612678',
-    phoneSecondary: '+91 9394448338',
+    phonePrimary: '+91 9394448338',
+    phoneSecondary: '+91 9707612678',
     addressLine1: 'Nefa Gate, Main Tin Ali, Rowriah',
     addressLine2: 'Jorhat, Assam 785004',
     headerCtaLabel: 'Get guidance',
@@ -86,9 +86,9 @@ const DEFAULT_CONTENT = {
       {
         platform: 'whatsapp',
         label: 'Chat with Eduvise Global on WhatsApp',
-        url: 'https://wa.me/919707612678?text=Hello%20Eduvise%20Global%2C%20I%20want%20to%20know%20more.',
+        url: 'https://wa.me/919394448338?text=Hello%20Eduvise%20Global%2C%20I%20want%20to%20know%20more.',
       },
-      { platform: 'youtube', label: 'Eduvise Global on YouTube', url: 'https://www.youtube.com/@EduViseCareer' },
+      { platform: 'youtube', label: 'Eduvise Global on YouTube', url: 'https://www.youtube.com/@EduviseGlobal' },
     ],
   },
 
@@ -104,7 +104,7 @@ const DEFAULT_CONTENT = {
     primaryCtaHref: '#enquiry',
     secondaryCtaLabel: 'Chat on WhatsApp',
     secondaryCtaHref:
-      'https://wa.me/919707612678?text=Hello%20Eduvise%20Global%2C%20I%20would%20like%20career%20guidance.',
+      'https://wa.me/919394448338?text=Hello%20Eduvise%20Global%2C%20I%20would%20like%20career%20guidance.',
     slides: [
       {
         src: '/images/event-registration.jpg',
@@ -359,7 +359,7 @@ const DEFAULT_CONTENT = {
       'Jorhat, Assam · A look back at our scholarship awareness event, featuring student discussions, speaker sessions, guest felicitation and community participation.',
     hungaryCtaLabel: 'Enquire about Hungary ↗',
     hungaryCtaHref:
-      'https://wa.me/919707612678?text=Hello%20Eduvise%20Global%2C%20I%20would%20like%20guidance%20on%20studying%20in%20Hungary.',
+      'https://wa.me/919394448338?text=Hello%20Eduvise%20Global%2C%20I%20would%20like%20guidance%20on%20studying%20in%20Hungary.',
     hungaryPhotosCtaLabel: 'Explore event photos ↓',
     hungaryFeatureImage: '/images/event-group.jpg',
     hungaryFeatureAlt: 'Group photograph from the Hungary scholarship seminar',
@@ -518,8 +518,10 @@ const DEFAULT_CONTENT = {
       'Meet our team in Jorhat for one-to-one guidance on courses, admissions and scholarships.',
     addressLine1: 'Nefa Gate, Main Tin Ali, Rowriah',
     addressLine2: 'Jorhat, Assam 785004',
-    phone: '+91 97076 12678',
-    phoneHref: '+919707612678',
+    phone: '+91 93944 48338',
+    phoneHref: '+919394448338',
+    phoneSecondary: '+91 97076 12678',
+    phoneSecondaryHref: '+919707612678',
     directionsUrl:
       'https://www.google.com/maps/dir/?api=1&destination=Eduvise%20Global%20-%20College%20%26%20Career%20Experts%2C%20Nefa%20Gate%2C%20Main%20Tin%20Ali%2C%20Rowriah%2C%20Jorhat%2C%20Assam%20785004',
     directionsLabel: 'Get directions',
@@ -736,7 +738,7 @@ const DEFAULT_CONTENT = {
     ctaLinkHref: '/#enquiry',
     whatsappLabel: 'Chat on WhatsApp ↗',
     whatsappHref:
-      'https://wa.me/919707612678?text=Hello%20Eduvise%20Global%2C%20I%20would%20like%20admission%20guidance.',
+      'https://wa.me/919394448338?text=Hello%20Eduvise%20Global%2C%20I%20would%20like%20admission%20guidance.',
     students: [
       ...admissionsList.map((item) => ({ name: item.name, course: item.course, photo: '' })),
       ...bedAdmissionsList.map((item) => ({ name: item.name, course: `B.Ed · ${item.subject}`, photo: '' })),
@@ -819,7 +821,7 @@ const DEFAULT_CONTENT = {
         heading: '7. Your rights',
         paragraphs: [
           'You can ask us to:',
-          'To make a request, email Eduvise.Career@gmail.com or call +91 9707612678 or +91 9394448338. Please include enough detail for us to identify your enquiry. We aim to respond within a reasonable period.',
+          'To make a request, email Eduvise.Career@gmail.com or call +91 9394448338 or +91 9707612678. Please include enough detail for us to identify your enquiry. We aim to respond within a reasonable period.',
         ],
         bullets: [
           'confirm what information we hold about you;',
@@ -848,7 +850,7 @@ const DEFAULT_CONTENT = {
           'Eduvise Global · College & Career Experts',
           'Nefa Gate, Main Tin Ali, Rowriah, Jorhat, Assam 785004',
           'Email: Eduvise.Career@gmail.com',
-          'Phone: +91 9707612678, +91 9394448338',
+          'Phone: +91 9394448338, +91 9707612678',
         ],
         bullets: [],
       },

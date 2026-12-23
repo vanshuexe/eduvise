@@ -204,12 +204,16 @@ function listCatalog() {
   return listStatement.all();
 }
 
-// Keep owner-maintained records in the dashboard, but pause public Indian
-// university listings (and their associated courses) for now.
+// Keep owner-maintained records in the dashboard, and only publish approved
+// Indian university listings publicly (currently Parul University).
+const PUBLIC_INDIA_UNIVERSITIES = new Set(['parul university']);
 function listPublicCatalog() {
-  return listCatalog().filter((item) =>
-    !(item.country === 'India' && (item.kind === 'university' || item.kind === 'course'))
-  );
+  return listCatalog().filter((item) => {
+    if (item.country !== 'India') return true;
+    if (item.kind === 'university') return PUBLIC_INDIA_UNIVERSITIES.has(item.name.trim().toLowerCase());
+    if (item.kind === 'course') return PUBLIC_INDIA_UNIVERSITIES.has(item.university.trim().toLowerCase());
+    return true;
+  });
 }
 
 function getCatalogItem(id) {
