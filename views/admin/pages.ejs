@@ -39,6 +39,9 @@
   <% if (health.missingImages.length) { %>
     <div class="alert error">
       <strong>Missing image references detected:</strong>
+      <p style="margin:6px 0 0;font-size:0.9rem">
+        If these are older <code>/uploads/</code> files, they were likely lost during an earlier server restart/redeploy before durable storage was enabled. Re-upload them in the section editor (or Media Library) — new uploads are now saved to SQLite and Supabase Storage (when configured).
+      </p>
       <ul style="margin:6px 0 0">
         <% health.missingImages.forEach((m) => { %>
           <li><code><%= m.section %></code>: <code><%= m.url %></code></li>

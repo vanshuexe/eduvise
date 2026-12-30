@@ -13,6 +13,7 @@ const {
   setAuthCookies,
   clearAuthCookies,
   getOrCreateCsrfToken,
+  safeEqual,
   verifyCsrf,
   getSupabaseStatus,
   createAnonClient,
@@ -91,12 +92,39 @@ router.use((req, res, next) => {
 /* ------------------------------------------------------------------ */
 
 router.get('/api/me', async (req, res) => {
-  const { data: auth, error } = await verifyBearerRequest(req);
-  if (error) {
-    return res.status(error.status || 401).json({
+  const authHeader = String(req.headers.authorization || '');
+  if (!/^Bearer\s+/i.test(authHeader)) {
+    return res.status(401).json({
       ok: false,
-      code: error.code || 'UNAUTHORIZED',
-      message: error.message || 'Valid Supabase Bearer JWT required.',
+      code: 'MISSING_CREDENTIALS',
+      message: 'Valid Supabase Bearer JWT required.',
+    });
+  }
+
+  if (!config.supabase.configured) {
+    return res.status(503).json({
+      ok: false,
+      code: 'SUPABASE_NOT_CONFIGURED',
+      message: 'Supabase environment variables are not configured.',
+    });
+  }
+
+  let auth;
+  let error;
+  try {
+    ({ data: auth, error } = await verifyBearerRequest(req));
+  } catch (err) {
+    return res.status(401).json({
+      ok: false,
+      code: 'INVALID_JWT',
+      message: err.message || 'Valid Supabase Bearer JWT required.',
+    });
+  }
+  if (error || !auth?.userClaims?.id) {
+    return res.status(error?.status || 401).json({
+      ok: false,
+      code: error?.code || 'UNAUTHORIZED',
+      message: error?.message || 'Valid Supabase Bearer JWT required.',
     });
   }
 
@@ -139,7 +167,7 @@ function verifyCsrfIfCookieAuth(req, res, next) {
   const cookies = parseCookies(req.headers.cookie);
   const expected = cookies.sb_csrf;
   const provided = req.body?._csrf || req.get('x-csrf-token');
-  if (!expected || !provided || expected !== provided) {
+  if (!expected || !provided || !safeEqual(expected, provided)) {
     return res.status(403).json({
       ok: false,
       code: 'CSRF_INVALID',
@@ -153,15 +181,96 @@ async function syncSectionToSupabase(admin, record) {
   try {
     const client = admin.supabaseAdmin || admin.supabase;
     if (!client) return;
-    await client.from('site_content').upsert({
+    const { error } = await client.from('site_content').upsert({
       section_key: record.key,
       data: record.data,
       visible: record.visible,
       updated_by: admin.id,
     });
-  } catch {
-    // Non-blocking: local SQLite CMS already persisted the change.
+    if (error) {
+      console.warn(`[cms-sync] Failed to sync section "${record.key}" to Supabase:`, error.message);
+    }
+  } catch (err) {
+    console.warn(`[cms-sync] Exception syncing section "${record.key}" to Supabase:`, err.message);
   }
+}
+
+async function deleteSectionFromSupabase(admin, sectionKey) {
+  try {
+    const client = admin.supabaseAdmin || admin.supabase;
+    if (!client) return;
+    const { error } = await client.from('site_content').delete().eq('section_key', sectionKey);
+    if (error) {
+      console.warn(`[cms-sync] Failed to delete section "${sectionKey}" from Supabase:`, error.message);
+    }
+  } catch (err) {
+    console.warn(`[cms-sync] Exception deleting section "${sectionKey}" from Supabase:`, err.message);
+  }
+}
+
+async function uploadMediaToSupabase(admin, media, buffer) {
+  const client = admin.supabaseAdmin || admin.supabase;
+  if (!client || !config.supabase.configured) return null;
+
+  const bucket = config.supabase.storageBucket || 'media';
+  const objectPath = `uploads/${media.filename}`;
+
+  const { error: uploadError } = await client.storage
+    .from(bucket)
+    .upload(objectPath, buffer, {
+      contentType: media.mimeType,
+      upsert: true,
+      cacheControl: '31536000',
+    });
+
+  if (uploadError) {
+    console.warn(
+      `[media-storage] Supabase Storage upload to bucket "${bucket}" failed (run 004_storage_bucket.sql?):`,
+      uploadError.message,
+    );
+    return null;
+  }
+
+  const { data: pub } = client.storage.from(bucket).getPublicUrl(objectPath);
+  const publicUrl = pub?.publicUrl || '';
+  if (!publicUrl) return null;
+
+  const { error: metaError } = await client.from('media_assets').upsert({
+    filename: media.filename,
+    url: publicUrl,
+    mime_type: media.mimeType,
+    size_bytes: media.sizeBytes,
+    folder: 'uploads',
+    uploaded_by: admin.id,
+  }, { onConflict: 'filename' });
+
+  if (metaError) {
+    console.warn('[media-storage] Could not save metadata to public.media_assets:', metaError.message);
+  }
+
+  return publicUrl;
+}
+
+async function deleteMediaFromSupabase(admin, filename) {
+  const client = admin.supabaseAdmin || admin.supabase;
+  if (!client || !config.supabase.configured) return false;
+
+  const bucket = config.supabase.storageBucket || 'media';
+  let removed = false;
+
+  const { error: storageErr } = await client.storage.from(bucket).remove([`uploads/${filename}`]);
+  if (storageErr) {
+    console.warn(`[media-storage] Could not remove "${filename}" from Supabase Storage:`, storageErr.message);
+  } else {
+    removed = true;
+  }
+
+  const { error: dbErr } = await client.from('media_assets').delete().eq('filename', filename);
+  if (dbErr) {
+    console.warn(`[media-storage] Could not remove "${filename}" from public.media_assets:`, dbErr.message);
+  }
+
+  return removed;
 }
 
 router.get('/api/pages', requireAdminApi, (req, res) => {
@@ -199,7 +308,7 @@ router.patch('/api/pages/:section', requireAdminApi, verifyCsrfIfCookieAuth, asy
 router.post('/api/pages/:section/reset', requireAdminApi, verifyCsrfIfCookieAuth, async (req, res) => {
   try {
     const record = cms.resetSection(String(req.params.section || ''));
-    await syncSectionToSupabase(req.admin, record);
+    await deleteSectionFromSupabase(req.admin, record.key);
     await logAudit(req.admin, 'cms.reset', 'site_content', record.key);
     return res.json({ ok: true, record });
   } catch (err) {
@@ -207,8 +316,35 @@ router.post('/api/pages/:section/reset', requireAdminApi, verifyCsrfIfCookieAuth
   }
 });
 
-router.get('/api/media', requireAdminApi, (req, res) => {
-  return res.json({ ok: true, media: cms.listMedia() });
+router.get('/api/media', requireAdminApi, async (req, res) => {
+  const local = cms.listMedia();
+  const seen = new Set(local.map((m) => m.filename));
+  const client = req.admin?.supabaseAdmin || req.admin?.supabase;
+  if (client && config.supabase.configured) {
+    try {
+      const { data: remote, error } = await client
+        .from('media_assets')
+        .select('filename, url, folder, size_bytes, created_at')
+        .order('created_at', { ascending: false });
+      if (!error && Array.isArray(remote)) {
+        const remoteItems = remote
+          .filter((r) => r.filename && r.url && !seen.has(r.filename))
+          .map((r) => ({
+            filename: r.filename,
+            url: r.url,
+            folder: r.folder || 'uploads',
+            sizeBytes: Number(r.size_bytes) || 0,
+            modifiedAt: r.created_at || new Date().toISOString(),
+            source: 'upload',
+            storage: 'supabase',
+          }));
+        return res.json({ ok: true, media: [...remoteItems, ...local] });
+      }
+    } catch (err) {
+      console.warn('[media] Could not list Supabase media_assets:', err.message);
+    }
+  }
+  return res.json({ ok: true, media: local });
 });
 
 router.post('/api/media/upload', requireAdminApi, verifyCsrfIfCookieAuth, async (req, res) => {
@@ -217,7 +353,19 @@ router.post('/api/media/upload', requireAdminApi, verifyCsrfIfCookieAuth, async 
       filename: req.body?.filename,
       dataUrl: req.body?.dataUrl,
     });
-    await logAudit(req.admin, 'media.upload', 'media_asset', media.filename, { url: media.url, sizeBytes: media.sizeBytes });
+    const blob = cms.getMediaBlob(media.filename);
+    if (blob && config.supabase.configured) {
+      const remoteUrl = await uploadMediaToSupabase(req.admin, media, blob.data);
+      if (remoteUrl) {
+        media.url = remoteUrl;
+        media.storage = 'supabase';
+      }
+    }
+    await logAudit(req.admin, 'media.upload', 'media_asset', media.filename, {
+      url: media.url,
+      sizeBytes: media.sizeBytes,
+      storage: media.storage,
+    });
     return res.status(201).json({ ok: true, media });
   } catch (err) {
     return res.status(400).json({ ok: false, message: err.message });
@@ -226,10 +374,14 @@ router.post('/api/media/upload', requireAdminApi, verifyCsrfIfCookieAuth, async 
 
 router.delete('/api/media/:filename', requireAdminApi, verifyCsrfIfCookieAuth, async (req, res) => {
   try {
-    const deleted = cms.deleteUploadedImage(String(req.params.filename || ''));
-    if (!deleted) return res.status(404).json({ ok: false, message: 'Uploaded image not found.' });
-    await logAudit(req.admin, 'media.delete', 'media_asset', req.params.filename);
-    return res.json({ ok: true, deleted: req.params.filename });
+    const filename = String(req.params.filename || '');
+    const deletedLocal = cms.deleteUploadedImage(filename);
+    const deletedRemote = await deleteMediaFromSupabase(req.admin, filename);
+    if (!deletedLocal && !deletedRemote) {
+      return res.status(404).json({ ok: false, message: 'Uploaded image not found.' });
+    }
+    await logAudit(req.admin, 'media.delete', 'media_asset', filename);
+    return res.json({ ok: true, deleted: filename });
   } catch (err) {
     return res.status(400).json({ ok: false, message: err.message });
   }
@@ -551,7 +703,10 @@ router.post('/enquiries/:id', verifyCsrf, async (req, res) => {
   const status = String(req.body?.status || '');
   const notes = String(req.body?.notes || '').trim().slice(0, 4000);
 
-  if (!Number.isInteger(id) || id < 1 || !STATUSES[status]) {
+  if (!Number.isInteger(id) || id < 1) {
+    return res.redirect('/admin');
+  }
+  if (!STATUSES[status]) {
     return res.redirect(`/admin/enquiries/${id}?error=Invalid+status`);
   }
 

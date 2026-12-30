@@ -267,14 +267,6 @@ async function requireAdmin(req, res, next) {
 }
 
 async function requireAdminApi(req, res, next) {
-  if (!config.supabase.configured) {
-    return res.status(503).json({
-      ok: false,
-      code: 'SUPABASE_NOT_CONFIGURED',
-      message: 'Supabase environment variables are not configured.',
-    });
-  }
-
   let token = '';
   const authHeader = String(req.headers.authorization || '');
   if (/^Bearer\s+/i.test(authHeader)) {
@@ -283,7 +275,7 @@ async function requireAdminApi(req, res, next) {
     const cookies = parseCookies(req.headers.cookie);
     token = cookies[COOKIE_ACCESS] || '';
     const refreshToken = cookies[COOKIE_REFRESH] || '';
-    if (!token && refreshToken) {
+    if (!token && refreshToken && config.supabase.configured) {
       const refreshed = await refreshSession(refreshToken);
       if (refreshed) {
         token = refreshed.access_token;
@@ -297,6 +289,14 @@ async function requireAdminApi(req, res, next) {
       ok: false,
       code: 'MISSING_CREDENTIALS',
       message: 'Authentication required. Sign in at /admin/login or send a Bearer JWT.',
+    });
+  }
+
+  if (!config.supabase.configured) {
+    return res.status(503).json({
+      ok: false,
+      code: 'SUPABASE_NOT_CONFIGURED',
+      message: 'Supabase environment variables are not configured.',
     });
   }
 
@@ -355,6 +355,7 @@ module.exports = {
   setAuthCookies,
   clearAuthCookies,
   getOrCreateCsrfToken,
+  safeEqual,
   verifyCsrf,
   getSupabaseStatus,
   createAnonClient,

@@ -48,6 +48,7 @@ module.exports = {
     publishableKey: (process.env.SUPABASE_PUBLISHABLE_KEY || '').trim(),
     secretKey: (process.env.SUPABASE_SECRET_KEY || '').trim(),
     jwksUrl: (process.env.SUPABASE_JWKS_URL || '').trim(),
+    storageBucket: (process.env.SUPABASE_STORAGE_BUCKET || 'media').trim() || 'media',
     configured: Boolean(
       (process.env.SUPABASE_URL || '').trim() &&
       (process.env.SUPABASE_PUBLISHABLE_KEY || '').trim(),

@@ -236,9 +236,12 @@ test('all pages, sections, images, and CMS flows work end-to-end', async () => {
   html = await (await request('/privacy')).text();
   assert.match(html, /Updated Privacy Heading/);
 
-  // Unsafe URLs are rejected.
+  // Unsafe URLs are rejected (including hungaryFeatureImage).
   assert.throws(() => {
     cms.saveSection('hero', { primaryCtaHref: 'javascript:alert(1)' }, 'tester@example.com', { merge: true });
+  }, /Unsafe URL/);
+  assert.throws(() => {
+    cms.saveSection('events', { hungaryFeatureImage: 'javascript:alert(1)' }, 'tester@example.com', { merge: true });
   }, /Unsafe URL/);
 
   // Reset restores defaults cleanly.
@@ -249,7 +252,8 @@ test('all pages, sections, images, and CMS flows work end-to-end', async () => {
   assert.match(html, /From dreams/);
   assert.match(html, /id="partnerships"/);
 
-  // 4. Media upload, list, and delete work with strict magic-byte validation.
+  // 4. Media upload, list, and delete work with strict magic-byte validation
+  //    AND survive public/uploads/ disk loss via SQLite media_blobs fallback.
   assert.throws(() => {
     cms.saveUploadedImage({ filename: 'fake.png', dataUrl: 'data:image/png;base64,bm90LWFuLWltYWdl' });
   }, /do not match/);
@@ -258,6 +262,22 @@ test('all pages, sections, images, and CMS flows work end-to-end', async () => {
   const uploaded = cms.saveUploadedImage({ filename: 'test-pixel.png', dataUrl: tinyPng });
   assert.match(uploaded.url, /^\/uploads\/test-pixel-[a-f0-9]+\.png$/);
   assert.ok(cms.listMedia().some((m) => m.filename === uploaded.filename));
+
+  // Simulate ephemeral container restart wiping public/uploads/
+  const diskUploadPath = path.join(__dirname, '..', 'public', 'uploads', uploaded.filename);
+  if (fs.existsSync(diskUploadPath)) fs.unlinkSync(diskUploadPath);
+
+  const blobRes = await request(uploaded.url);
+  assert.equal(blobRes.status, 200);
+  assert.equal(blobRes.headers.get('content-type'), 'image/png');
+
+  cms.saveSection('hero', { slides: [{ src: uploaded.url, alt: 'Blob test' }] }, 'tester@example.com', { merge: true });
+  const blobHealth = cms.runContentHealthCheck();
+  assert.deepEqual(blobHealth.missingImages, []);
+  cms.resetSection('hero');
+
   assert.equal(cms.deleteUploadedImage(uploaded.filename), true);
   assert.ok(!cms.listMedia().some((m) => m.filename === uploaded.filename));
+  const afterDelRes = await request(uploaded.url);
+  assert.equal(afterDelRes.status, 404);
 });

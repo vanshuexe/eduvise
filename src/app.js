@@ -21,6 +21,16 @@ if (config.trustProxy) {
 app.set('views', path.join(__dirname, '..', 'views'));
 app.set('view engine', 'ejs');
 
+const imgSrc = ["'self'", 'data:', 'https://ik.imagekit.io', 'https://*.supabase.co'];
+if (config.supabase.url) {
+  try {
+    const supabaseOrigin = new URL(config.supabase.url).origin;
+    if (!imgSrc.includes(supabaseOrigin)) imgSrc.push(supabaseOrigin);
+  } catch {
+    // Ignore malformed SUPABASE_URL here; config validation handles it.
+  }
+}
+
 app.use(
   helmet({
     contentSecurityPolicy: {
@@ -29,7 +39,7 @@ app.use(
         'default-src': ["'self'"],
         'script-src': ["'self'"],
         'style-src': ["'self'", "'unsafe-inline'"],
-        'img-src': ["'self'", 'data:', 'https://ik.imagekit.io'],
+        'img-src': imgSrc,
         'font-src': ["'self'", 'data:'],
         'connect-src': ["'self'"],
         'frame-src': ["'self'", 'https://www.google.com'],

@@ -23,6 +23,14 @@ db.exec(`
     updated_by TEXT NOT NULL DEFAULT '',
     updated_at TEXT NOT NULL
   );
+
+  CREATE TABLE IF NOT EXISTS media_blobs (
+    filename TEXT PRIMARY KEY,
+    mime_type TEXT NOT NULL,
+    data BLOB NOT NULL,
+    size_bytes INTEGER NOT NULL,
+    created_at TEXT NOT NULL
+  );
 `);
 
 const getStmt = db.prepare('SELECT section_key, data, visible, updated_by, updated_at FROM site_content WHERE section_key = ?');
@@ -37,6 +45,19 @@ const upsertStmt = db.prepare(`
     updated_at = excluded.updated_at
 `);
 const deleteStmt = db.prepare('DELETE FROM site_content WHERE section_key = ?');
+
+const upsertBlobStmt = db.prepare(`
+  INSERT INTO media_blobs (filename, mime_type, data, size_bytes, created_at)
+  VALUES (?, ?, ?, ?, ?)
+  ON CONFLICT(filename) DO UPDATE SET
+    mime_type = excluded.mime_type,
+    data = excluded.data,
+    size_bytes = excluded.size_bytes,
+    created_at = excluded.created_at
+`);
+const getBlobStmt = db.prepare('SELECT filename, mime_type, data, size_bytes, created_at FROM media_blobs WHERE filename = ?');
+const listBlobsStmt = db.prepare('SELECT filename, mime_type, size_bytes, created_at FROM media_blobs ORDER BY created_at DESC');
+const deleteBlobStmt = db.prepare('DELETE FROM media_blobs WHERE filename = ?');
 
 function clone(value) {
   return JSON.parse(JSON.stringify(value));
@@ -54,7 +75,7 @@ function isSafeUrl(url) {
 }
 
 const URL_FIELD_NAMES = new Set([
-  'src', 'image', 'photo', 'headerLogo', 'footerLogo', 'favicon', 'ogImage',
+  'src', 'image', 'photo', 'headerLogo', 'footerLogo', 'favicon', 'ogImage', 'hungaryFeatureImage',
   'href', 'url', 'linkHref', 'primaryCtaHref', 'secondaryCtaHref', 'ctaHref',
   'headerCtaHref', 'backHref', 'moreLinkHref', 'ctaLinkHref', 'whatsappHref',
   'hungaryCtaHref', 'videoUrl', 'directionsUrl', 'liveUrl', 'mapEmbedUrl',
@@ -257,11 +278,39 @@ function walkImages(dir, baseUrl, source, results = []) {
 }
 
 function listMedia() {
-  const uploads = walkImages(UPLOADS_DIR, '/uploads', 'upload', []);
+  const diskUploads = walkImages(UPLOADS_DIR, '/uploads', 'upload', []);
+  const seenUrls = new Set(diskUploads.map((m) => m.url));
+  const dbUploads = listBlobsStmt.all()
+    .map((row) => ({
+      filename: row.filename,
+      url: `/uploads/${row.filename}`,
+      folder: 'uploads',
+      sizeBytes: row.size_bytes,
+      modifiedAt: row.created_at,
+      source: 'upload',
+    }))
+    .filter((item) => !seenUrls.has(item.url));
+  const uploads = [...diskUploads, ...dbUploads];
   const builtins = walkImages(IMAGES_DIR, '/images', 'builtin', []);
   uploads.sort((a, b) => b.modifiedAt.localeCompare(a.modifiedAt));
   builtins.sort((a, b) => a.url.localeCompare(b.url));
   return [...uploads, ...builtins];
+}
+
+function getMediaBlob(filename) {
+  const safeName = path.basename(String(filename || ''));
+  if (!safeName || safeName !== filename || safeName.includes('..')) {
+    return null;
+  }
+  const row = getBlobStmt.get(safeName);
+  if (!row) return null;
+  return {
+    filename: row.filename,
+    mimeType: row.mime_type,
+    data: Buffer.from(row.data),
+    sizeBytes: row.size_bytes,
+    createdAt: row.created_at,
+  };
 }
 
 function detectImageType(buffer) {
@@ -287,7 +336,7 @@ function detectImageType(buffer) {
   return null;
 }
 
-function saveUploadedImage({ filename, dataUrl }) {
+function parseAndValidateImage({ filename, dataUrl }) {
   if (!dataUrl || typeof dataUrl !== 'string') {
     throw new Error('No image data provided.');
   }
@@ -312,8 +361,23 @@ function saveUploadedImage({ filename, dataUrl }) {
     .slice(0, 48) || 'image';
 
   const unique = `${base}-${crypto.randomBytes(4).toString('hex')}${detected.ext}`;
-  const target = path.join(UPLOADS_DIR, unique);
-  fs.writeFileSync(target, buffer);
+  return { unique, buffer, detected };
+}
+
+function saveUploadedImage({ filename, dataUrl }) {
+  const { unique, buffer, detected } = parseAndValidateImage({ filename, dataUrl });
+  const now = new Date().toISOString();
+
+  // Persist to SQLite so /uploads/:filename keeps working even if public/uploads/ is wiped on restart.
+  upsertBlobStmt.run(unique, detected.mime, buffer, buffer.length, now);
+
+  // Also write to public/uploads/ for fast static serving when disk is writable.
+  try {
+    fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+    fs.writeFileSync(path.join(UPLOADS_DIR, unique), buffer);
+  } catch (err) {
+    console.warn('[cms] Could not write upload to disk (stored in SQLite):', err.message);
+  }
 
   return {
     filename: unique,
@@ -322,6 +386,7 @@ function saveUploadedImage({ filename, dataUrl }) {
     mimeType: detected.mime,
     sizeBytes: buffer.length,
     source: 'upload',
+    storage: 'local',
   };
 }
 
@@ -335,9 +400,13 @@ function deleteUploadedImage(filename) {
   if (!resolved.startsWith(UPLOADS_DIR + path.sep)) {
     throw new Error('Invalid file path.');
   }
-  if (!fs.existsSync(resolved)) return false;
-  fs.unlinkSync(resolved);
-  return true;
+  const blobResult = deleteBlobStmt.run(safeName);
+  let diskDeleted = false;
+  if (fs.existsSync(resolved)) {
+    fs.unlinkSync(resolved);
+    diskDeleted = true;
+  }
+  return diskDeleted || blobResult.changes > 0;
 }
 
 /* ------------------------------------------------------------------ */
@@ -353,12 +422,26 @@ function runContentHealthCheck() {
   for (const meta of SECTION_META) {
     const urls = countImagesInObject(content[meta.key]);
     for (const url of urls) {
-      if (/^https?:\/\//i.test(url)) continue;
+      if (/^(https?:\/\/|data:)/i.test(url)) continue;
       checkedImages += 1;
-      const diskPath = path.join(PUBLIC_DIR, url.replace(/^\/+/, '').split('?')[0]);
-      if (!fs.existsSync(diskPath)) {
-        missingImages.push({ section: meta.key, url });
+      let cleanPath = url.split('?')[0].split('#')[0].replace(/^\/+/, '');
+      try {
+        cleanPath = decodeURIComponent(cleanPath);
+      } catch {
+        // Keep raw path if percent-encoding is malformed.
       }
+      const diskPath = path.resolve(PUBLIC_DIR, cleanPath);
+      const insidePublic = diskPath.startsWith(PUBLIC_DIR + path.sep);
+      if (insidePublic && fs.existsSync(diskPath)) continue;
+
+      if (cleanPath.startsWith('uploads/')) {
+        const uploadName = path.basename(cleanPath);
+        if (cleanPath === `uploads/${uploadName}` && getBlobStmt.get(uploadName)) {
+          continue;
+        }
+      }
+
+      missingImages.push({ section: meta.key, url });
     }
   }
 
@@ -384,6 +467,8 @@ module.exports = {
   resetSection,
   listSectionsSummary,
   listMedia,
+  getMediaBlob,
+  parseAndValidateImage,
   saveUploadedImage,
   deleteUploadedImage,
   runContentHealthCheck,

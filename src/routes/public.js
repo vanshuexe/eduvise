@@ -11,9 +11,20 @@ const { createAnonClient, getAdminClient } = require('../supabase');
 
 const router = express.Router();
 const { listPublicCatalog } = require('../catalog');
-const { getSiteContent, getSection } = require('../cms');
+const { getSiteContent, getSection, getMediaBlob } = require('../cms');
 const admissions = require('../admissions');
 const bedAdmissions = require('../bed-admissions');
+
+// Fallback route: if an uploaded image was removed from public/uploads/ (e.g. on restart),
+// serve it directly from SQLite media_blobs so student/gallery photos never break.
+router.get('/uploads/:filename', (req, res, next) => {
+  const filename = String(req.params.filename || '');
+  const blob = getMediaBlob(filename);
+  if (!blob) return next();
+  res.set('Content-Type', blob.mimeType);
+  res.set('Cache-Control', config.isProduction ? 'public, max-age=2592000, immutable' : 'no-cache');
+  return res.send(blob.data);
+});
 
 router.get('/api/catalog', (req, res) => {
   res.set('Cache-Control', 'no-store');
@@ -173,7 +184,7 @@ router.post('/api/enquiries', enquiryLimiter, async (req, res) => {
     Promise.resolve()
       .then(async () => {
         const client = getAdminClient() || createAnonClient();
-        await client.from('enquiries').insert({
+        const { error: syncError } = await client.from('enquiries').insert({
           type: stored.type,
           name: stored.name,
           email: stored.email,
@@ -182,6 +193,9 @@ router.post('/api/enquiries', enquiryLimiter, async (req, res) => {
           status: stored.status || 'new',
           payload: stored.payload || {},
         });
+        if (syncError) {
+          console.warn('[supabase] Enquiry sync failed:', syncError.message);
+        }
       })
       .catch((error) => {
         console.warn('[supabase] Enquiry sync skipped:', error.message);
